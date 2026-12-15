@@ -13,46 +13,101 @@ import streamlit as st
 
 from tracker import checks, config, data, metrics, pipeline, story, workbook
 
-# Console paper palette, the same as web/src/tokens.css (converted from OKLCH).
-INK, INK2, MUTED, RULE, MARK, MARK2 = "#17130f", "#342f2b", "#5a5450", "#dddad5", "#ccc6c0", "#9d9790"
-ACCENT, COOL, OK, BAD = "#925100", "#005ca5", "#0f6a31", "#b02b27"
-OK_SOFT, BAD_SOFT, ACCENT_SOFT, PAPER3 = "#dff6e2", "#ffe8e6", "#faebcf", "#f0ede7"
-MONO = "Atkinson Hyperlegible Mono, ui-monospace, monospace"
-SANS = "Host Grotesk, ui-sans-serif, system-ui, sans-serif"
+# Neutral grey page, white surfaces, hairline borders; orange marks only the figure that matters.
+INK, INK2, MUTED, RULE, MARK, MARK2 = "#262626", "#4a4a4a", "#666666", "#e4e4e4", "#dcd8d4", "#b9b3ad"
+ACCENT, ACCENT_TEXT, COOL, OK, BAD = "#ff6900", "#c44f00", "#3f6fa8", "#4d8c35", "#c8372d"
+OK_SOFT, BAD_SOFT, ACCENT_SOFT, PAPER3 = "#e6f2df", "#fde7e3", "#ffe6d4", "#eeebe7"  # table row highlights
+NEUTRAL = "#e4e1de"  # the middle group in a stacked bar
+SUNK = "#f7f7f6"
+SANS = '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Segoe UI", Helvetica, Arial, sans-serif'
+MONO = SANS  # figures are set in the text face with tabular digits
 
 CSS = f"""
 <style>
-/* Blocks settle in as a page opens or a control changes; nothing moves under reduced motion. */
-@keyframes rise {{ from {{ opacity: 0; transform: translateY(10px); }} }}
-[data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] > div {{
-  animation: rise 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+/* hallmark · audit and fix (with unslop) · app screens · modern-minimal · theme: the project's own (grey page, white surfaces, one orange) · signature: the struck first-draft figure beside the corrected one */
+/* critique: the first pass dressed a work tool as a landing page (glow buttons, peach washes, sparkle icons, a drawn chat box, three equal feature cards, hover lifts); this pass keeps the chrome quiet and lets the NPS line and the correction carry the page */
+:root {{
+  --page: #f0f0f0; --surface: #ffffff; --sunk: {SUNK}; --ink: {INK}; --ink-2: {INK2}; --muted: {MUTED};
+  --line: rgb(38 38 38 / 9%); --accent: {ACCENT}; --accent-ink: {ACCENT_TEXT}; --bad: {BAD};
+  --font: {SANS};
+  --r-card: 16px; --r-inner: 12px; --r-control: 10px;
+  --shadow: 0 1px 2px rgb(0 0 0 / 4%);
+  --ease: cubic-bezier(.16, 1, .3, 1);
 }}
-[data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] > div:nth-child(2) {{ animation-delay: 40ms; }}
-[data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] > div:nth-child(3) {{ animation-delay: 80ms; }}
-[data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] > div:nth-child(4) {{ animation-delay: 120ms; }}
-[data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] > div:nth-child(n+5) {{ animation-delay: 160ms; }}
+html, body {{ overflow-x: clip; }}
+html, body, [data-testid="stApp"] {{ font-family: var(--font); -webkit-font-smoothing: antialiased; }}
+[data-testid="stApp"] {{ background: var(--page); }}
+[data-testid="stMainBlockContainer"] {{ max-width: 1200px; padding-top: 64px; padding-bottom: 80px; }}
+
+h1 {{ font-weight: 600 !important; letter-spacing: -0.02em !important; font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem) !important;
+      line-height: 1.1 !important; color: var(--ink); overflow-wrap: break-word; min-width: 0; }}
+h2, h3 {{ font-weight: 500 !important; color: var(--ink); }}
+[data-testid="stCaptionContainer"] {{ color: var(--muted); }}
+
+[data-testid="stHeader"] {{ background: var(--page); border-bottom: 1px solid var(--line); }}
+[data-testid="stSidebar"] {{ background: var(--sunk); border-right: 1px solid var(--line); }}
+
+/* surfaces: one card level, hairline border, a small neutral shadow */
+[class*="st-key-card_"], [data-testid="stMetric"], [data-testid="stChatMessage"] {{
+  background: var(--surface); border: 1px solid var(--line) !important; border-radius: var(--r-card); box-shadow: var(--shadow);
+}}
+[class*="st-key-card_"] {{ padding: 20px 24px; }}
+[data-testid="stMetric"] {{ border-radius: var(--r-inner); padding: 16px 20px; }}
+[data-testid="stMetricLabel"] {{ color: var(--muted); }}
+[data-testid="stMetricValue"] {{ font-size: 1.875rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }}
+[data-testid="stChatMessage"] {{ padding: 16px 20px; }}
+[data-testid="stExpander"] details, [data-testid="stDataFrame"], [data-testid="stAlert"] > div {{ border-radius: var(--r-inner); }}
+[data-testid="stDataFrame"] {{ border: 1px solid var(--line); overflow: hidden; }}
+
+/* controls: one radius, colour-only hover, a small press */
+.stButton button, .stDownloadButton button, [data-testid="stPageLink"] a {{
+  border-radius: var(--r-control) !important; font-weight: 500;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, transform 150ms var(--ease);
+}}
+.stButton button:active, .stDownloadButton button:active {{ transform: scale(0.98); }}
+[data-testid="stBaseButton-secondary"] {{ background: var(--surface); border: 1px solid var(--line); }}
+[data-testid="stBaseButton-secondary"]:hover {{ background: var(--sunk); border-color: var(--line); color: var(--ink); }}
+[data-testid="stPageLink"] a:hover {{ background: var(--surface); }}
+:focus-visible {{ outline: 2px solid var(--accent-ink); outline-offset: 2px; transition: none; }}
+
+/* one entrance: the page fades up once */
+@keyframes enter {{ from {{ opacity: 0; transform: translateY(8px); }} }}
+[data-testid="stMainBlockContainer"] > div > [data-testid="stVerticalBlock"] > div {{ animation: enter 480ms var(--ease) both; }}
+[data-testid="stMainBlockContainer"] > div > [data-testid="stVerticalBlock"] > div:nth-child(n+3) {{ animation-delay: 60ms; }}
 @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; transition: none !important; }} }}
 
-/* Figures read as measurements: the mono face, tabular digits. */
-[data-testid="stMetricValue"], .reading-big, .trail-num {{ font-family: {MONO}; font-variant-numeric: tabular-nums slashed-zero; letter-spacing: -0.02em; }}
-[data-testid="stMetric"] {{ transition: border-color 160ms ease-out; }}
-[data-testid="stMetric"]:hover {{ border-color: {MARK2}; }}
+/* home */
+.lead {{ color: var(--muted); font-size: 1.125rem; line-height: 1.5; max-width: 56ch; margin: 0; }}
+.fix-label {{ color: var(--muted); font-size: 0.875rem; }}
+.fix-draft {{ color: var(--muted); font-size: 1rem; margin-top: 12px; }}
+.fix-draft s {{ text-decoration-color: var(--bad); text-decoration-thickness: 2px; font-variant-numeric: tabular-nums; margin-left: 4px; }}
+.fix-big {{ font-size: 4rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: var(--accent-ink); font-variant-numeric: tabular-nums; margin: 4px 0 20px; }}
+.facts, .facts div, .facts dt {{ margin: 0; padding-left: 0; }}
+.facts div {{ display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 0.9375rem; }}
+.facts dt {{ color: var(--ink-2); }}
+.facts dd {{ margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); }}
 
-.reading {{ display: grid; gap: 4px; }}
-.reading-struck {{ color: {MUTED}; font-size: 1.15rem; }}
-.reading-struck s {{ font-family: {MONO}; text-decoration-color: {BAD}; text-decoration-thickness: 2px; margin-left: 8px; }}
-.reading-big {{ font-size: clamp(4rem, 12vw, 7rem); line-height: 0.95; color: {INK}; }}
-.reading-label {{ color: {MUTED}; font-size: 0.875rem; }}
-.trail-num {{ font-size: 1.6rem; text-align: right; }}
-.trail-num.bad {{ color: {BAD}; }} .trail-num.ok {{ color: {OK}; }}
-.say {{ background: {ACCENT_SOFT}; border: 1px solid #e6c48d; border-radius: 10px; padding: 16px 20px; font-size: 1.1rem; line-height: 1.5; }}
-.muted {{ color: {MUTED}; font-size: 0.875rem; }}
+/* overview: the reading */
+.reading {{ display: grid; gap: 8px; }}
+.reading-struck {{ color: var(--muted); font-size: 1.125rem; }}
+.reading-struck s {{ text-decoration-color: var(--bad); text-decoration-thickness: 2px; margin-left: 8px; font-variant-numeric: tabular-nums; }}
+.reading-big {{ font-size: clamp(4rem, 12vw, 7rem); font-weight: 600; letter-spacing: -0.04em; line-height: 0.95; color: var(--accent-ink); font-variant-numeric: tabular-nums; }}
+.reading-label {{ color: var(--muted); font-size: 0.9375rem; }}
+.trail-num {{ font-size: 1.75rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }}
+.trail-num.bad {{ color: var(--bad); }} .trail-num.ok {{ color: {OK}; }}
+.say {{ background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 24px 28px; font-size: 1.125rem; line-height: 1.55; }}
 </style>
 """
 
 
-@alt.theme.register("console", enable=True)
-def _console_theme():
+def card():
+    """A unique key for a bordered container, so the stylesheet can find it: st.container(border=True, key=card())."""
+    n = st.session_state["_cards"] = st.session_state.get("_cards", 0) + 1
+    return f"card_{n}"
+
+
+@alt.theme.register("warm", enable=True)
+def _warm_theme():
     """Charts in the site's look: hairline grid, muted labels, one accent."""
     return alt.theme.ThemeConfig(config={
         "background": "transparent",
@@ -62,11 +117,13 @@ def _console_theme():
                  "tickColor": RULE, "labelFont": SANS, "titleFont": SANS, "titleFontWeight": 500},
         "legend": {"labelColor": INK2, "titleColor": MUTED, "labelFont": SANS, "titleFont": SANS},
         "title": {"font": SANS, "color": INK, "fontWeight": 500},
-        "bar": {"cornerRadiusEnd": 2},
+        "bar": {"cornerRadiusEnd": 3},
+        "range": {"category": [ACCENT, COOL, MARK2, INK2]},
     })
 
 
 def setup():
+    st.session_state["_cards"] = 0
     st.html(CSS)
 
 

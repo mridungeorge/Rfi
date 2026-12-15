@@ -1,31 +1,31 @@
-# Console theme, paper colourway: the same palette and faces as the React site (web/src/tokens.css).
+# Grey page, white surfaces, one orange accent, system fonts.
 [theme]
 base = "light"
-primaryColor = "#925100"            # amber: a person's action, the current selection
-backgroundColor = "#f8f6f2"
-secondaryBackgroundColor = "#f0ede7"
-textColor = "#17130f"
-linkColor = "#005ca5"
-borderColor = "#dddad5"
+primaryColor = "#c44f00"            # orange deep enough for text and outlines; fills use #ff6900
+backgroundColor = "#f0f0f0"
+secondaryBackgroundColor = "#f7f7f6"
+textColor = "#282828"
+linkColor = "#c44f00"
+borderColor = "#e2e2e2"
 showWidgetBorder = true
-baseRadius = "6px"
-redColor = "#b02b27"
-greenColor = "#0f6a31"
-orangeColor = "#925100"
-blueColor = "#005ca5"
-redBackgroundColor = "#ffe8e6"
-greenBackgroundColor = "#dff6e2"
-orangeBackgroundColor = "#faebcf"
-blueBackgroundColor = "#deefff"
-codeBackgroundColor = "#f0ede7"
-font = "Host Grotesk:https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap"
-headingFont = "Host Grotesk:https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap"
-headingFontWeights = [500, 500, 500, 500, 500, 500]
-codeFont = "Atkinson Hyperlegible Mono:https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap"
-metricValueFontWeight = 500
+baseRadius = "10px"
+redColor = "#c8372d"
+greenColor = "#4d8c35"
+orangeColor = "#c44f00"
+blueColor = "#3f6fa8"
+redBackgroundColor = "#fde7e3"
+greenBackgroundColor = "#e6f2df"
+orangeBackgroundColor = "#ffefe3"
+blueBackgroundColor = "#e6eef8"
+codeBackgroundColor = "#f7f7f6"
+font = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable', 'Segoe UI', Helvetica, Arial, sans-serif"
+headingFont = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Helvetica, Arial, sans-serif"
+headingFontWeights = [600, 500, 500, 500, 500, 500]
+codeFont = "ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace"
+metricValueFontWeight = 600
 
 [theme.sidebar]
-backgroundColor = "#f0ede7"
+backgroundColor = "#f7f7f6"
 
 [server]
 headless = true

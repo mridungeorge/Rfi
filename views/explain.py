@@ -33,7 +33,7 @@ def overview():
     st.write("The first draft of the October report was wrong. Three problems in the data and in the old formula "
              "pulled Corvale down. Fixed, October is close to September.")
 
-    with st.container(border=True):
+    with st.container(border=True, key=c.card()):
         left, right = st.columns([3, 2], gap="large")
         with left:
             st.html(f"""<div class="reading">
@@ -72,7 +72,7 @@ def wrong():
     s = c.investigation()
     h = s["headline"]
     st.title("What went wrong")
-    with st.container(border=True):
+    with st.container(border=True, key=c.card()):
         st.subheader("1. The same interviews were sent twice")
         st.write(f"October had {h['oct_rows']} interviews against the usual 450. {h['duplicates']} interviews from "
                  f"14 and 15 October appear twice; {h['corvale_duplicates']} of them are Corvale customers.")
@@ -82,20 +82,20 @@ def wrong():
         st.dataframe(highlight(s["duplicates"], lambda r: r["bank"] == "Corvale Bank", c.BAD_SOFT),
                      hide_index=True, width="stretch")
 
-    with st.container(border=True):
+    with st.container(border=True, key=c.card()):
         st.subheader("2. Kestrel arrived under a new code")
         st.write("Kestrel Mutual (code 4) became Kestrel Bank and arrived as code 14, which is not in the data "
                  "dictionary. The old process found no Kestrel customers in October.")
         st.dataframe(highlight(s["bank_codes"], lambda r: r["code"] == 14, c.ACCENT_SOFT), hide_index=True, width="stretch")
 
-    with st.container(border=True):
+    with st.container(border=True, key=c.card()):
         st.subheader("3. “Don’t know” was counted as unhappy")
         st.write(f"Corvale in September: {h['sep_people']} people, {h['sep_dont_know']} said “don’t know”.")
         groups = ["Promoters", "Passives", "Detractors", "Don't know"]
         st.altair_chart(alt.Chart(s["september"]).mark_bar(height=28).encode(
             y=alt.Y("method:N", title=None, sort=["Old report", "Correct"]), x=alt.X("pct:Q", title="% of people"),
             color=alt.Color("group:N", sort=groups, title=None, legend=alt.Legend(orient="top"),
-                            scale=alt.Scale(domain=groups, range=[c.OK, c.MARK, c.BAD, c.ACCENT])),
+                            scale=alt.Scale(domain=groups, range=[c.OK, c.NEUTRAL, c.BAD, c.ACCENT])),
             order=alt.Order("group_order:Q"), tooltip=["method", "group", "people", "pct"],
         ).transform_calculate(group_order="indexof(['Promoters','Passives','Detractors',\"Don't know\"], datum.group)")
             .properties(height=150), width="stretch")
@@ -118,7 +118,7 @@ def fix():
                                x=alt.X("corvale_nps:Q", title="Corvale October NPS"))
     chart = base.mark_bar(height=26, cornerRadiusEnd=3).encode(
         color=alt.Color("tone:N", legend=None, scale=alt.Scale(domain=["bad", "mid", "ok"], range=[c.BAD, c.MARK, c.OK])),
-        tooltip=["label", "what", "corvale_nps"]) + base.mark_text(align="left", dx=6, font=c.MONO, fontSize=13).encode(
+        tooltip=["label", "what", "corvale_nps"]) + base.mark_text(align="left", dx=6, font=c.SANS, fontSize=13, fontWeight=600).encode(
         text=alt.Text("corvale_nps:Q", format=".1f"))
     st.altair_chart(chart.properties(height=200), width="stretch")
     st.caption("Step 2 does not move Corvale. It brings Kestrel’s customers back, which changes Kestrel’s row and the total market.")
@@ -134,7 +134,7 @@ def code():
     steps = {x["tab"]: x for x in s["code_steps"]}
     pick = st.segmented_control("Step", list(steps), default=list(steps)[0], label_visibility="collapsed") or list(steps)[0]
     x = steps[pick]
-    with st.container(border=True):
+    with st.container(border=True, key=c.card()):
         st.subheader(x["title"])
         st.write(x["plain"])
         st.markdown("**Python used:** " + ", ".join(f"`{m}`" for m in x["methods"]))

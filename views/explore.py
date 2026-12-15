@@ -56,17 +56,17 @@ def page():
 
     high = sum(i["severity"] == "high" for i in issues)
     with st.container(horizontal=True, gap="small", wrap=True):
-        st.metric("Rows", f"{len(df):,}", border=True, width=170)
-        st.metric("Columns", f"{len(df.columns):,}", border=True, width=170)
-        st.metric("Problems found", f"{len(issues):,}", border=True, width=170)
-        st.metric("Need attention", f"{high:,}", border=True, width=170)
+        st.metric("Rows", f"{len(df):,}", border=True, width=200)
+        st.metric("Columns", f"{len(df.columns):,}", border=True, width=200)
+        st.metric("Problems found", f"{len(issues):,}", border=True, width=200)
+        st.metric("Need attention", f"{high:,}", border=True, width=200)
 
     st.subheader("What we found")
     if not issues:
         st.success("Nothing looks wrong with this file.")
     for i in sorted(issues, key=lambda x: ["high", "medium", "low"].index(x["severity"])):
         colour, word = SEVERITY[i["severity"]]
-        with st.container(border=True):
+        with st.container(border=True, key=c.card()):
             st.badge(word, color=colour)
             st.markdown(i["message"])
             if i["fix"]:
@@ -81,9 +81,9 @@ def page():
     clean, log = _cleaned(f)
     st.subheader("What the fixes changed")
     with st.container(horizontal=True, gap="small", wrap=True):
-        st.metric("Rows before", f"{len(df):,}", border=True, width=170)
-        st.metric("Rows after", f"{len(clean):,}", border=True, width=170)
-        st.metric("Values changed", f"{sum(e['rows_changed'] for e in log):,}", border=True, width=170)
+        st.metric("Rows before", f"{len(df):,}", border=True, width=200)
+        st.metric("Rows after", f"{len(clean):,}", border=True, width=200)
+        st.metric("Values changed", f"{sum(e['rows_changed'] for e in log):,}", border=True, width=200)
     if log:
         st.dataframe(pd.DataFrame(log).rename(columns={"fix": "Fix", "what": "What changed", "rows_changed": "Rows changed"}),
                      hide_index=True, width="stretch")
@@ -113,59 +113,60 @@ def report(df, meta, issues):
     cats = [col for col, k in kinds.items() if k == "category"]
     scales = profile.scale_columns(df, meta)
     period, _ = profile.period_column(df)
-    tabs = st.tabs(["Each question", "Scores as NPS", "Compare groups", "Over time", "Every column"])
-    with tabs[0]:
-        if not cats:
-            st.info("No question with a short list of answers was found.")
-        else:
-            col = st.selectbox("Question", cats, format_func=lambda x: f"{x}  {meta['column_labels'].get(x, '')}".strip())
-            out = chartkit.file_chart({"id": "column_shares", "column": col}, df, meta, issues)
-            st.altair_chart(out[0], width="stretch")
-            st.dataframe(out[1], hide_index=True, width="stretch")
-    with tabs[1]:
-        if not scales:
-            st.info("No 0 to 10 score was found, so there is no NPS to show.")
-        else:
-            a, b = st.columns(2)
-            col = a.selectbox("Score", scales)
-            group = b.selectbox("Split by", [g for g in cats if g != col] or [None])
-            n = profile.nps(df[col], df[w] if w else None)
-            with st.container(horizontal=True, gap="small", wrap=True):
-                st.metric("NPS", n["nps"], border=True, width=170, help="% scoring 9 or 10 minus % scoring 0 to 6.")
-                st.metric("Promoters", f"{n['promoters']}%", border=True, width=170)
-                st.metric("Detractors", f"{n['detractors']}%", border=True, width=170)
-                st.metric("Base", f"{n['base']:,}", border=True, width=170, help="People who gave a 0 to 10 score.")
-            if group:
-                out = chartkit.file_chart({"id": "nps_by_group", "column": col, "group": group}, df, meta, issues)
-                if out:
-                    st.altair_chart(out[0], width="stretch")
-                    st.dataframe(out[1], hide_index=True, width="stretch")
-                    st.caption("Groups with a base under 30 people move a lot; read them with care.")
-    with tabs[2]:
-        nums = [x for x, k in kinds.items() if k == "number"] + scales
-        if not (cats and nums):
-            st.info("Need at least one question and one group to compare.")
-        else:
-            a, b = st.columns(2)
-            m = a.selectbox("Measure", list(dict.fromkeys(nums)), key="cmp_m")
-            g = b.selectbox("Groups", [x for x in cats if x != m] or cats, key="cmp_g")
-            t = profile.group_table(df, m, g, w, meta)
-            st.altair_chart(chartkit._bar(t.dropna(subset=["mean"]), "mean", "group", title=f"Average {m}"), width="stretch")
-            st.dataframe(t, hide_index=True, width="stretch")
-    with tabs[3]:
-        if not period:
-            st.info("No column saying when each interview happened (month, wave or date) was found.")
-        else:
-            m = st.selectbox("Measure over time", list(dict.fromkeys(scales + [x for x, k in kinds.items() if k == "number"])) or [None],
-                             key="time_m")
-            if m:
-                t = profile.group_table(df, m, period, w, meta).sort_values("group")
-                y = "nps" if m in scales else "mean"
-                import altair as alt
-                st.altair_chart(alt.Chart(t).mark_line(point=True, color=c.ACCENT, interpolate="monotone").encode(
-                    x=alt.X("group:N", title=period, sort=list(t["group"]), axis=alt.Axis(labelAngle=-40)),
-                    y=alt.Y(f"{y}:Q", title=y.upper() if y == "nps" else "Average"),
-                    tooltip=list(t.columns)).properties(height=280), width="stretch")
+    with st.container(border=True, key=c.card()):
+        tabs = st.tabs(["Each question", "Scores as NPS", "Compare groups", "Over time", "Every column"])
+        with tabs[0]:
+            if not cats:
+                st.info("No question with a short list of answers was found.")
+            else:
+                col = st.selectbox("Question", cats, format_func=lambda x: f"{x}  {meta['column_labels'].get(x, '')}".strip())
+                out = chartkit.file_chart({"id": "column_shares", "column": col}, df, meta, issues)
+                st.altair_chart(out[0], width="stretch")
+                st.dataframe(out[1], hide_index=True, width="stretch")
+        with tabs[1]:
+            if not scales:
+                st.info("No 0 to 10 score was found, so there is no NPS to show.")
+            else:
+                a, b = st.columns(2)
+                col = a.selectbox("Score", scales)
+                group = b.selectbox("Split by", [g for g in cats if g != col] or [None])
+                n = profile.nps(df[col], df[w] if w else None)
+                with st.container(horizontal=True, gap="small", wrap=True):
+                    st.metric("NPS", n["nps"], border=True, width=200, help="% scoring 9 or 10 minus % scoring 0 to 6.")
+                    st.metric("Promoters", f"{n['promoters']}%", border=True, width=200)
+                    st.metric("Detractors", f"{n['detractors']}%", border=True, width=200)
+                    st.metric("Base", f"{n['base']:,}", border=True, width=200, help="People who gave a 0 to 10 score.")
+                if group:
+                    out = chartkit.file_chart({"id": "nps_by_group", "column": col, "group": group}, df, meta, issues)
+                    if out:
+                        st.altair_chart(out[0], width="stretch")
+                        st.dataframe(out[1], hide_index=True, width="stretch")
+                        st.caption("Groups with a base under 30 people move a lot; read them with care.")
+        with tabs[2]:
+            nums = [x for x, k in kinds.items() if k == "number"] + scales
+            if not (cats and nums):
+                st.info("Need at least one question and one group to compare.")
+            else:
+                a, b = st.columns(2)
+                m = a.selectbox("Measure", list(dict.fromkeys(nums)), key="cmp_m")
+                g = b.selectbox("Groups", [x for x in cats if x != m] or cats, key="cmp_g")
+                t = profile.group_table(df, m, g, w, meta)
+                st.altair_chart(chartkit._bar(t.dropna(subset=["mean"]), "mean", "group", title=f"Average {m}"), width="stretch")
                 st.dataframe(t, hide_index=True, width="stretch")
-    with tabs[4]:
-        st.dataframe(profile.describe(df, meta), hide_index=True, width="stretch")
+        with tabs[3]:
+            if not period:
+                st.info("No column saying when each interview happened (month, wave or date) was found.")
+            else:
+                m = st.selectbox("Measure over time", list(dict.fromkeys(scales + [x for x, k in kinds.items() if k == "number"])) or [None],
+                                 key="time_m")
+                if m:
+                    t = profile.group_table(df, m, period, w, meta).sort_values("group")
+                    y = "nps" if m in scales else "mean"
+                    import altair as alt
+                    st.altair_chart(alt.Chart(t).mark_line(point=True, color=c.ACCENT, interpolate="monotone").encode(
+                        x=alt.X("group:N", title=period, sort=list(t["group"]), axis=alt.Axis(labelAngle=-40)),
+                        y=alt.Y(f"{y}:Q", title=y.upper() if y == "nps" else "Average"),
+                        tooltip=list(t.columns)).properties(height=280), width="stretch")
+                    st.dataframe(t, hide_index=True, width="stretch")
+        with tabs[4]:
+            st.dataframe(profile.describe(df, meta), hide_index=True, width="stretch")

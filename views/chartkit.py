@@ -25,8 +25,8 @@ def _bar(d, x, y, highlight=None, fmt=".1f", title=None):
     base = alt.Chart(d).encode(y=alt.Y(f"{y}:N", sort=None, title=None, axis=alt.Axis(labelLimit=200)),
                                x=alt.X(f"{x}:Q", title=title))
     return (base.mark_bar(height=20, cornerRadiusEnd=3).encode(
-        color=alt.condition("datum.hl", alt.value(c.ACCENT), alt.value(c.MARK2)), tooltip=list(d.columns.drop("hl")))
-            + base.mark_text(align="left", dx=5, font=c.MONO).encode(text=alt.Text(f"{x}:Q", format=fmt))
+        color=alt.condition("datum.hl", alt.value(c.ACCENT), alt.value(c.MARK)), tooltip=list(d.columns.drop("hl")))
+            + base.mark_text(align="left", dx=5, font=c.SANS, fontWeight=600).encode(text=alt.Text(f"{x}:Q", format=fmt))
             ).properties(height=max(120, 34 * len(d)))
 
 
@@ -76,7 +76,7 @@ def tracker_chart(spec, raw, labels, key):
         chart = alt.Chart(d).mark_bar(height=28).encode(
             y=alt.Y("method:N", title=None, sort=["Old report", "Correct"]), x=alt.X("pct:Q", title="% of people"),
             color=alt.Color("group:N", sort=groups, title=None, legend=alt.Legend(orient="top"),
-                            scale=alt.Scale(domain=groups, range=[c.OK, c.MARK, c.BAD, c.ACCENT])),
+                            scale=alt.Scale(domain=groups, range=[c.OK, c.NEUTRAL, c.BAD, c.ACCENT])),
             tooltip=["method", "group", "people", "pct"]).properties(height=140)
         return chart, d, "Corvale in September: the old formula counted “don’t know” as unhappy."
     if k == "duplicates_by_day":

@@ -41,7 +41,7 @@ def nps_by_bank(summary, focus):
     )
     bars = base.mark_bar(height=22, cornerRadiusEnd=3).encode(
         color=alt.condition("datum.focus", alt.value(c.ACCENT), alt.value(c.MARK)))
-    labels = base.mark_text(align="left", dx=6, font=c.MONO, fontSize=13).encode(
+    labels = base.mark_text(align="left", dx=6, font=c.SANS, fontSize=13, fontWeight=600).encode(
         text=alt.Text("NPS:Q", format=".1f"), color=alt.condition("datum.focus", alt.value(c.INK), alt.value(c.MUTED)))
     return (bars + labels).properties(height=260)
 
@@ -56,7 +56,7 @@ def make_up(summary, focus):
         y=alt.Y("Brand:N", sort=BRANDS, title=None, axis=alt.Axis(labelLimit=160)),
         x=alt.X("pct:Q", stack="normalize", title=None, axis=alt.Axis(format="%")),
         color=alt.Color("group:N", sort=PARTS, title=None, legend=alt.Legend(orient="top", labelExpr="replace(datum.label, ' %', '')"),
-                        scale=alt.Scale(domain=PARTS, range=[c.OK, c.MARK, c.BAD])),
+                        scale=alt.Scale(domain=PARTS, range=[c.OK, c.NEUTRAL, c.BAD])),
         opacity=alt.condition("datum.focus", alt.value(1), alt.value(0.55)),
         order="order:Q",
         tooltip=["Brand:N", "group:N", alt.Tooltip("pct:Q", format=".1f", title="%")],
@@ -148,7 +148,7 @@ def page():
     result = c.run(raw, labels, key, month, not as_sent)
     label = c.month_name(month)
 
-    with st.container(border=True):
+    with st.container(border=True, key=c.card()):
         st.subheader("Checks")
         ok = c.show_checks(result.checks, label)
 
@@ -165,52 +165,54 @@ def page():
     with st.container(horizontal=True, gap="small", wrap=True):
         change = _num(row["Change vs previous month"])
         st.metric("NPS", row["NPS"] if isinstance(row["NPS"], str) else f"{row['NPS']:.1f}",
-                  delta=None if change is None else f"{change:+.1f} on last month",
-                  border=True, width=170, help="Promoters % minus detractors %, among people who gave a 0 to 10 score.")
-        st.metric("Promoters", f"{row['Promoters %']:.1f}%" if _num(row["Promoters %"]) is not None else row["Promoters %"], border=True, width=170)
+                  delta=None if change is None else f"{change:+.1f}",
+                  border=True, width=180, help="Promoters % minus detractors %, among people who gave a 0 to 10 score. The small figure is the change on last month.")
+        st.metric("Promoters", f"{row['Promoters %']:.1f}%" if _num(row["Promoters %"]) is not None else row["Promoters %"], border=True, width=180)
         st.metric("Detractors", f"{row['Detractors %']:.1f}%" if _num(row["Detractors %"]) is not None else row["Detractors %"],
-                  border=True, width=170)
+                  border=True, width=180)
         st.metric("Satisfied", f"{row['Satisfied %']:.1f}%" if _num(row["Satisfied %"]) is not None else row["Satisfied %"],
-                  border=True, width=170, help="Scored 4 or 5 out of 5.")
-        st.metric("Base", f"{int(row['Base (n)']):,}", border=True, width=170, help="People who gave a 0 to 10 score.")
+                  border=True, width=180, help="Scored 4 or 5 out of 5.")
+        st.metric("Base", f"{int(row['Base (n)']):,}", border=True, width=180, help="People who gave a 0 to 10 score.")
 
     left, right = st.columns(2, gap="large")
-    with left:
+    with left.container(border=True, key=c.card()):
         st.markdown("**NPS by bank**")
         st.altair_chart(nps_by_bank(s, focus), width="stretch")
-    with right:
+    with right.container(border=True, key=c.card()):
         st.markdown("**What each score is made of**")
         st.altair_chart(make_up(s, focus), width="stretch")
 
-    st.markdown("**The summary the client gets**")
-    st.dataframe(colour_table(s), hide_index=True, width="stretch")
-    st.caption("Weighted. * means a base under 30 people, not shown. n/a means no earlier month in the file.")
+    with st.container(border=True, key=c.card()):
+        st.markdown("**The summary the client gets**")
+        st.dataframe(colour_table(s), hide_index=True, width="stretch")
+        st.caption("Weighted. * means a base under 30 people, not shown. n/a means no earlier month in the file.")
 
-    tab_month, tab_roll, tab_compare = st.tabs(["Month by month", "Three-month trend", "Compare two months"])
-    with tab_month:
-        hist = history(raw, labels, key, not as_sent)
-        st.caption("Single months move a lot on bases of 40 to 120 people. Hover to read every bank; click a legend name to isolate it.")
-        st.altair_chart(month_lines(hist, focus, month), width="stretch")
-    with tab_roll:
-        st.caption("Each point pools three months of interviews, as on the workbook's Trend sheet.")
-        st.altair_chart(rolling(result.trend, focus), width="stretch")
-        st.dataframe(result.trend, hide_index=True, width="stretch")
-    with tab_compare:
-        earlier = [m for m in months if m < month]
-        if not earlier:
-            st.info("There is no earlier month in the file to compare with.")
-        else:
-            other = st.selectbox("Compare with", earlier[::-1], format_func=c.month_name)
-            r2 = c.run(raw, labels, key, other, not as_sent)
-            if not r2.ok:
-                st.warning(f"{c.month_name(other)} has a failed check, so it has no figures to compare.")
+    with st.container(border=True, key=c.card()):
+        tab_month, tab_roll, tab_compare = st.tabs(["Month by month", "Three-month trend", "Compare two months"])
+        with tab_month:
+            hist = history(raw, labels, key, not as_sent)
+            st.caption("Single months move a lot on bases of 40 to 120 people. Hover to read every bank; click a legend name to isolate it.")
+            st.altair_chart(month_lines(hist, focus, month), width="stretch")
+        with tab_roll:
+            st.caption("Each point pools three months of interviews, as on the workbook's Trend sheet.")
+            st.altair_chart(rolling(result.trend, focus), width="stretch")
+            st.dataframe(result.trend, hide_index=True, width="stretch")
+        with tab_compare:
+            earlier = [m for m in months if m < month]
+            if not earlier:
+                st.info("There is no earlier month in the file to compare with.")
             else:
-                st.altair_chart(side_by_side(s, r2.summary, label, c.month_name(other), focus), width="stretch")
-                a, b = st.columns(2)
-                a.markdown(f"**{label}**")
-                a.dataframe(colour_table(s[["Brand", "Base (n)", "NPS"]]), hide_index=True, width="stretch")
-                b.markdown(f"**{c.month_name(other)}**")
-                b.dataframe(colour_table(r2.summary[["Brand", "Base (n)", "NPS"]]), hide_index=True, width="stretch")
+                other = st.selectbox("Compare with", earlier[::-1], format_func=c.month_name)
+                r2 = c.run(raw, labels, key, other, not as_sent)
+                if not r2.ok:
+                    st.warning(f"{c.month_name(other)} has a failed check, so it has no figures to compare.")
+                else:
+                    st.altair_chart(side_by_side(s, r2.summary, label, c.month_name(other), focus), width="stretch")
+                    a, b = st.columns(2)
+                    a.markdown(f"**{label}**")
+                    a.dataframe(colour_table(s[["Brand", "Base (n)", "NPS"]]), hide_index=True, width="stretch")
+                    b.markdown(f"**{c.month_name(other)}**")
+                    b.dataframe(colour_table(r2.summary[["Brand", "Base (n)", "NPS"]]), hide_index=True, width="stretch")
 
     st.subheader("Take it away")
     with st.container(horizontal=True, gap="small", wrap=True):
