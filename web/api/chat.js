@@ -1,86 +1,150 @@
-// Vercel Node serverless function: POST /api/chat with { messages: [{ role, content }, ...] }.
-// Answers questions about the October report using only the figures in /data/site.json.
-// Off (501) unless ANTHROPIC_API_KEY is set, because every answer is paid for by the key's owner.
+// Vercel Node function: POST /api/chat with { messages: [{ role, content }], notes: [string] }.
+// Answers only from the facts in /data/site.json (written by export_site.py from the project's Python code),
+// under the same rules as the Streamlit app. Every number in the answer is checked against the cited facts.
+// Off (501) unless NVIDIA_API_KEY is set as a Vercel environment variable. The key never reaches the browser.
 
+const URL = 'https://integrate.api.nvidia.com/v1/chat/completions';
 const MAX_MESSAGES = 12;
-const MAX_CHARS = 1000;
+const MAX_QUESTION = 1000;
+const MAX_ANSWER = 4000;
+const MAX_NOTES = 20;
 
-const SYSTEM = `You explain a bank survey tracker to a non-technical operations manager.
-Use plain English and short sentences. Explain any technical word in one line.
-Use only the figures in the CONTEXT below. Never invent, estimate or recalculate a number; quote figures exactly as given.
-If the answer is not in the CONTEXT, say plainly that it is not in the data.
-Keep answers short: a few sentences, or a short list.`;
-
-function validate(messages) {
+export function validate(messages, notes) {
   if (!Array.isArray(messages) || messages.length === 0) return 'Send at least one message.';
   if (messages.length > MAX_MESSAGES) return `Send at most ${MAX_MESSAGES} messages.`;
   for (const m of messages) {
     if (!m || (m.role !== 'user' && m.role !== 'assistant') || typeof m.content !== 'string' || !m.content.trim()) {
       return 'Each message needs a role (user or assistant) and some text.';
     }
-    if (m.content.length > MAX_CHARS) return `Each message must be ${MAX_CHARS} characters or fewer.`;
+    if (m.content.length > (m.role === 'user' ? MAX_QUESTION : MAX_ANSWER)) return 'A message is too long.';
   }
   if (messages[0].role !== 'user' || messages[messages.length - 1].role !== 'user') {
     return 'The conversation must start and end with a question.';
   }
+  if (notes !== undefined && (!Array.isArray(notes) || notes.length > MAX_NOTES || notes.some((n) => typeof n !== 'string' || n.length > 300))) {
+    return `Send at most ${MAX_NOTES} notes of 300 characters each.`;
+  }
   return '';
 }
 
-function context(site) {
-  const latest = site.report[site.latest_month];
-  const brief = (c) => ({ name: c.name, status: c.status, message: c.message });
-  return JSON.stringify({
-    headline: site.headline,
-    nps_compare: site.nps_compare,
-    fix_steps: site.fix_steps,
-    september_sums: site.september_sums,
-    latest_month: { label: latest.label, ok: latest.ok, summary: latest.summary, checks: latest.checks.map(brief) },
-    october_file_as_sent_checks: site.as_sent_checks.map(brief),
-  });
+// ---- the same checks as tracker/grounding.py -------------------------------------------------
+export function numbersIn(text) {
+  const t = String(text).replace(/^\s*\d+[.)]\s/gm, ' ');
+  const out = [];
+  for (const m of t.matchAll(/(?<![\w.])([−-]?\d[\d,]*(?:\.\d+)?)%?/g)) {
+    const n = Number(m[1].replace(/,/g, '').replace('−', '-'));
+    if (!Number.isNaN(n)) out.push(n);
+  }
+  return out;
+}
+
+function matches(n, allowed) {
+  for (const a of allowed) {
+    if (Math.abs(n - a) < 0.051 || Math.abs(Math.abs(n) - Math.abs(a)) < 0.051) return true;
+    if (Number.isInteger(n) && Math.round(a) === n && Math.abs(a) >= 1) return true;
+  }
+  return false;
+}
+
+export function verify(answer, sources, facts, question = '') {
+  const byId = new Map(facts.map((f) => [f.id, f]));
+  const unknown = sources.filter((s) => !byId.has(s));
+  const allowed = new Set(numbersIn(question));
+  for (const s of sources) {
+    const f = byId.get(s);
+    if (!f) continue;
+    numbersIn(f.label).forEach((x) => allowed.add(x));
+    if (typeof f.value === 'number') allowed.add(f.value);
+    else numbersIn(f.value).forEach((x) => allowed.add(x));
+  }
+  const nums = numbersIn(answer);
+  const unsupported = nums.filter((n) => !matches(n, allowed));
+  return { ok: unknown.length === 0 && unsupported.length === 0, unsupported, unknown_sources: unknown, checked: nums.length };
+}
+
+export function parseReply(text, chartIds) {
+  const raw = String(text || '').trim();
+  const m = raw.match(/\{[\s\S]*\}/);
+  let obj = null;
+  try { obj = m ? JSON.parse(m[0]) : null; } catch { obj = null; }
+  if (!obj || typeof obj.answer !== 'string') return { answer: raw.slice(0, MAX_ANSWER), sources: [], chart: null, followups: [], parsed: false };
+  const sources = (Array.isArray(obj.sources) ? obj.sources : []).filter((s) => typeof s === 'string').slice(0, 20);
+  let chart = null;
+  if (obj.chart && typeof obj.chart === 'object' && chartIds.has(obj.chart.id)) {
+    chart = {};
+    for (const k of ['id', 'brand', 'month']) if (typeof obj.chart[k] === 'string' || typeof obj.chart[k] === 'number') chart[k] = String(obj.chart[k]);
+  }
+  const followups = (Array.isArray(obj.followups) ? obj.followups : []).filter((f) => typeof f === 'string').slice(0, 3);
+  return { answer: obj.answer.slice(0, MAX_ANSWER), sources, chart, followups, parsed: true };
+}
+
+function system(a, notes) {
+  const facts = a.facts.map((f) => `${f.id} | ${f.label} | ${f.value}${typeof f.value === 'number' ? f.unit : ''}`).join('\n');
+  const charts = a.charts.map((c) => `${c.id}: ${c.when}${c.params ? ` Params: ${c.params}` : ''}`).join('\n');
+  const n = notes.length ? notes.map((x) => `- ${x}`).join('\n') : '- none';
+  return `${a.rules}\n\nDATASET: Corvale NPS tracker (October 2026 investigation)\n\nNOTES the user asked you to remember (preferences, not data):\n${n}\n\nCHARTS:\n${charts}\n\nFACTS (id | what it is | value):\n${facts}`;
+}
+
+async function call(key, models, messages) {
+  let last = 'no model answered';
+  for (const model of models) {
+    try {
+      const r = await fetch(URL, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model, messages, temperature: 0.1, max_tokens: 1800, response_format: { type: 'json_object' } }),
+        signal: AbortSignal.timeout(55000),
+      });
+      if (r.status === 401 || r.status === 403) throw Object.assign(new Error('The AI key was refused.'), { fatal: true });
+      if (!r.ok) { last = `${model}: ${r.status}`; continue; }
+      const out = await r.json();
+      const text = out?.choices?.[0]?.message?.content;
+      if (text) return { text, model };
+      last = `${model} returned nothing`;
+    } catch (e) {
+      if (e.fatal) throw e;
+      last = `${model}: ${e.name}`;
+    }
+  }
+  throw new Error(last);
 }
 
 export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
-    return res.status(405).json({ error: 'Use POST.' });
-  }
-  const key = process.env.ANTHROPIC_API_KEY;
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST.' });
+  const key = process.env.NVIDIA_API_KEY;
   if (!key) return res.status(501).json({ error: 'Chat is switched off on this site.' });
 
-  let body;
-  try {
-    body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};
-  } catch {
-    return res.status(400).json({ error: 'The request was not valid JSON.' });
+  let body = req.body;
+  if (typeof body === 'string') {
+    try { body = JSON.parse(body); } catch { return res.status(400).json({ error: 'Send JSON.' }); }
   }
-  const problem = validate(body.messages);
+  const messages = body?.messages;
+  const notes = body?.notes ?? [];
+  const problem = validate(messages, notes);
   if (problem) return res.status(400).json({ error: problem });
-  const messages = body.messages.map((m) => ({ role: m.role, content: m.content }));
 
   try {
-    const siteRes = await fetch(`https://${req.headers.host}/data/site.json`);
-    if (!siteRes.ok) throw new Error(`site.json returned ${siteRes.status}`);
-    const site = await siteRes.json();
-
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({
-        model: process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5',
-        max_tokens: 600,
-        system: `${SYSTEM}\n\nCONTEXT (JSON):\n${context(site)}`,
-        messages,
-      }),
-    });
-    const data = await r.json();
-    if (!r.ok) {
-      console.error('Anthropic API error', r.status, data?.error?.message);
-      return res.status(502).json({ error: 'The chat service is not available right now. Please try again later.' });
+    const site = await (await fetch(`${req.headers['x-forwarded-proto'] || 'https'}://${req.headers.host}/data/site.json`)).json();
+    const a = site.assistant;
+    const preferred = process.env.NVIDIA_MODEL;
+    const models = preferred ? [preferred, ...a.models.filter((m) => m !== preferred)] : a.models;
+    const chartIds = new Set(a.charts.map((c) => c.id));
+    const convo = [{ role: 'system', content: system(a, notes) }, ...messages.slice(-9)];
+    let { text, model } = await call(key, models, convo);
+    let reply = parseReply(text, chartIds);
+    if (!reply.parsed) {
+      ({ text, model } = await call(key, [model], [...convo, { role: 'assistant', content: text.slice(0, 2000) },
+        { role: 'user', content: 'That was not one complete JSON object. Reply again, shorter, as the JSON object only.' }]));
+      reply = parseReply(text, chartIds);
     }
-    const reply = (data.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim();
-    return res.status(200).json({ reply: reply || 'Sorry, I could not answer that.' });
+    const question = messages[messages.length - 1].content;
+    const byId = new Map(a.facts.map((f) => [f.id, f]));
+    return res.status(200).json({
+      answer: reply.answer, sources: reply.sources, chart: reply.chart, followups: reply.followups, model,
+      check: verify(reply.answer, reply.sources, a.facts, question),
+      cited: reply.sources.filter((s) => byId.has(s)).map((s) => byId.get(s)),
+    });
   } catch (e) {
-    console.error('chat failed', e);
-    return res.status(500).json({ error: 'Something went wrong. Please try again.' });
+    return res.status(502).json({ error: e.fatal ? e.message : 'The assistant could not answer just now. Try again.' });
   }
 }

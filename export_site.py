@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 import pandas as pd
 
 import clean_data
-from tracker import config, data, metrics, pipeline, story
+from tracker import assistant, config, data, grounding, metrics, pipeline, story
 
 WEB = config.ROOT / "web" / "public" / "data"
 
@@ -58,6 +58,9 @@ def main():
         report=report,
         latest_month=str(months[-1]),
         min_base=config.MIN_BASE,
+        # The chat (web/api/chat.js) answers only from these facts, under the same rules as the Streamlit app.
+        assistant=dict(rules=assistant.RULES, models=assistant.MODELS, charts=grounding.TRACKER_CHARTS,
+                       facts=grounding.tracker_facts(raw, labels)),
     )
     WEB.mkdir(parents=True, exist_ok=True)
     (WEB / "site.json").write_text(json.dumps(site, ensure_ascii=False, indent=1), encoding="utf-8")

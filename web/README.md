@@ -31,15 +31,15 @@ Locally it says the chat is not available here.
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
    - **Install Command:** leave the default (`npm install`)
-4. Environment variables (optional): `ANTHROPIC_API_KEY` turns the Ask tab on; `ANTHROPIC_MODEL` overrides the
-   default model (`claude-sonnet-5-5`).
+4. Environment variables (optional): `NVIDIA_API_KEY` turns the Ask tab on; `NVIDIA_MODEL` overrides the
+   default model (`nvidia/nemotron-3-ultra-550b-a55b`). The key is from build.nvidia.com.
 5. **Deploy.** Share the `*.vercel.app` link.
 
 Or from the command line: `cd web && npx vercel` (first time, accept the detected Vite settings), then
 `npx vercel --prod`.
 
-**About the chat:** every question spends credit on the API key's owner's account, and anyone with the link can
-ask. Leave `ANTHROPIC_API_KEY` unset unless the chat is needed; without it the Ask tab says "Chat is switched off
+**About the chat:** every question counts against the NVIDIA key's free allowance, and anyone with the link can
+ask. Leave `NVIDIA_API_KEY` unset unless the chat is needed; without it the Ask tab says "Chat is switched off
 on this site" and costs nothing. The function accepts at most 12 messages of up to 1,000 characters each and
 600 tokens per answer.
 

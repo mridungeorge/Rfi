@@ -12,7 +12,7 @@ python clean_data.py                 # make the fixed data file, one step at a t
 python build.py 2026-10              # checks, then the workbook, into output/
 python build.py 2026-10 --no-fixes   # check the file exactly as delivered (shows what the checks catch)
 streamlit run app.py                 # live report (any month, any uploaded file) plus the October investigation
-python -m pytest -q                  # 13 tests
+python -m pytest -q                  # 39 tests
 python export_site.py                # figures for the React site -> web/public/data/site.json (+ raw and fixed CSVs)
 
 cd web && npm install && npm run build && npm run preview   # the explainer site, http://localhost:4173
@@ -37,8 +37,10 @@ no workbook was written. Other options: `--data path/to/file.sav`, `--out folder
 | `tracker/workbook.py` | Writes the figures into the template layout. |
 | `tracker/story.py` | The investigation as data: duplicates, bank codes, September breakdown, fix steps, code snippets, row flags. |
 | `build.py`, `app.py` | The one command, and the Streamlit app. |
-| `views/` | Streamlit pages: `report.py` (month slider, bank to follow, checks, charts, compare months, workbook download, upload a new `.sav`), `explain.py` (the October investigation), `common.py` (caching, theme). |
+| `views/` | Streamlit pages: `report.py` (month slider, bank to follow, checks, charts, compare months, workbook download, upload a new `.sav`), `explain.py` (the October investigation), `common.py` (caching, theme), `ask.py` (AI chat with charts and sources), `memory.py` (saved conversations and notes), `chartkit.py` (the charts the AI may pick), `explore.py` (analyse any file). |
 | `.streamlit/config.toml` | The app's theme, matching the React site. Deploy steps: `DEPLOY_STREAMLIT.md`. |
+| `tracker/grounding.py`, `tracker/assistant.py` | The AI chat's guard rails: the list of facts it may quote (each with its source), strict reply parsing, a check of every number in an answer, and the NVIDIA API call. |
+| `tracker/profile.py` | Any-file analysis: read `.sav`/`.csv`/`.xlsx`, find problems, apply chosen fixes with a log, report figures. |
 | `export_site.py` | Writes `web/public/data/site.json` and the CSVs the React site shows. |
 | `web/` | The React explainer site (Vite, hand-drawn SVG charts, scroll motion) and `web/api/chat.js`, the optional chat function. |
 | `clean_data.py` | Writes the fixed data file step by step (copies out, Kestrel recoded), with a log of every row changed. |

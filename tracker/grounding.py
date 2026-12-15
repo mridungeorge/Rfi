@@ -1,0 +1,179 @@
+"""Guard rails for the AI chat: no figure reaches a reader unless it can be traced to the data.
+
+1. Facts. Every figure the chat may use is a fact: an id, a plain label, the value and the code that
+   produced it. The model sees only these, never the raw file.
+2. Replies. The model answers in JSON: the answer, the fact ids it relied on, and at most one chart
+   from a fixed catalogue. The chart is drawn from the data by our code, never from numbers the
+   model writes.
+3. Checking. Every number in the answer must appear in a cited fact (or in the question). Anything
+   else is shown to the reader as unverified.
+"""
+import json
+import re
+
+from . import config, data, metrics, pipeline, story
+
+NUM = re.compile(r"(?<![\w.])([−\-]?\d[\d,]*(?:\.\d+)?)(%?)")
+LIST_MARKER = re.compile(r"^\s*\d+[.)]\s", re.M)
+
+
+def fact(id, label, value, source, unit=""):
+    return {"id": id, "label": label, "value": value, "unit": unit, "source": source}
+
+
+def numbers_in(text):
+    """Every number written in the text, as floats. Real minus signs and thousands commas are understood."""
+    text = LIST_MARKER.sub(" ", str(text))
+    out = []
+    for m in NUM.finditer(text):
+        s = m.group(1).replace(",", "").replace("−", "-")
+        try:
+            out.append(float(s))
+        except ValueError:
+            continue
+    return [int(x) if x.is_integer() and abs(x) >= 1000 else x for x in out]
+
+
+def _matches(n, allowed):
+    for a in allowed:
+        if abs(n - a) < 0.051 or abs(abs(n) - abs(a)) < 0.051:  # "down 2.3" for a change of -2.3
+            return True
+        if float(n).is_integer() and round(a) == n and abs(a) >= 1:  # rounded to a whole number
+            return True
+    return False
+
+
+def verify(answer, sources, facts, question=""):
+    """Check that every number in the answer comes from a cited fact or from the question."""
+    by_id = {f["id"]: f for f in facts}
+    unknown = [s for s in sources if s not in by_id]
+    allowed = set(numbers_in(question))
+    for s in sources:
+        if s in by_id:
+            f = by_id[s]
+            allowed.update(numbers_in(f["label"]))
+            if isinstance(f["value"], (int, float)) and not isinstance(f["value"], bool):
+                allowed.add(float(f["value"]))
+            else:
+                allowed.update(numbers_in(f["value"]))
+    unsupported = [n for n in numbers_in(answer) if not _matches(n, allowed)]
+    return {"ok": not unknown and not unsupported, "unsupported": unsupported, "unknown_sources": unknown,
+            "checked": len(numbers_in(answer))}
+
+
+def parse_reply(text, chart_ids):
+    """Read the model's JSON reply strictly. Anything unexpected is dropped, never executed."""
+    raw = str(text or "").strip()
+    m = re.search(r"\{.*\}", raw, re.S)
+    obj = None
+    if m:
+        try:
+            obj = json.loads(m.group(0))
+        except json.JSONDecodeError:
+            obj = None
+    if not isinstance(obj, dict) or not isinstance(obj.get("answer"), str):
+        return {"answer": raw[:4000], "sources": [], "chart": None, "followups": [], "parsed": False}
+    sources = [s for s in obj.get("sources", []) if isinstance(s, str)][:20]
+    chart = obj.get("chart")
+    if not (isinstance(chart, dict) and chart.get("id") in chart_ids):
+        chart = None
+    else:
+        chart = {k: v for k, v in chart.items() if k in ("id", "brand", "month", "column", "group") and isinstance(v, (str, int))}
+    followups = [f for f in obj.get("followups", []) if isinstance(f, str)][:3]
+    return {"answer": obj["answer"][:4000], "sources": sources, "chart": chart, "followups": followups, "parsed": True}
+
+
+# ---- the charts the model may choose for the tracker (drawn by views/chartkit.py and web/src/pages/Ask.jsx)
+TRACKER_CHARTS = [
+    {"id": "nps_by_bank", "when": "Compare every bank's NPS in one month.", "params": "month: YYYYMM (default latest)"},
+    {"id": "bank_history", "when": "How one bank's single-month NPS moved over time.", "params": "brand: one of " + ", ".join(b for b, _ in config.BRANDS)},
+    {"id": "score_mix", "when": "Promoters, passives and detractors for every bank in one month.", "params": "month: YYYYMM"},
+    {"id": "fix_steps", "when": "How Corvale's October figure moved with each fix (4.8 to 18.8)."},
+    {"id": "sent_vs_correct", "when": "September as sent to the client against September by the spec, every bank."},
+    {"id": "september_old_vs_correct", "when": "Why the old formula was wrong: how 'don't know' was counted."},
+    {"id": "duplicates_by_day", "when": "Interviews per day in October, showing the days sent twice."},
+]
+
+
+# ---- the tracker's facts -------------------------------------------------------------------
+HEADLINE = {
+    "total_rows": "Rows in the supplier's October 2026 file",
+    "oct_rows": "Interviews dated October 2026 in the file as sent",
+    "duplicates": "October interviews that were in the file twice",
+    "corvale_duplicates": "Of the duplicated interviews, how many were Corvale customers",
+    "kestrel_new_code": "October interviews that arrived under the unknown bank code 14 (Kestrel)",
+    "corvale_draft": "Corvale Bank NPS, October 2026, in the first (wrong) draft",
+    "corvale_correct": "Corvale Bank NPS, October 2026, corrected",
+    "corvale_change": "Corvale Bank NPS change from September to October 2026 (corrected)",
+    "corvale_sep_sent": "Corvale Bank NPS, September 2026, as sent to the client (old formula)",
+    "corvale_sep_correct": "Corvale Bank NPS, September 2026, by the spec",
+    "sep_dont_know": "Corvale customers in September 2026 who answered \"don't know\"",
+    "sep_people": "Corvale customers interviewed in September 2026",
+}
+
+
+def tracker_facts(raw, labels, month=None):
+    """Every figure the chat may quote about the tracker, each with the function that produced it."""
+    out = [fact("definition.nps", "NPS definition: % promoters (scored 9 or 10) minus % detractors (0 to 6), "
+                "among people who gave a 0 to 10 score; runs from -100 to +100", "", "report spec")]
+    h = story.headline(raw)
+    out += [fact(f"headline.{k}", label, h[k], "tracker.story.headline") for k, label in HEADLINE.items() if k in h]
+    for r in story.nps_compare(raw):
+        b = r["brand"]
+        key = b.lower().replace(" ", "_")
+        for k, what in [("sep_sent", "September 2026 NPS as sent"), ("sep_correct", "September 2026 NPS by the spec"),
+                        ("oct_draft", "October 2026 NPS in the first draft"), ("oct_correct", "October 2026 NPS corrected"),
+                        ("change", "NPS change September to October 2026, corrected")]:
+            if r[k] is not None:
+                out.append(fact(f"compare.{key}.{k}", f"{b}: {what}", r[k], "tracker.story.nps_compare"))
+    for s in story.fix_steps(raw):
+        out.append(fact(f"fix.step{s['step']}", f"Corvale October 2026 NPS after fix step {s['step']} "
+                        f"({s['what']}); rows in file {s['rows']}, rows changed {s['changed']}",
+                        s["corvale_nps"], "tracker.story.fix_steps"))
+    sums = story.september_sums(raw)
+    for k, v in sums["old"].items():
+        out.append(fact(f"sepsum.old.{k}", f"Corvale September 2026, old formula: {k.replace('_', ' ')}", v,
+                        "tracker.story.september_sums", unit="" if k == "nps" else "%"))
+    for k, v in sums["correct"].items():
+        out.append(fact(f"sepsum.correct.{k}", f"Corvale September 2026, by the spec: {k}", v,
+                        "tracker.story.september_sums", unit="" if k == "nps" else "%"))
+    out += month_facts(raw, labels, month)
+    return out
+
+
+def month_facts(raw, labels, month=None, fixes=True):
+    """The client summary for one month (default the latest), plus single-month NPS history per bank."""
+    months = sorted(int(m) for m in raw["wave_month"].dropna().unique())
+    month = month or months[-1]
+    out = [fact("coverage.months", "Months in the file (first to last) and how many",
+                f"{metrics.month_label(months[0])} to {metrics.month_label(months[-1])}, {len(months)} months",
+                "tracker.data.load_raw (wave_month)")]
+    for m in months:
+        r = pipeline.run_on(raw, labels, m, apply_fixes=fixes)
+        name = metrics.month_label(m)
+        if not r.ok:
+            failed = "; ".join(c.name for c in r.checks if c.status == "FAIL")
+            out.append(fact(f"m{m}.status", f"{name}: report not built, failed checks", failed, "tracker.pipeline.run_on"))
+            continue
+        for row in r.summary.to_dict("records"):
+            key = row["Brand"].lower().replace(" ", "_")
+            if m == month:
+                for col, v in row.items():
+                    if col == "Brand" or v is None:
+                        continue
+                    out.append(fact(f"m{m}.{key}.{col}", f"{row['Brand']}, {name}: {col}", v,
+                                    "tracker.pipeline.run_on (summary)", unit="%" if "%" in col else ""))
+            else:
+                out.append(fact(f"m{m}.{key}.NPS", f"{row['Brand']}, {name}: NPS", row["NPS"],
+                                "tracker.pipeline.run_on (summary)"))
+        if m == month:
+            for c in r.checks:
+                if c.status != "PASS":
+                    out.append(fact(f"m{m}.check.{c.name}", f"{name} check '{c.name}' ({c.status})", c.message,
+                                    "tracker.checks"))
+    return out
+
+
+def load_tracker():
+    raw, labels = data.load_raw(config.DATA_FILE)
+    return raw, labels

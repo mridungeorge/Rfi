@@ -334,3 +334,27 @@ h2 { font-size: clamp(var(--text-lg), 1rem + 1vw, var(--text-xl)); }
 }
 @media (max-width: 40rem) { .toolbar > .field { flex: 1 1 100%; } .toolbar select, .toolbar input[type="search"] { width: 100%; } }
 .stack { display: grid; gap: var(--space-xl); min-width: 0; } .stack > * { min-width: 0; }
+
+/* ---- ask: answers with charts and sources, conversations and notes beside ---------------------- */
+.ask-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 18rem); gap: var(--space-lg); align-items: start; }
+@media (max-width: 56rem) { .ask-layout { grid-template-columns: minmax(0, 1fr); } }
+.chat-log { max-height: none; }
+.msg.answer { max-width: 100%; width: 100%; white-space: normal; display: grid; gap: var(--space-sm); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); }
+.msg.answer p, .msg.answer ul { margin: 0; }
+.msg.answer ul { padding-inline-start: var(--space-md); }
+.answer-chart { margin: 0; }
+.checked { font-size: var(--text-sm); margin: 0; }
+.checked.ok { color: var(--color-ok); }
+.checked.warn { color: var(--color-warn-ink); }
+.source-list { display: grid; gap: var(--space-2xs); padding-inline-start: var(--space-md); font-size: var(--text-sm); }
+.ask-side { display: grid; gap: var(--space-sm); }
+.ask-side h2 { font-size: var(--text-lg); margin: 0; }
+.conv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xs); }
+.conv-list li { display: flex; gap: var(--space-xs); align-items: center; min-width: 0; }
+.conv { flex: 1; min-width: 0; text-align: start; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: none; border: 0; padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius-pill); color: var(--color-ink-2); cursor: pointer; font: inherit; transition: background-color var(--dur-micro) var(--ease-out); }
+.conv:hover { background: var(--color-paper-3); }
+.conv[aria-current="true"] { background: var(--color-accent-soft); color: var(--color-ink); }
+.conv-x { background: none; border: 0; color: var(--color-muted); font: inherit; font-size: var(--text-sm); cursor: pointer; text-decoration: underline; padding: var(--space-2xs); }
+.conv-x:hover { color: var(--color-bad); }
+.note-text { flex: 1; min-width: 0; font-size: var(--text-sm); color: var(--color-ink-2); }
+.chart .bar.acc { fill: var(--color-accent); }

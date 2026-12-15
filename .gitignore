@@ -9,3 +9,6 @@ web/.vercel/
 .env
 .env.*
 *.log
+.streamlit/secrets.toml
+web/.env*
+chat_memory.db

@@ -6,15 +6,22 @@ calculates a figure. Pages live in views/.
 """
 import streamlit as st
 
-from views import common, explain, report
+from views import ask, common, explain, explore, memory, report
 
 st.set_page_config(page_title="Corvale NPS tracker", page_icon=":material/monitoring:", layout="wide")
 common.setup()
 st.session_state["src"] = common.source()
+memory.owner()
 
+pages = {
+    "report": st.Page(report.page, title="Monthly report", icon=":material/table_chart:", default=True),
+    "ask": st.Page(ask.page, title="Ask the data", icon=":material/forum:", url_path="ask"),
+    "explore": st.Page(explore.page, title="Analyse any file", icon=":material/upload_file:", url_path="analyse"),
+}
+st.session_state["pages"] = pages
 nav = st.navigation(
     {
-        "Report": [st.Page(report.page, title="Monthly report", icon=":material/table_chart:", default=True)],
+        "Report": [pages["report"], pages["ask"], pages["explore"]],
         "October investigation": [
             st.Page(explain.overview, title="Overview", icon=":material/summarize:", url_path="overview"),
             st.Page(explain.wrong, title="What went wrong", icon=":material/error:", url_path="wrong"),
