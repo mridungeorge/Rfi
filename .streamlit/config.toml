@@ -1,0 +1,38 @@
+# Console theme, paper colourway: the same palette and faces as the React site (web/src/tokens.css).
+[theme]
+base = "light"
+primaryColor = "#925100"            # amber: a person's action, the current selection
+backgroundColor = "#f8f6f2"
+secondaryBackgroundColor = "#f0ede7"
+textColor = "#17130f"
+linkColor = "#005ca5"
+borderColor = "#dddad5"
+showWidgetBorder = true
+baseRadius = "6px"
+redColor = "#b02b27"
+greenColor = "#0f6a31"
+orangeColor = "#925100"
+blueColor = "#005ca5"
+redBackgroundColor = "#ffe8e6"
+greenBackgroundColor = "#dff6e2"
+orangeBackgroundColor = "#faebcf"
+blueBackgroundColor = "#deefff"
+codeBackgroundColor = "#f0ede7"
+font = "Host Grotesk:https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap"
+headingFont = "Host Grotesk:https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap"
+headingFontWeights = [500, 500, 500, 500, 500, 500]
+codeFont = "Atkinson Hyperlegible Mono:https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap"
+metricValueFontWeight = 500
+
+[theme.sidebar]
+backgroundColor = "#f0ede7"
+
+[server]
+headless = true
+maxUploadSize = 50
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"

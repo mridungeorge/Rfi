@@ -1,0 +1,22 @@
+Corvale NPS Tracker checks: October 2026
+Result: Built. Read the warnings before it goes to the client.
+
+[PASS] Columns: All the variables the report needs are in the file.
+[PASS] Report month: October 2026 and the 14 months before it are all in the file.
+[PASS] Blank key fields: No blanks in respondent ID, month, date, main bank or weight.
+[WARN] One row per respondent: 40 interviews were in the file twice (40 in October 2026; interview dates 14 Oct 2026, 15 Oct 2026). The second copies were identical and have been removed.
+       Next step: Tell the supplier and ask for a corrected file, so the file and the report agree.
+[WARN] Answer codes: Approved recodes were applied: main_bank code 14 counted as code 4 on 49 interviews.
+       Next step: Nothing to do if the recode in tracker/config.py is still right. Ask the supplier to confirm which code they will send from now on.
+[PASS] Interview dates: Every interview date falls in the month it is counted in.
+[PASS] Sample size: October 2026 has 450 interviews against a target of 450.
+[PASS] Weights: Weights average 1.00 in every month (largest in October 2026: 2.88).
+[PASS] Brands present: Every brand has customers this month, in line with recent months.
+[PASS] Don't know rate: 6.0% gave no 0 to 10 score at the NPS question (left out of NPS).
+[PASS] Figures add up: Promoters, passives and detractors add to 100% in every row; brand bases plus Other equal the total.
+[PASS] Small bases: Every row has a base of 30 or more.
+[PASS] Month-on-month movement: No NPS change is larger than sampling alone would produce. Corvale Bank moved -2.3; anything within ±23 can be sampling alone.
+[WARN] Last month as sent: September 2026 NPS recalculated from this file does not match what the client was sent: Corvale Bank sent 13.3, now 21.1; Northgate Bank sent 11.1, now 19.6; Harbourline sent 21.4, now 37.7; Kestrel Mutual sent 1, now 9.7; Copperfield Bank sent 18.5, now 24.0; Total market sent 12.1, now 21.5.
+       Next step: The client will see history change. Agree with the account director how to explain it before this report goes out.
+
+11 passed, 3 warnings, 0 failed.

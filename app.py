@@ -1,0 +1,30 @@
+"""Corvale NPS tracker, interactive.   streamlit run app.py
+
+Thin on purpose. The monthly report calls the same pipeline.run_on() as build.py, and the
+investigation pages read tracker.story, the same functions export_site.py uses. Nothing here
+calculates a figure. Pages live in views/.
+"""
+import streamlit as st
+
+from views import common, explain, report
+
+st.set_page_config(page_title="Corvale NPS tracker", page_icon=":material/monitoring:", layout="wide")
+common.setup()
+st.session_state["src"] = common.source()
+
+nav = st.navigation(
+    {
+        "Report": [st.Page(report.page, title="Monthly report", icon=":material/table_chart:", default=True)],
+        "October investigation": [
+            st.Page(explain.overview, title="Overview", icon=":material/summarize:", url_path="overview"),
+            st.Page(explain.wrong, title="What went wrong", icon=":material/error:", url_path="wrong"),
+            st.Page(explain.fix, title="The fix", icon=":material/build:", url_path="fix"),
+            st.Page(explain.code, title="The code", icon=":material/code:", url_path="code"),
+            st.Page(explain.data, title="The data", icon=":material/dataset:", url_path="data"),
+        ],
+    },
+    position="top",
+)
+with st.sidebar:
+    st.caption("All data is synthetic. Every figure comes from the project’s Python code; this app only displays it.")
+nav.run()

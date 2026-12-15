@@ -1,0 +1,28 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "console",
+  "axes": "light/grotesk-sans/chromatic-amber",
+  "nav": "top bar, sideways-scrolling section row",
+  "footer": "one line, provenance",
+  "imagery": "none, charts drawn from data",
+  "photos": [],
+  "entry": "src/styles.css",
+  "sections": [
+   "overview",
+   "wrong",
+   "fix",
+   "code",
+   "report",
+   "data",
+   "ask"
+  ],
+  "signature": "the reading: 4.8 struck above 18.8, with the fix trail",
+  "waived": [],
+  "prompt": "data investigation report explaining a bank survey score to an operations manager",
+  "date": "2026-12-15"
+ }
+]

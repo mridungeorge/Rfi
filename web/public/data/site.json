@@ -1,0 +1,4965 @@
+{
+ "generated": "2026-12-15T22:58:56+00:00",
+ "headline": {
+  "total_rows": 7240,
+  "oct_rows": 490,
+  "duplicates": 40,
+  "corvale_duplicates": 16,
+  "kestrel_new_code": 51,
+  "corvale_draft": 4.8,
+  "corvale_correct": 18.8,
+  "corvale_change": -2.3,
+  "corvale_sep_sent": 13.3,
+  "corvale_sep_correct": 21.1,
+  "sep_dont_know": 9,
+  "sep_people": 120
+ },
+ "columns": [
+  {
+   "name": "file_row",
+   "meaning": "The row's position in the supplier's file, counting from 1."
+  },
+  {
+   "name": "problem",
+   "meaning": "Added by us, not in the supplier's file: copy (a second copy of an earlier row), code 14 (Kestrel's new code), don't know (score 99). Blank means the row is fine."
+  },
+  {
+   "name": "resp_id",
+   "meaning": "Person's ID number. Each person should appear once."
+  },
+  {
+   "name": "wave_month",
+   "meaning": "The month the interview counts towards (YYYYMM)."
+  },
+  {
+   "name": "int_date",
+   "meaning": "The day they were interviewed."
+  },
+  {
+   "name": "main_bank",
+   "meaning": "Their main bank, as a code: 1 Corvale, 2 Northgate, 3 Harbourline, 4 Kestrel, 5 Copperfield, 97 other."
+  },
+  {
+   "name": "nps_rec",
+   "meaning": "How likely they are to recommend their bank, 0 to 10. 99 means \"don't know\"."
+  },
+  {
+   "name": "sat_overall",
+   "meaning": "Satisfaction, 1 (very dissatisfied) to 5 (very satisfied). 99 means \"don't know\"."
+  },
+  {
+   "name": "weight",
+   "meaning": "How many people this person stands for, so the sample matches the population."
+  }
+ ],
+ "months": [
+  {
+   "month": 202507,
+   "label": "Jul-25",
+   "rows": 450
+  },
+  {
+   "month": 202508,
+   "label": "Aug-25",
+   "rows": 450
+  },
+  {
+   "month": 202509,
+   "label": "Sep-25",
+   "rows": 450
+  },
+  {
+   "month": 202510,
+   "label": "Oct-25",
+   "rows": 450
+  },
+  {
+   "month": 202511,
+   "label": "Nov-25",
+   "rows": 450
+  },
+  {
+   "month": 202512,
+   "label": "Dec-25",
+   "rows": 450
+  },
+  {
+   "month": 202601,
+   "label": "Jan-26",
+   "rows": 450
+  },
+  {
+   "month": 202602,
+   "label": "Feb-26",
+   "rows": 450
+  },
+  {
+   "month": 202603,
+   "label": "Mar-26",
+   "rows": 450
+  },
+  {
+   "month": 202604,
+   "label": "Apr-26",
+   "rows": 450
+  },
+  {
+   "month": 202605,
+   "label": "May-26",
+   "rows": 450
+  },
+  {
+   "month": 202606,
+   "label": "Jun-26",
+   "rows": 450
+  },
+  {
+   "month": 202607,
+   "label": "Jul-26",
+   "rows": 450
+  },
+  {
+   "month": 202608,
+   "label": "Aug-26",
+   "rows": 450
+  },
+  {
+   "month": 202609,
+   "label": "Sep-26",
+   "rows": 450
+  },
+  {
+   "month": 202610,
+   "label": "Oct-26",
+   "rows": 490
+  }
+ ],
+ "oct_days": [
+  {
+   "day": 1,
+   "rows": 9,
+   "resent": false
+  },
+  {
+   "day": 2,
+   "rows": 11,
+   "resent": false
+  },
+  {
+   "day": 3,
+   "rows": 14,
+   "resent": false
+  },
+  {
+   "day": 4,
+   "rows": 7,
+   "resent": false
+  },
+  {
+   "day": 5,
+   "rows": 12,
+   "resent": false
+  },
+  {
+   "day": 6,
+   "rows": 13,
+   "resent": false
+  },
+  {
+   "day": 7,
+   "rows": 21,
+   "resent": false
+  },
+  {
+   "day": 8,
+   "rows": 18,
+   "resent": false
+  },
+  {
+   "day": 9,
+   "rows": 7,
+   "resent": false
+  },
+  {
+   "day": 10,
+   "rows": 12,
+   "resent": false
+  },
+  {
+   "day": 11,
+   "rows": 14,
+   "resent": false
+  },
+  {
+   "day": 12,
+   "rows": 13,
+   "resent": false
+  },
+  {
+   "day": 13,
+   "rows": 26,
+   "resent": false
+  },
+  {
+   "day": 14,
+   "rows": 38,
+   "resent": true
+  },
+  {
+   "day": 15,
+   "rows": 42,
+   "resent": true
+  },
+  {
+   "day": 16,
+   "rows": 21,
+   "resent": false
+  },
+  {
+   "day": 17,
+   "rows": 25,
+   "resent": false
+  },
+  {
+   "day": 18,
+   "rows": 15,
+   "resent": false
+  },
+  {
+   "day": 19,
+   "rows": 17,
+   "resent": false
+  },
+  {
+   "day": 20,
+   "rows": 15,
+   "resent": false
+  },
+  {
+   "day": 21,
+   "rows": 17,
+   "resent": false
+  },
+  {
+   "day": 22,
+   "rows": 15,
+   "resent": false
+  },
+  {
+   "day": 23,
+   "rows": 9,
+   "resent": false
+  },
+  {
+   "day": 24,
+   "rows": 9,
+   "resent": false
+  },
+  {
+   "day": 25,
+   "rows": 18,
+   "resent": false
+  },
+  {
+   "day": 26,
+   "rows": 16,
+   "resent": false
+  },
+  {
+   "day": 27,
+   "rows": 10,
+   "resent": false
+  },
+  {
+   "day": 28,
+   "rows": 10,
+   "resent": false
+  },
+  {
+   "day": 29,
+   "rows": 9,
+   "resent": false
+  },
+  {
+   "day": 30,
+   "rows": 13,
+   "resent": false
+  },
+  {
+   "day": 31,
+   "rows": 14,
+   "resent": false
+  }
+ ],
+ "duplicates": [
+  {
+   "resp_id": 106757,
+   "bank": "Corvale Bank",
+   "date": "2026-10-14",
+   "score": 9,
+   "first_row": 6757,
+   "copy_row": 7201
+  },
+  {
+   "resp_id": 106785,
+   "bank": "Corvale Bank",
+   "date": "2026-10-15",
+   "score": 7,
+   "first_row": 6785,
+   "copy_row": 7204
+  },
+  {
+   "resp_id": 106807,
+   "bank": "Corvale Bank",
+   "date": "2026-10-14",
+   "score": 5,
+   "first_row": 6807,
+   "copy_row": 7206
+  },
+  {
+   "resp_id": 106873,
+   "bank": "Corvale Bank",
+   "date": "2026-10-15",
+   "score": 7,
+   "first_row": 6873,
+   "copy_row": 7209
+  },
+  {
+   "resp_id": 106892,
+   "bank": "Corvale Bank",
+   "date": "2026-10-14",
+   "score": 2,
+   "first_row": 6892,
+   "copy_row": 7211
+  },
+  {
+   "resp_id": 106934,
+   "bank": "Corvale Bank",
+   "date": "2026-10-14",
+   "score": 7,
+   "first_row": 6934,
+   "copy_row": 7214
+  },
+  {
+   "resp_id": 106966,
+   "bank": "Corvale Bank",
+   "date": "2026-10-15",
+   "score": 7,
+   "first_row": 6966,
+   "copy_row": 7215
+  },
+  {
+   "resp_id": 106971,
+   "bank": "Corvale Bank",
+   "date": "2026-10-15",
+   "score": 3,
+   "first_row": 6971,
+   "copy_row": 7216
+  },
+  {
+   "resp_id": 106994,
+   "bank": "Corvale Bank",
+   "date": "2026-10-14",
+   "score": 5,
+   "first_row": 6994,
+   "copy_row": 7220
+  },
+  {
+   "resp_id": 106995,
+   "bank": "Corvale Bank",
+   "date": "2026-10-15",
+   "score": 6,
+   "first_row": 6995,
+   "copy_row": 7221
+  },
+  {
+   "resp_id": 107066,
+   "bank": "Corvale Bank",
+   "date": "2026-10-15",
+   "score": 10,
+   "first_row": 7066,
+   "copy_row": 7225
+  },
+  {
+   "resp_id": 107100,
+   "bank": "Corvale Bank",
+   "date": "2026-10-15",
+   "score": 6,
+   "first_row": 7100,
+   "copy_row": 7228
+  },
+  {
+   "resp_id": 107158,
+   "bank": "Corvale Bank",
+   "date": "2026-10-15",
+   "score": 5,
+   "first_row": 7158,
+   "copy_row": 7235
+  },
+  {
+   "resp_id": 107168,
+   "bank": "Corvale Bank",
+   "date": "2026-10-15",
+   "score": 4,
+   "first_row": 7168,
+   "copy_row": 7236
+  },
+  {
+   "resp_id": 107172,
+   "bank": "Corvale Bank",
+   "date": "2026-10-14",
+   "score": 2,
+   "first_row": 7172,
+   "copy_row": 7237
+  },
+  {
+   "resp_id": 107197,
+   "bank": "Corvale Bank",
+   "date": "2026-10-14",
+   "score": 4,
+   "first_row": 7197,
+   "copy_row": 7240
+  },
+  {
+   "resp_id": 106768,
+   "bank": "Harbourline",
+   "date": "2026-10-14",
+   "score": 10,
+   "first_row": 6768,
+   "copy_row": 7202
+  },
+  {
+   "resp_id": 106783,
+   "bank": "Copperfield Bank",
+   "date": "2026-10-14",
+   "score": 7,
+   "first_row": 6783,
+   "copy_row": 7203
+  },
+  {
+   "resp_id": 106792,
+   "bank": "Harbourline",
+   "date": "2026-10-14",
+   "score": 9,
+   "first_row": 6792,
+   "copy_row": 7205
+  },
+  {
+   "resp_id": 106828,
+   "bank": "Northgate Bank",
+   "date": "2026-10-14",
+   "score": 5,
+   "first_row": 6828,
+   "copy_row": 7207
+  },
+  {
+   "resp_id": 106840,
+   "bank": "Other",
+   "date": "2026-10-15",
+   "score": 4,
+   "first_row": 6840,
+   "copy_row": 7208
+  },
+  {
+   "resp_id": 106886,
+   "bank": "Kestrel Bank",
+   "date": "2026-10-15",
+   "score": 5,
+   "first_row": 6886,
+   "copy_row": 7210
+  },
+  {
+   "resp_id": 106899,
+   "bank": "Copperfield Bank",
+   "date": "2026-10-15",
+   "score": 7,
+   "first_row": 6899,
+   "copy_row": 7212
+  },
+  {
+   "resp_id": 106905,
+   "bank": "Northgate Bank",
+   "date": "2026-10-14",
+   "score": 3,
+   "first_row": 6905,
+   "copy_row": 7213
+  },
+  {
+   "resp_id": 106974,
+   "bank": "Copperfield Bank",
+   "date": "2026-10-14",
+   "score": 8,
+   "first_row": 6974,
+   "copy_row": 7217
+  },
+  {
+   "resp_id": 106991,
+   "bank": "Northgate Bank",
+   "date": "2026-10-14",
+   "score": "Don't know",
+   "first_row": 6991,
+   "copy_row": 7218
+  },
+  {
+   "resp_id": 106992,
+   "bank": "Copperfield Bank",
+   "date": "2026-10-15",
+   "score": 9,
+   "first_row": 6992,
+   "copy_row": 7219
+  },
+  {
+   "resp_id": 107043,
+   "bank": "Other",
+   "date": "2026-10-14",
+   "score": 7,
+   "first_row": 7043,
+   "copy_row": 7222
+  },
+  {
+   "resp_id": 107051,
+   "bank": "Copperfield Bank",
+   "date": "2026-10-15",
+   "score": 7,
+   "first_row": 7051,
+   "copy_row": 7223
+  },
+  {
+   "resp_id": 107055,
+   "bank": "Copperfield Bank",
+   "date": "2026-10-15",
+   "score": 10,
+   "first_row": 7055,
+   "copy_row": 7224
+  },
+  {
+   "resp_id": 107078,
+   "bank": "Harbourline",
+   "date": "2026-10-14",
+   "score": 10,
+   "first_row": 7078,
+   "copy_row": 7226
+  },
+  {
+   "resp_id": 107095,
+   "bank": "Harbourline",
+   "date": "2026-10-15",
+   "score": 7,
+   "first_row": 7095,
+   "copy_row": 7227
+  },
+  {
+   "resp_id": 107109,
+   "bank": "Northgate Bank",
+   "date": "2026-10-15",
+   "score": 9,
+   "first_row": 7109,
+   "copy_row": 7229
+  },
+  {
+   "resp_id": 107118,
+   "bank": "Northgate Bank",
+   "date": "2026-10-15",
+   "score": 8,
+   "first_row": 7118,
+   "copy_row": 7230
+  },
+  {
+   "resp_id": 107121,
+   "bank": "Northgate Bank",
+   "date": "2026-10-15",
+   "score": 10,
+   "first_row": 7121,
+   "copy_row": 7231
+  },
+  {
+   "resp_id": 107123,
+   "bank": "Northgate Bank",
+   "date": "2026-10-14",
+   "score": 7,
+   "first_row": 7123,
+   "copy_row": 7232
+  },
+  {
+   "resp_id": 107141,
+   "bank": "Northgate Bank",
+   "date": "2026-10-15",
+   "score": 9,
+   "first_row": 7141,
+   "copy_row": 7233
+  },
+  {
+   "resp_id": 107145,
+   "bank": "Northgate Bank",
+   "date": "2026-10-15",
+   "score": 9,
+   "first_row": 7145,
+   "copy_row": 7234
+  },
+  {
+   "resp_id": 107179,
+   "bank": "Kestrel Bank",
+   "date": "2026-10-14",
+   "score": 7,
+   "first_row": 7179,
+   "copy_row": 7238
+  },
+  {
+   "resp_id": 107190,
+   "bank": "Northgate Bank",
+   "date": "2026-10-14",
+   "score": 9,
+   "first_row": 7190,
+   "copy_row": 7239
+  }
+ ],
+ "bank_codes": [
+  {
+   "code": 1,
+   "bank": "Corvale Bank",
+   "aug": 121,
+   "sep": 120,
+   "oct": 149,
+   "in_dictionary": true
+  },
+  {
+   "code": 2,
+   "bank": "Northgate Bank",
+   "aug": 107,
+   "sep": 135,
+   "oct": 131,
+   "in_dictionary": true
+  },
+  {
+   "code": 3,
+   "bank": "Harbourline",
+   "aug": 93,
+   "sep": 76,
+   "oct": 85,
+   "in_dictionary": true
+  },
+  {
+   "code": 4,
+   "bank": "Kestrel Mutual",
+   "aug": 52,
+   "sep": 51,
+   "oct": 0,
+   "in_dictionary": true
+  },
+  {
+   "code": 5,
+   "bank": "Copperfield Bank",
+   "aug": 47,
+   "sep": 40,
+   "oct": 53,
+   "in_dictionary": true
+  },
+  {
+   "code": 14,
+   "bank": "Kestrel Bank",
+   "aug": 0,
+   "sep": 0,
+   "oct": 51,
+   "in_dictionary": false
+  },
+  {
+   "code": 97,
+   "bank": "Other",
+   "aug": 30,
+   "sep": 28,
+   "oct": 21,
+   "in_dictionary": true
+  }
+ ],
+ "september": [
+  {
+   "method": "Old report",
+   "group": "Promoters",
+   "people": 51,
+   "pct": 42.9
+  },
+  {
+   "method": "Old report",
+   "group": "Passives",
+   "people": 34,
+   "pct": 27.5
+  },
+  {
+   "method": "Old report",
+   "group": "Detractors",
+   "people": 26,
+   "pct": 23.1
+  },
+  {
+   "method": "Old report",
+   "group": "Don't know",
+   "people": 9,
+   "pct": 6.5
+  },
+  {
+   "method": "Correct",
+   "group": "Promoters",
+   "people": 51,
+   "pct": 45.9
+  },
+  {
+   "method": "Correct",
+   "group": "Passives",
+   "people": 34,
+   "pct": 29.4
+  },
+  {
+   "method": "Correct",
+   "group": "Detractors",
+   "people": 26,
+   "pct": 24.7
+  }
+ ],
+ "september_sums": {
+  "old": {
+   "promoters": 42.9,
+   "detractors": 23.1,
+   "dont_know": 6.5,
+   "counted_against": 29.6,
+   "nps": 13.3
+  },
+  "correct": {
+   "promoters": 45.9,
+   "detractors": 24.7,
+   "nps": 21.1
+  }
+ },
+ "nps_compare": [
+  {
+   "brand": "Corvale Bank",
+   "sep_sent": 13.3,
+   "sep_correct": 21.1,
+   "oct_draft": 4.8,
+   "oct_correct": 18.8,
+   "change": -2.3
+  },
+  {
+   "brand": "Northgate Bank",
+   "sep_sent": 11.1,
+   "sep_correct": 19.6,
+   "oct_draft": -4.2,
+   "oct_correct": 2.8,
+   "change": -16.8
+  },
+  {
+   "brand": "Harbourline",
+   "sep_sent": 21.4,
+   "sep_correct": 37.7,
+   "oct_draft": 37.4,
+   "oct_correct": 38.8,
+   "change": 1.1
+  },
+  {
+   "brand": "Kestrel Mutual",
+   "sep_sent": 1,
+   "sep_correct": 9.7,
+   "oct_draft": null,
+   "oct_correct": 7.8,
+   "change": -1.9
+  },
+  {
+   "brand": "Copperfield Bank",
+   "sep_sent": 18.5,
+   "sep_correct": 24.0,
+   "oct_draft": 21.3,
+   "oct_correct": 22.1,
+   "change": -1.9
+  },
+  {
+   "brand": "Total market",
+   "sep_sent": 12.1,
+   "sep_correct": 21.5,
+   "oct_draft": 7.2,
+   "oct_correct": 15.7,
+   "change": -5.8
+  }
+ ],
+ "fix_steps": [
+  {
+   "step": 0,
+   "label": "As sent",
+   "what": "The file as the supplier sent it",
+   "rows": 7240,
+   "oct_rows": 490,
+   "kestrel": 0,
+   "changed": 0,
+   "corvale_nps": 4.8
+  },
+  {
+   "step": 1,
+   "label": "1. Copies out",
+   "what": "Remove rows that appear twice",
+   "rows": 7200,
+   "oct_rows": 450,
+   "kestrel": 0,
+   "changed": 40,
+   "corvale_nps": 9.7
+  },
+  {
+   "step": 2,
+   "label": "2. Kestrel back",
+   "what": "Count Kestrel Bank (14) as Kestrel (4)",
+   "rows": 7200,
+   "oct_rows": 450,
+   "kestrel": 49,
+   "changed": 49,
+   "corvale_nps": 9.7
+  },
+  {
+   "step": 3,
+   "label": "3. Don't know out",
+   "what": "Leave \"don't know\" out of the score",
+   "rows": 7200,
+   "oct_rows": 450,
+   "kestrel": 49,
+   "changed": 0,
+   "corvale_nps": 18.8
+  }
+ ],
+ "code_steps": [
+  {
+   "id": "load",
+   "tab": "0. Load",
+   "title": "Open the supplier's file",
+   "plain": "Read the SPSS file into a table. user_missing=True keeps \"don't know\" as the number 99, so we can see it and decide what to do with it, instead of the reader quietly blanking it.",
+   "methods": [
+    "pyreadstat.read_sav",
+    "pd.to_datetime"
+   ],
+   "code": "def load_raw(path=config.DATA_FILE):\n    \"\"\"Return the file exactly as delivered, plus the value labels stored inside it.\n\n    user_missing=True keeps \"Don't know\" as the number 99 rather than letting the reader\n    silently blank it. We want to see every code the supplier sent and deal with it on purpose.\n    \"\"\"\n    df, meta = pyreadstat.read_sav(str(path), user_missing=True)\n    df[\"int_date\"] = pd.to_datetime(df[\"int_date\"], errors=\"coerce\")\n    return df, meta.variable_value_labels\n",
+   "output": "STEP 0  The file as the supplier sent it\n   File now: 7,240 rows | October: 490 | Kestrel (code 4) in October: 0\n   Corvale October NPS: 4.8\n   (NPS worked out the old way. This is the 4.8 in the first draft.)"
+  },
+  {
+   "id": "dupes",
+   "tab": "1. Copies",
+   "title": "Find and remove rows that appear twice",
+   "plain": "duplicated() marks every row identical to an earlier row in every column. We keep the first, drop the copy and log each one. Only exact copies are removed: the same ID with different answers stops the build for a person to decide.",
+   "methods": [
+    "df.duplicated(keep='first')",
+    "df[~mask]",
+    "weights summed per month"
+   ],
+   "code": "# ---- Step 1: remove exact copies -----------------------------------------------------\nsay(\"\\nSTEP 1  Remove interviews that appear twice\")\ncopies = raw.duplicated(keep=\"first\")\nfirsts = raw[raw.duplicated(keep=\"last\") & ~copies]\nfirst_row = {tuple(r): i + 1 for i, r in zip(firsts.index, firsts.drop(columns=\"int_date\").itertuples(index=False))}\nfor i, r in raw[copies].iterrows():\n    key = tuple(r.drop(\"int_date\"))\n    log.append(dict(step=1, action=\"removed\", file_row=i + 1, resp_id=int(r.resp_id),\n                    wave_month=int(r.wave_month), int_date=r.int_date.date(), main_bank=int(r.main_bank),\n                    nps_rec=int(r.nps_rec),\n                    reason=f\"Exact copy of file row {first_row.get(key, '?')} (supplier resent 14-15 Oct)\"))\nstep1 = raw[~copies]\nsay(f\"   Found {int(copies.sum())} rows that are exact copies of an earlier row (same ID, date and answers).\")\nsay(f\"   Dates: {', '.join(sorted(raw[copies].int_date.dt.strftime('%d %b').unique()))}. Kept the first, removed the copy.\")\nsay(f\"   Weights in October now add up to {step1.loc[step1.wave_month == MONTH, 'weight'].sum():.1f}, \"\n    \"like every other month, so no re-weighting is needed.\")\nstatus(step1, \"old\")",
+   "output": "STEP 1  Remove interviews that appear twice\n   Found 40 rows that are exact copies of an earlier row (same ID, date and answers).\n   Dates: 14 Oct, 15 Oct. Kept the first, removed the copy.\n   Weights in October now add up to 450.0, like every other month, so no re-weighting is needed.\n   File now: 7,200 rows | October: 450 | Kestrel (code 4) in October: 0\n   Corvale October NPS: 9.7"
+  },
+  {
+   "id": "kestrel",
+   "tab": "2. Kestrel",
+   "title": "Put Kestrel back under its usual code",
+   "plain": "A lookup table in the config says code 14 is the same bank as code 4, and df.loc changes those rows. A code that is in neither the data dictionary nor this table stops the build, so nothing is guessed.",
+   "methods": [
+    "df.loc[mask, col] = new",
+    "config.RECODES"
+   ],
+   "code": "def clean(raw, apply_fixes=True):\n    \"\"\"Apply the two fixes we are allowed to make ourselves. Returns (clean data, log).\n\n    1. Drop rows that are exact copies of another row (same respondent, same answers).\n       A resent upload creates these; counting a person twice breaks \"each respondent counts once\".\n    2. Apply the approved recodes in config.RECODES.\n\n    Anything else (same ID with different answers, an unknown code) is left alone and\n    caught by the checks, because it needs a person's decision.\n    \"\"\"\n    log = CleaningLog()\n    df = raw.copy()\n    if not apply_fixes:\n        return df, log\n\n    is_copy = df.duplicated(keep=\"first\")\n    log.duplicates_removed = df[is_copy]\n    df = df[~is_copy].copy()\n\n    for var, mapping in config.RECODES.items():\n        for old, new in mapping.items():\n            hit = df[var] == old\n            if hit.any():\n                months = sorted(df.loc[hit, \"wave_month\"].astype(int).unique())\n                log.recodes_applied.append((var, old, new, int(hit.sum()), months))\n                df.loc[hit, var] = new\n    return df, log\n\n# tracker/config.py\nRECODES = {\"main_bank\": {14: 4}}",
+   "output": "STEP 2  Count Kestrel Bank (code 14) as Kestrel (code 4)\n   Changed 49 October rows from code 14 to code 4.\n   File now: 7,200 rows | October: 450 | Kestrel (code 4) in October: 49\n   Corvale October NPS: 9.7\n   (Corvale does not move here. This step brings back the Kestrel row.)"
+  },
+  {
+   "id": "dontknow",
+   "tab": "3. Don't know",
+   "title": "Leave \"don't know\" out of the score",
+   "plain": "No rows change. between(0, 10) picks the people who gave a real score, and NPS is worked out from them alone, each counted by their weight. This is the only place NPS is calculated.",
+   "methods": [
+    "series.between(0, 10)",
+    "w[mask].sum() / w.sum()"
+   ],
+   "code": "def nps_stats(d):\n    \"\"\"Unrounded NPS figures for a set of respondents.\n\n    Base = respondents who scored 0 to 10. \"Don't know\" (99) and blanks are out of the base\n    and out of every percentage. Percentages are weighted; the base is a plain count.\n    \"\"\"\n    scored = d[d[\"nps_rec\"].between(0, 10)]\n    base = len(scored)\n    if base == 0:\n        return dict(base=0, promoters=None, passives=None, detractors=None, nps=None, margin=None)\n    w, s = scored[\"weight\"], scored[\"nps_rec\"]\n    total = w.sum()\n    promoters = w[s >= 9].sum() / total * 100\n    detractors = w[s <= 6].sum() / total * 100\n    passives = w[(s >= 7) & (s <= 8)].sum() / total * 100\n    nps = promoters - detractors\n    # Sampling error of a weighted NPS: score each person +100 / 0 / -100 and take the\n    # standard error of the weighted mean. margin = the 95% \"plus or minus\".\n    x = (s >= 9).astype(float) * 100 - (s <= 6).astype(float) * 100\n    se = ((w**2 * (x - nps) ** 2).sum() ** 0.5) / total\n    return dict(base=base, promoters=promoters, passives=passives, detractors=detractors,\n                nps=nps, margin=1.96 * se)\n",
+   "output": "STEP 3  Leave 'don't know' (99) out of the NPS, as the report spec says\n   No rows change: 99 is a real answer and stays in the file, marked as missing in SPSS.\n   What changes is the sum: the 10 Corvale 'don't know' answers in October are no longer counted as detractors.\n   File now: 7,200 rows | October: 450 | Kestrel (code 4) in October: 49\n   Corvale October NPS: 18.8"
+  },
+  {
+   "id": "save",
+   "tab": "4. Save",
+   "title": "Save the fixed file",
+   "plain": "Write the cleaned table in the supplier's SPSS format, keeping labels and the \"don't know\" setting, plus a CSV copy and a log of every row changed.",
+   "methods": [
+    "pyreadstat.write_sav",
+    "df.to_csv"
+   ],
+   "code": "# ---- Write the fixed file --------------------------------------------------------------\nOUT.mkdir(parents=True, exist_ok=True)\nlabels = {k: v for k, v in meta.variable_value_labels.items()}\nlabels[\"main_bank\"] = {k: v for k, v in labels[\"main_bank\"].items() if k != 14}   # code 14 no longer used\n# Plain dates, as the supplier's file holds them (pandas timestamps are written to SPSS wrongly).\nclean = step2.reset_index(drop=True).assign(int_date=lambda d: d[\"int_date\"].dt.date)\nsav = OUT / \"Corvale Consumer Pulse Oct26 - CLEANED.sav\"\npyreadstat.write_sav(clean, str(sav), column_labels=meta.column_names_to_labels,\n                     variable_value_labels=labels, missing_ranges=meta.missing_ranges)\ncodes = [c for c in clean.columns if c not in (\"int_date\", \"weight\")]\nclean.astype({c: int for c in codes}).to_csv(OUT / \"Corvale Consumer Pulse Oct26 - CLEANED.csv\", index=False)\npd.DataFrame(log).to_csv(OUT / \"cleaning_log.csv\", index=False)\n(OUT / \"cleaning_steps.txt\").write_text(\"\\n\".join(lines) + \"\\n\", encoding=\"utf-8\")",
+   "output": "RESULT  Corvale October NPS 18.8, September 21.1: a change of -2.3.\n        7,240 rows in, 7,200 rows out. 89 rows logged in cleaning_log.csv."
+  },
+  {
+   "id": "checks",
+   "tab": "5. Checks",
+   "title": "Check the file before any number is shown",
+   "plain": "Fourteen checks run every month before the report is built. This one compares interviews with the agreed 450. Any failed check stops the build with a plain message and a next step.",
+   "methods": [
+    "boolean counts",
+    "PASS / WARN / FAIL messages"
+   ],
+   "code": "def check_sample_size(clean, month):\n    n = int((clean[\"wave_month\"] == month).sum())\n    target, tol = config.TARGET_INTERVIEWS, config.SAMPLE_TOLERANCE\n    if abs(n - target) > target * tol:\n        return Check(\"Sample size\", FAIL,\n                     f\"{_ml(month)} has {n} interviews. The agreed target is {target}, so this is \"\n                     f\"{n - target:+d} ({(n - target) / target:+.0%}).\",\n                     \"Check for interviews sent twice or a partial upload, then ask the supplier. \"\n                     \"If the target really changed, update TARGET_INTERVIEWS in tracker/config.py.\")\n    return Check(\"Sample size\", PASS, f\"{_ml(month)} has {n} interviews against a target of {target}.\")\n",
+   "output": "On the file as sent:\n[FAIL] Sample size: October 2026 has 490 interviews. The agreed target is 450, so this is +40 (+9%).\n\nOn the fixed file:\n[PASS] Sample size: October 2026 has 450 interviews against a target of 450."
+  }
+ ],
+ "as_sent_checks": [
+  {
+   "name": "Columns",
+   "status": "PASS",
+   "message": "All the variables the report needs are in the file.",
+   "action": ""
+  },
+  {
+   "name": "Report month",
+   "status": "PASS",
+   "message": "October 2026 and the 14 months before it are all in the file.",
+   "action": ""
+  },
+  {
+   "name": "Blank key fields",
+   "status": "PASS",
+   "message": "No blanks in respondent ID, month, date, main bank or weight.",
+   "action": ""
+  },
+  {
+   "name": "One row per respondent",
+   "status": "FAIL",
+   "message": "40 respondents appear more than once (80 rows; 40 rows are exact copies of another row). Interview dates involved: 14 Oct 2026, 15 Oct 2026. Counting people twice changes every figure.",
+   "action": "Ask the supplier which rows are correct, or rebuild with the fixes switched on if they are exact copies."
+  },
+  {
+   "name": "Answer codes",
+   "status": "FAIL",
+   "message": "The file contains codes that are not in the data dictionary: main_bank has code 14 ('Kestrel Bank') on 51 interviews in October 2026. These people are not counted in any brand row.",
+   "action": "Find out from the supplier what the code means. If it belongs to an existing brand, add it to RECODES in tracker/config.py; if it is a new brand, the report layout needs a decision."
+  },
+  {
+   "name": "Interview dates",
+   "status": "PASS",
+   "message": "Every interview date falls in the month it is counted in.",
+   "action": ""
+  },
+  {
+   "name": "Sample size",
+   "status": "FAIL",
+   "message": "October 2026 has 490 interviews. The agreed target is 450, so this is +40 (+9%).",
+   "action": "Check for interviews sent twice or a partial upload, then ask the supplier. If the target really changed, update TARGET_INTERVIEWS in tracker/config.py."
+  },
+  {
+   "name": "Weights",
+   "status": "PASS",
+   "message": "Weights average 1.00 in every month (largest in October 2026: 2.88).",
+   "action": ""
+  },
+  {
+   "name": "Brands present",
+   "status": "FAIL",
+   "message": "Kestrel Mutual (code 4) has no customers in October 2026 but had 51 in September 2026. A whole brand does not vanish in a month.",
+   "action": "Look for a new or changed code at main_bank (a rename or a re-code by the supplier)."
+  },
+  {
+   "name": "Don't know rate",
+   "status": "PASS",
+   "message": "5.7% gave no 0 to 10 score at the NPS question (left out of NPS).",
+   "action": ""
+  }
+ ],
+ "report": {
+  "202507": {
+   "label": "July 2025",
+   "ok": true,
+   "checks": [
+    {
+     "name": "Columns",
+     "status": "PASS",
+     "message": "All the variables the report needs are in the file.",
+     "action": ""
+    },
+    {
+     "name": "Report month",
+     "status": "WARN",
+     "message": "July 2025 is in the file, but 14 earlier month(s) the report needs are not (earliest missing: May 2024). Those cells show 'n/a'.",
+     "action": "Fine for an early month. If a recent month is missing, ask the supplier."
+    },
+    {
+     "name": "Blank key fields",
+     "status": "PASS",
+     "message": "No blanks in respondent ID, month, date, main bank or weight.",
+     "action": ""
+    },
+    {
+     "name": "One row per respondent",
+     "status": "PASS",
+     "message": "Every respondent appears once.",
+     "action": ""
+    },
+    {
+     "name": "Answer codes",
+     "status": "PASS",
+     "message": "Every answer code is in the data dictionary.",
+     "action": ""
+    },
+    {
+     "name": "Interview dates",
+     "status": "PASS",
+     "message": "Every interview date falls in the month it is counted in.",
+     "action": ""
+    },
+    {
+     "name": "Sample size",
+     "status": "PASS",
+     "message": "July 2025 has 450 interviews against a target of 450.",
+     "action": ""
+    },
+    {
+     "name": "Weights",
+     "status": "PASS",
+     "message": "Weights average 1.00 in every month (largest in July 2025: 2.50).",
+     "action": ""
+    },
+    {
+     "name": "Brands present",
+     "status": "PASS",
+     "message": "Every brand has customers this month, in line with recent months.",
+     "action": ""
+    },
+    {
+     "name": "Don't know rate",
+     "status": "PASS",
+     "message": "4.4% gave no 0 to 10 score at the NPS question (left out of NPS).",
+     "action": ""
+    },
+    {
+     "name": "Figures add up",
+     "status": "PASS",
+     "message": "Promoters, passives and detractors add to 100% in every row; brand bases plus Other equal the total.",
+     "action": ""
+    },
+    {
+     "name": "Small bases",
+     "status": "PASS",
+     "message": "Every row has a base of 30 or more.",
+     "action": ""
+    },
+    {
+     "name": "Month-on-month movement",
+     "status": "PASS",
+     "message": "No NPS change is larger than sampling alone would produce. .",
+     "action": ""
+    },
+    {
+     "name": "Last month as sent",
+     "status": "PASS",
+     "message": "No sent workbook for June 2025 in inputs/ to compare with (skipped).",
+     "action": ""
+    }
+   ],
+   "summary": [
+    {
+     "Brand": "Corvale Bank",
+     "Base (n)": 122,
+     "Promoters %": 40.9,
+     "Passives %": 43.3,
+     "Detractors %": 15.8,
+     "NPS": 25.2,
+     "Change vs previous month": "n/a",
+     "Satisfied %": 72.0
+    },
+    {
+     "Brand": "Northgate Bank",
+     "Base (n)": 119,
+     "Promoters %": 43.2,
+     "Passives %": 36.7,
+     "Detractors %": 20.1,
+     "NPS": 23.2,
+     "Change vs previous month": "n/a",
+     "Satisfied %": 68.6
+    },
+    {
+     "Brand": "Harbourline",
+     "Base (n)": 77,
+     "Promoters %": 55.3,
+     "Passives %": 24.1,
+     "Detractors %": 20.6,
+     "NPS": 34.6,
+     "Change vs previous month": "n/a",
+     "Satisfied %": 70.8
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "Base (n)": 46,
+     "Promoters %": 31.1,
+     "Passives %": 33.3,
+     "Detractors %": 35.7,
+     "NPS": -4.6,
+     "Change vs previous month": "n/a",
+     "Satisfied %": 53.3
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "Base (n)": 43,
+     "Promoters %": 28.5,
+     "Passives %": 36.0,
+     "Detractors %": 35.5,
+     "NPS": -7.1,
+     "Change vs previous month": "n/a",
+     "Satisfied %": 43.5
+    },
+    {
+     "Brand": "Total market",
+     "Base (n)": 430,
+     "Promoters %": 40.7,
+     "Passives %": 35.8,
+     "Detractors %": 23.5,
+     "NPS": 17.2,
+     "Change vs previous month": "n/a",
+     "Satisfied %": 65.0
+    }
+   ],
+   "trend": [
+    {
+     "Brand": "Corvale Bank",
+     "3m to Jul-24": "n/a",
+     "3m to Aug-24": "n/a",
+     "3m to Sep-24": "n/a",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a"
+    },
+    {
+     "Brand": "Northgate Bank",
+     "3m to Jul-24": "n/a",
+     "3m to Aug-24": "n/a",
+     "3m to Sep-24": "n/a",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a"
+    },
+    {
+     "Brand": "Harbourline",
+     "3m to Jul-24": "n/a",
+     "3m to Aug-24": "n/a",
+     "3m to Sep-24": "n/a",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a"
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "3m to Jul-24": "n/a",
+     "3m to Aug-24": "n/a",
+     "3m to Sep-24": "n/a",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a"
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "3m to Jul-24": "n/a",
+     "3m to Aug-24": "n/a",
+     "3m to Sep-24": "n/a",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a"
+    },
+    {
+     "Brand": "Total market",
+     "3m to Jul-24": "n/a",
+     "3m to Aug-24": "n/a",
+     "3m to Sep-24": "n/a",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a"
+    }
+   ]
+  },
+  "202508": {
+   "label": "August 2025",
+   "ok": true,
+   "checks": [
+    {
+     "name": "Columns",
+     "status": "PASS",
+     "message": "All the variables the report needs are in the file.",
+     "action": ""
+    },
+    {
+     "name": "Report month",
+     "status": "WARN",
+     "message": "August 2025 is in the file, but 13 earlier month(s) the report needs are not (earliest missing: June 2024). Those cells show 'n/a'.",
+     "action": "Fine for an early month. If a recent month is missing, ask the supplier."
+    },
+    {
+     "name": "Blank key fields",
+     "status": "PASS",
+     "message": "No blanks in respondent ID, month, date, main bank or weight.",
+     "action": ""
+    },
+    {
+     "name": "One row per respondent",
+     "status": "PASS",
+     "message": "Every respondent appears once.",
+     "action": ""
+    },
+    {
+     "name": "Answer codes",
+     "status": "PASS",
+     "message": "Every answer code is in the data dictionary.",
+     "action": ""
+    },
+    {
+     "name": "Interview dates",
+     "status": "PASS",
+     "message": "Every interview date falls in the month it is counted in.",
+     "action": ""
+    },
+    {
+     "name": "Sample size",
+     "status": "PASS",
+     "message": "August 2025 has 450 interviews against a target of 450.",
+     "action": ""
+    },
+    {
+     "name": "Weights",
+     "status": "PASS",
+     "message": "Weights average 1.00 in every month (largest in August 2025: 2.88).",
+     "action": ""
+    },
+    {
+     "name": "Brands present",
+     "status": "PASS",
+     "message": "Every brand has customers this month, in line with recent months.",
+     "action": ""
+    },
+    {
+     "name": "Don't know rate",
+     "status": "PASS",
+     "message": "5.6% gave no 0 to 10 score at the NPS question (left out of NPS).",
+     "action": ""
+    },
+    {
+     "name": "Figures add up",
+     "status": "PASS",
+     "message": "Promoters, passives and detractors add to 100% in every row; brand bases plus Other equal the total.",
+     "action": ""
+    },
+    {
+     "name": "Small bases",
+     "status": "PASS",
+     "message": "Every row has a base of 30 or more.",
+     "action": ""
+    },
+    {
+     "name": "Month-on-month movement",
+     "status": "PASS",
+     "message": "No NPS change is larger than sampling alone would produce. Corvale Bank moved -10.2; anything within ±20 can be sampling alone.",
+     "action": ""
+    },
+    {
+     "name": "Last month as sent",
+     "status": "PASS",
+     "message": "No sent workbook for July 2025 in inputs/ to compare with (skipped).",
+     "action": ""
+    }
+   ],
+   "summary": [
+    {
+     "Brand": "Corvale Bank",
+     "Base (n)": 130,
+     "Promoters %": 42.5,
+     "Passives %": 30.0,
+     "Detractors %": 27.5,
+     "NPS": 14.9,
+     "Change vs previous month": -10.2,
+     "Satisfied %": 61.5
+    },
+    {
+     "Brand": "Northgate Bank",
+     "Base (n)": 101,
+     "Promoters %": 40.4,
+     "Passives %": 34.4,
+     "Detractors %": 25.2,
+     "NPS": 15.1,
+     "Change vs previous month": -8.1,
+     "Satisfied %": 57.0
+    },
+    {
+     "Brand": "Harbourline",
+     "Base (n)": 67,
+     "Promoters %": 60.0,
+     "Passives %": 23.1,
+     "Detractors %": 16.9,
+     "NPS": 43.1,
+     "Change vs previous month": 8.4,
+     "Satisfied %": 72.1
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "Base (n)": 57,
+     "Promoters %": 45.0,
+     "Passives %": 33.0,
+     "Detractors %": 22.0,
+     "NPS": 23.1,
+     "Change vs previous month": 27.6,
+     "Satisfied %": 65.2
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "Base (n)": 44,
+     "Promoters %": 42.9,
+     "Passives %": 33.5,
+     "Detractors %": 23.7,
+     "NPS": 19.2,
+     "Change vs previous month": 26.3,
+     "Satisfied %": 56.8
+    },
+    {
+     "Brand": "Total market",
+     "Base (n)": 425,
+     "Promoters %": 44.5,
+     "Passives %": 31.4,
+     "Detractors %": 24.1,
+     "NPS": 20.4,
+     "Change vs previous month": 3.2,
+     "Satisfied %": 62.1
+    }
+   ],
+   "trend": [
+    {
+     "Brand": "Corvale Bank",
+     "3m to Aug-24": "n/a",
+     "3m to Sep-24": "n/a",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a"
+    },
+    {
+     "Brand": "Northgate Bank",
+     "3m to Aug-24": "n/a",
+     "3m to Sep-24": "n/a",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a"
+    },
+    {
+     "Brand": "Harbourline",
+     "3m to Aug-24": "n/a",
+     "3m to Sep-24": "n/a",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a"
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "3m to Aug-24": "n/a",
+     "3m to Sep-24": "n/a",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a"
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "3m to Aug-24": "n/a",
+     "3m to Sep-24": "n/a",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a"
+    },
+    {
+     "Brand": "Total market",
+     "3m to Aug-24": "n/a",
+     "3m to Sep-24": "n/a",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a"
+    }
+   ]
+  },
+  "202509": {
+   "label": "September 2025",
+   "ok": true,
+   "checks": [
+    {
+     "name": "Columns",
+     "status": "PASS",
+     "message": "All the variables the report needs are in the file.",
+     "action": ""
+    },
+    {
+     "name": "Report month",
+     "status": "WARN",
+     "message": "September 2025 is in the file, but 12 earlier month(s) the report needs are not (earliest missing: July 2024). Those cells show 'n/a'.",
+     "action": "Fine for an early month. If a recent month is missing, ask the supplier."
+    },
+    {
+     "name": "Blank key fields",
+     "status": "PASS",
+     "message": "No blanks in respondent ID, month, date, main bank or weight.",
+     "action": ""
+    },
+    {
+     "name": "One row per respondent",
+     "status": "PASS",
+     "message": "Every respondent appears once.",
+     "action": ""
+    },
+    {
+     "name": "Answer codes",
+     "status": "PASS",
+     "message": "Every answer code is in the data dictionary.",
+     "action": ""
+    },
+    {
+     "name": "Interview dates",
+     "status": "PASS",
+     "message": "Every interview date falls in the month it is counted in.",
+     "action": ""
+    },
+    {
+     "name": "Sample size",
+     "status": "PASS",
+     "message": "September 2025 has 450 interviews against a target of 450.",
+     "action": ""
+    },
+    {
+     "name": "Weights",
+     "status": "PASS",
+     "message": "Weights average 1.00 in every month (largest in September 2025: 2.58).",
+     "action": ""
+    },
+    {
+     "name": "Brands present",
+     "status": "PASS",
+     "message": "Every brand has customers this month, in line with recent months.",
+     "action": ""
+    },
+    {
+     "name": "Don't know rate",
+     "status": "PASS",
+     "message": "4.2% gave no 0 to 10 score at the NPS question (left out of NPS).",
+     "action": ""
+    },
+    {
+     "name": "Figures add up",
+     "status": "PASS",
+     "message": "Promoters, passives and detractors add to 100% in every row; brand bases plus Other equal the total.",
+     "action": ""
+    },
+    {
+     "name": "Small bases",
+     "status": "PASS",
+     "message": "Every row has a base of 30 or more.",
+     "action": ""
+    },
+    {
+     "name": "Month-on-month movement",
+     "status": "PASS",
+     "message": "No NPS change is larger than sampling alone would produce. Corvale Bank moved +9.5; anything within ±21 can be sampling alone.",
+     "action": ""
+    },
+    {
+     "name": "Last month as sent",
+     "status": "PASS",
+     "message": "No sent workbook for August 2025 in inputs/ to compare with (skipped).",
+     "action": ""
+    }
+   ],
+   "summary": [
+    {
+     "Brand": "Corvale Bank",
+     "Base (n)": 139,
+     "Promoters %": 45.5,
+     "Passives %": 33.5,
+     "Detractors %": 21.1,
+     "NPS": 24.4,
+     "Change vs previous month": 9.5,
+     "Satisfied %": 66.3
+    },
+    {
+     "Brand": "Northgate Bank",
+     "Base (n)": 99,
+     "Promoters %": 36.2,
+     "Passives %": 37.2,
+     "Detractors %": 26.6,
+     "NPS": 9.5,
+     "Change vs previous month": -5.6,
+     "Satisfied %": 60.1
+    },
+    {
+     "Brand": "Harbourline",
+     "Base (n)": 80,
+     "Promoters %": 58.3,
+     "Passives %": 23.0,
+     "Detractors %": 18.7,
+     "NPS": 39.5,
+     "Change vs previous month": -3.6,
+     "Satisfied %": 64.6
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "Base (n)": 51,
+     "Promoters %": 34.8,
+     "Passives %": 43.3,
+     "Detractors %": 21.9,
+     "NPS": 12.9,
+     "Change vs previous month": -10.2,
+     "Satisfied %": 56.2
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "Base (n)": 39,
+     "Promoters %": 30.2,
+     "Passives %": 40.4,
+     "Detractors %": 29.4,
+     "NPS": 0.8,
+     "Change vs previous month": -18.4,
+     "Satisfied %": 58.3
+    },
+    {
+     "Brand": "Total market",
+     "Base (n)": 431,
+     "Promoters %": 42.1,
+     "Passives %": 34.3,
+     "Detractors %": 23.6,
+     "NPS": 18.4,
+     "Change vs previous month": -1.9,
+     "Satisfied %": 62.0
+    }
+   ],
+   "trend": [
+    {
+     "Brand": "Corvale Bank",
+     "3m to Sep-24": "n/a",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 21.5
+    },
+    {
+     "Brand": "Northgate Bank",
+     "3m to Sep-24": "n/a",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 16.5
+    },
+    {
+     "Brand": "Harbourline",
+     "3m to Sep-24": "n/a",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 38.9
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "3m to Sep-24": "n/a",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 11.1
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "3m to Sep-24": "n/a",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 4.8
+    },
+    {
+     "Brand": "Total market",
+     "3m to Sep-24": "n/a",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 18.6
+    }
+   ]
+  },
+  "202510": {
+   "label": "October 2025",
+   "ok": true,
+   "checks": [
+    {
+     "name": "Columns",
+     "status": "PASS",
+     "message": "All the variables the report needs are in the file.",
+     "action": ""
+    },
+    {
+     "name": "Report month",
+     "status": "WARN",
+     "message": "October 2025 is in the file, but 11 earlier month(s) the report needs are not (earliest missing: August 2024). Those cells show 'n/a'.",
+     "action": "Fine for an early month. If a recent month is missing, ask the supplier."
+    },
+    {
+     "name": "Blank key fields",
+     "status": "PASS",
+     "message": "No blanks in respondent ID, month, date, main bank or weight.",
+     "action": ""
+    },
+    {
+     "name": "One row per respondent",
+     "status": "PASS",
+     "message": "Every respondent appears once.",
+     "action": ""
+    },
+    {
+     "name": "Answer codes",
+     "status": "PASS",
+     "message": "Every answer code is in the data dictionary.",
+     "action": ""
+    },
+    {
+     "name": "Interview dates",
+     "status": "PASS",
+     "message": "Every interview date falls in the month it is counted in.",
+     "action": ""
+    },
+    {
+     "name": "Sample size",
+     "status": "PASS",
+     "message": "October 2025 has 450 interviews against a target of 450.",
+     "action": ""
+    },
+    {
+     "name": "Weights",
+     "status": "PASS",
+     "message": "Weights average 1.00 in every month (largest in October 2025: 2.78).",
+     "action": ""
+    },
+    {
+     "name": "Brands present",
+     "status": "PASS",
+     "message": "Every brand has customers this month, in line with recent months.",
+     "action": ""
+    },
+    {
+     "name": "Don't know rate",
+     "status": "PASS",
+     "message": "6.0% gave no 0 to 10 score at the NPS question (left out of NPS).",
+     "action": ""
+    },
+    {
+     "name": "Figures add up",
+     "status": "PASS",
+     "message": "Promoters, passives and detractors add to 100% in every row; brand bases plus Other equal the total.",
+     "action": ""
+    },
+    {
+     "name": "Small bases",
+     "status": "PASS",
+     "message": "Every row has a base of 30 or more.",
+     "action": ""
+    },
+    {
+     "name": "Month-on-month movement",
+     "status": "PASS",
+     "message": "No NPS change is larger than sampling alone would produce. Corvale Bank moved -5.9; anything within ±21 can be sampling alone.",
+     "action": ""
+    },
+    {
+     "name": "Last month as sent",
+     "status": "PASS",
+     "message": "No sent workbook for September 2025 in inputs/ to compare with (skipped).",
+     "action": ""
+    }
+   ],
+   "summary": [
+    {
+     "Brand": "Corvale Bank",
+     "Base (n)": 126,
+     "Promoters %": 46.3,
+     "Passives %": 25.9,
+     "Detractors %": 27.8,
+     "NPS": 18.5,
+     "Change vs previous month": -5.9,
+     "Satisfied %": 67.0
+    },
+    {
+     "Brand": "Northgate Bank",
+     "Base (n)": 103,
+     "Promoters %": 37.6,
+     "Passives %": 37.1,
+     "Detractors %": 25.2,
+     "NPS": 12.4,
+     "Change vs previous month": 2.8,
+     "Satisfied %": 62.7
+    },
+    {
+     "Brand": "Harbourline",
+     "Base (n)": 80,
+     "Promoters %": 48.4,
+     "Passives %": 36.7,
+     "Detractors %": 14.9,
+     "NPS": 33.5,
+     "Change vs previous month": -6.0,
+     "Satisfied %": 69.5
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "Base (n)": 57,
+     "Promoters %": 37.3,
+     "Passives %": 37.5,
+     "Detractors %": 25.2,
+     "NPS": 12.1,
+     "Change vs previous month": -0.8,
+     "Satisfied %": 58.9
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "Base (n)": 32,
+     "Promoters %": 27.2,
+     "Passives %": 39.6,
+     "Detractors %": 33.2,
+     "NPS": -6.0,
+     "Change vs previous month": -6.8,
+     "Satisfied %": 66.0
+    },
+    {
+     "Brand": "Total market",
+     "Base (n)": 423,
+     "Promoters %": 40.7,
+     "Passives %": 34.2,
+     "Detractors %": 25.2,
+     "NPS": 15.5,
+     "Change vs previous month": -2.9,
+     "Satisfied %": 64.6
+    }
+   ],
+   "trend": [
+    {
+     "Brand": "Corvale Bank",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 21.5,
+     "3m to Oct-25": 19.4
+    },
+    {
+     "Brand": "Northgate Bank",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 16.5,
+     "3m to Oct-25": 12.3
+    },
+    {
+     "Brand": "Harbourline",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 38.9,
+     "3m to Oct-25": 38.4
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 11.1,
+     "3m to Oct-25": 15.9
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 4.8,
+     "3m to Oct-25": 6.2
+    },
+    {
+     "Brand": "Total market",
+     "3m to Oct-24": "n/a",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 18.6,
+     "3m to Oct-25": 18.1
+    }
+   ]
+  },
+  "202511": {
+   "label": "November 2025",
+   "ok": true,
+   "checks": [
+    {
+     "name": "Columns",
+     "status": "PASS",
+     "message": "All the variables the report needs are in the file.",
+     "action": ""
+    },
+    {
+     "name": "Report month",
+     "status": "WARN",
+     "message": "November 2025 is in the file, but 10 earlier month(s) the report needs are not (earliest missing: September 2024). Those cells show 'n/a'.",
+     "action": "Fine for an early month. If a recent month is missing, ask the supplier."
+    },
+    {
+     "name": "Blank key fields",
+     "status": "PASS",
+     "message": "No blanks in respondent ID, month, date, main bank or weight.",
+     "action": ""
+    },
+    {
+     "name": "One row per respondent",
+     "status": "PASS",
+     "message": "Every respondent appears once.",
+     "action": ""
+    },
+    {
+     "name": "Answer codes",
+     "status": "PASS",
+     "message": "Every answer code is in the data dictionary.",
+     "action": ""
+    },
+    {
+     "name": "Interview dates",
+     "status": "PASS",
+     "message": "Every interview date falls in the month it is counted in.",
+     "action": ""
+    },
+    {
+     "name": "Sample size",
+     "status": "PASS",
+     "message": "November 2025 has 450 interviews against a target of 450.",
+     "action": ""
+    },
+    {
+     "name": "Weights",
+     "status": "PASS",
+     "message": "Weights average 1.00 in every month (largest in November 2025: 2.82).",
+     "action": ""
+    },
+    {
+     "name": "Brands present",
+     "status": "PASS",
+     "message": "Every brand has customers this month, in line with recent months.",
+     "action": ""
+    },
+    {
+     "name": "Don't know rate",
+     "status": "PASS",
+     "message": "4.0% gave no 0 to 10 score at the NPS question (left out of NPS).",
+     "action": ""
+    },
+    {
+     "name": "Figures add up",
+     "status": "PASS",
+     "message": "Promoters, passives and detractors add to 100% in every row; brand bases plus Other equal the total.",
+     "action": ""
+    },
+    {
+     "name": "Small bases",
+     "status": "PASS",
+     "message": "Every row has a base of 30 or more.",
+     "action": ""
+    },
+    {
+     "name": "Month-on-month movement",
+     "status": "WARN",
+     "message": "Unusually large NPS changes: Kestrel Mutual -31.6 (more than the ±29 that sampling explains).",
+     "action": "Either something real happened or the data is wrong. Look before sending, and have an explanation ready for the client."
+    },
+    {
+     "name": "Last month as sent",
+     "status": "PASS",
+     "message": "No sent workbook for October 2025 in inputs/ to compare with (skipped).",
+     "action": ""
+    }
+   ],
+   "summary": [
+    {
+     "Brand": "Corvale Bank",
+     "Base (n)": 134,
+     "Promoters %": 47.1,
+     "Passives %": 28.7,
+     "Detractors %": 24.2,
+     "NPS": 22.9,
+     "Change vs previous month": 4.4,
+     "Satisfied %": 67.4
+    },
+    {
+     "Brand": "Northgate Bank",
+     "Base (n)": 93,
+     "Promoters %": 29.4,
+     "Passives %": 35.5,
+     "Detractors %": 35.1,
+     "NPS": -5.6,
+     "Change vs previous month": -18.0,
+     "Satisfied %": 49.4
+    },
+    {
+     "Brand": "Harbourline",
+     "Base (n)": 78,
+     "Promoters %": 47.2,
+     "Passives %": 37.1,
+     "Detractors %": 15.6,
+     "NPS": 31.6,
+     "Change vs previous month": -1.8,
+     "Satisfied %": 67.0
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "Base (n)": 59,
+     "Promoters %": 21.1,
+     "Passives %": 38.2,
+     "Detractors %": 40.7,
+     "NPS": -19.5,
+     "Change vs previous month": -31.6,
+     "Satisfied %": 37.7
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "Base (n)": 41,
+     "Promoters %": 44.1,
+     "Passives %": 35.6,
+     "Detractors %": 20.2,
+     "NPS": 23.9,
+     "Change vs previous month": 29.9,
+     "Satisfied %": 66.6
+    },
+    {
+     "Brand": "Total market",
+     "Base (n)": 432,
+     "Promoters %": 39.3,
+     "Passives %": 34.2,
+     "Detractors %": 26.5,
+     "NPS": 12.7,
+     "Change vs previous month": -2.8,
+     "Satisfied %": 58.9
+    }
+   ],
+   "trend": [
+    {
+     "Brand": "Corvale Bank",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 21.5,
+     "3m to Oct-25": 19.4,
+     "3m to Nov-25": 22.0
+    },
+    {
+     "Brand": "Northgate Bank",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 16.5,
+     "3m to Oct-25": 12.3,
+     "3m to Nov-25": 5.6
+    },
+    {
+     "Brand": "Harbourline",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 38.9,
+     "3m to Oct-25": 38.4,
+     "3m to Nov-25": 34.8
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 11.1,
+     "3m to Oct-25": 15.9,
+     "3m to Nov-25": 1.7
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 4.8,
+     "3m to Oct-25": 6.2,
+     "3m to Nov-25": 7.8
+    },
+    {
+     "Brand": "Total market",
+     "3m to Nov-24": "n/a",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 18.6,
+     "3m to Oct-25": 18.1,
+     "3m to Nov-25": 15.5
+    }
+   ]
+  },
+  "202512": {
+   "label": "December 2025",
+   "ok": true,
+   "checks": [
+    {
+     "name": "Columns",
+     "status": "PASS",
+     "message": "All the variables the report needs are in the file.",
+     "action": ""
+    },
+    {
+     "name": "Report month",
+     "status": "WARN",
+     "message": "December 2025 is in the file, but 9 earlier month(s) the report needs are not (earliest missing: October 2024). Those cells show 'n/a'.",
+     "action": "Fine for an early month. If a recent month is missing, ask the supplier."
+    },
+    {
+     "name": "Blank key fields",
+     "status": "PASS",
+     "message": "No blanks in respondent ID, month, date, main bank or weight.",
+     "action": ""
+    },
+    {
+     "name": "One row per respondent",
+     "status": "PASS",
+     "message": "Every respondent appears once.",
+     "action": ""
+    },
+    {
+     "name": "Answer codes",
+     "status": "PASS",
+     "message": "Every answer code is in the data dictionary.",
+     "action": ""
+    },
+    {
+     "name": "Interview dates",
+     "status": "PASS",
+     "message": "Every interview date falls in the month it is counted in.",
+     "action": ""
+    },
+    {
+     "name": "Sample size",
+     "status": "PASS",
+     "message": "December 2025 has 450 interviews against a target of 450.",
+     "action": ""
+    },
+    {
+     "name": "Weights",
+     "status": "PASS",
+     "message": "Weights average 1.00 in every month (largest in December 2025: 2.76).",
+     "action": ""
+    },
+    {
+     "name": "Brands present",
+     "status": "PASS",
+     "message": "Every brand has customers this month, in line with recent months.",
+     "action": ""
+    },
+    {
+     "name": "Don't know rate",
+     "status": "PASS",
+     "message": "6.4% gave no 0 to 10 score at the NPS question (left out of NPS).",
+     "action": ""
+    },
+    {
+     "name": "Figures add up",
+     "status": "PASS",
+     "message": "Promoters, passives and detractors add to 100% in every row; brand bases plus Other equal the total.",
+     "action": ""
+    },
+    {
+     "name": "Small bases",
+     "status": "PASS",
+     "message": "Every row has a base of 30 or more.",
+     "action": ""
+    },
+    {
+     "name": "Month-on-month movement",
+     "status": "WARN",
+     "message": "Unusually large NPS changes: Northgate Bank +34.0 (more than the ±23 that sampling explains).",
+     "action": "Either something real happened or the data is wrong. Look before sending, and have an explanation ready for the client."
+    },
+    {
+     "name": "Last month as sent",
+     "status": "PASS",
+     "message": "No sent workbook for November 2025 in inputs/ to compare with (skipped).",
+     "action": ""
+    }
+   ],
+   "summary": [
+    {
+     "Brand": "Corvale Bank",
+     "Base (n)": 123,
+     "Promoters %": 41.3,
+     "Passives %": 32.4,
+     "Detractors %": 26.3,
+     "NPS": 15.0,
+     "Change vs previous month": -7.9,
+     "Satisfied %": 64.8
+    },
+    {
+     "Brand": "Northgate Bank",
+     "Base (n)": 95,
+     "Promoters %": 45.2,
+     "Passives %": 38.1,
+     "Detractors %": 16.8,
+     "NPS": 28.4,
+     "Change vs previous month": 34.0,
+     "Satisfied %": 66.9
+    },
+    {
+     "Brand": "Harbourline",
+     "Base (n)": 85,
+     "Promoters %": 53.8,
+     "Passives %": 29.6,
+     "Detractors %": 16.6,
+     "NPS": 37.2,
+     "Change vs previous month": 5.5,
+     "Satisfied %": 68.7
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "Base (n)": 42,
+     "Promoters %": 26.8,
+     "Passives %": 48.1,
+     "Detractors %": 25.1,
+     "NPS": 1.7,
+     "Change vs previous month": 21.3,
+     "Satisfied %": 55.4
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "Base (n)": 45,
+     "Promoters %": 52.0,
+     "Passives %": 25.6,
+     "Detractors %": 22.4,
+     "NPS": 29.6,
+     "Change vs previous month": 5.7,
+     "Satisfied %": 58.8
+    },
+    {
+     "Brand": "Total market",
+     "Base (n)": 421,
+     "Promoters %": 44.8,
+     "Passives %": 33.6,
+     "Detractors %": 21.6,
+     "NPS": 23.3,
+     "Change vs previous month": 10.6,
+     "Satisfied %": 64.7
+    }
+   ],
+   "trend": [
+    {
+     "Brand": "Corvale Bank",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 21.5,
+     "3m to Oct-25": 19.4,
+     "3m to Nov-25": 22.0,
+     "3m to Dec-25": 18.8
+    },
+    {
+     "Brand": "Northgate Bank",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 16.5,
+     "3m to Oct-25": 12.3,
+     "3m to Nov-25": 5.6,
+     "3m to Dec-25": 11.5
+    },
+    {
+     "Brand": "Harbourline",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 38.9,
+     "3m to Oct-25": 38.4,
+     "3m to Nov-25": 34.8,
+     "3m to Dec-25": 34.1
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 11.1,
+     "3m to Oct-25": 15.9,
+     "3m to Nov-25": 1.7,
+     "3m to Dec-25": -2.1
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 4.8,
+     "3m to Oct-25": 6.2,
+     "3m to Nov-25": 7.8,
+     "3m to Dec-25": 18.2
+    },
+    {
+     "Brand": "Total market",
+     "3m to Dec-24": "n/a",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 18.6,
+     "3m to Oct-25": 18.1,
+     "3m to Nov-25": 15.5,
+     "3m to Dec-25": 17.1
+    }
+   ]
+  },
+  "202601": {
+   "label": "January 2026",
+   "ok": true,
+   "checks": [
+    {
+     "name": "Columns",
+     "status": "PASS",
+     "message": "All the variables the report needs are in the file.",
+     "action": ""
+    },
+    {
+     "name": "Report month",
+     "status": "WARN",
+     "message": "January 2026 is in the file, but 8 earlier month(s) the report needs are not (earliest missing: November 2024). Those cells show 'n/a'.",
+     "action": "Fine for an early month. If a recent month is missing, ask the supplier."
+    },
+    {
+     "name": "Blank key fields",
+     "status": "PASS",
+     "message": "No blanks in respondent ID, month, date, main bank or weight.",
+     "action": ""
+    },
+    {
+     "name": "One row per respondent",
+     "status": "PASS",
+     "message": "Every respondent appears once.",
+     "action": ""
+    },
+    {
+     "name": "Answer codes",
+     "status": "PASS",
+     "message": "Every answer code is in the data dictionary.",
+     "action": ""
+    },
+    {
+     "name": "Interview dates",
+     "status": "PASS",
+     "message": "Every interview date falls in the month it is counted in.",
+     "action": ""
+    },
+    {
+     "name": "Sample size",
+     "status": "PASS",
+     "message": "January 2026 has 450 interviews against a target of 450.",
+     "action": ""
+    },
+    {
+     "name": "Weights",
+     "status": "PASS",
+     "message": "Weights average 1.00 in every month (largest in January 2026: 2.56).",
+     "action": ""
+    },
+    {
+     "name": "Brands present",
+     "status": "PASS",
+     "message": "Every brand has customers this month, in line with recent months.",
+     "action": ""
+    },
+    {
+     "name": "Don't know rate",
+     "status": "PASS",
+     "message": "8.2% gave no 0 to 10 score at the NPS question (left out of NPS).",
+     "action": ""
+    },
+    {
+     "name": "Figures add up",
+     "status": "PASS",
+     "message": "Promoters, passives and detractors add to 100% in every row; brand bases plus Other equal the total.",
+     "action": ""
+    },
+    {
+     "name": "Small bases",
+     "status": "PASS",
+     "message": "Every row has a base of 30 or more.",
+     "action": ""
+    },
+    {
+     "name": "Month-on-month movement",
+     "status": "WARN",
+     "message": "Unusually large NPS changes: Northgate Bank -22.6 (more than the ±23 that sampling explains).",
+     "action": "Either something real happened or the data is wrong. Look before sending, and have an explanation ready for the client."
+    },
+    {
+     "name": "Last month as sent",
+     "status": "PASS",
+     "message": "No sent workbook for December 2025 in inputs/ to compare with (skipped).",
+     "action": ""
+    }
+   ],
+   "summary": [
+    {
+     "Brand": "Corvale Bank",
+     "Base (n)": 123,
+     "Promoters %": 43.9,
+     "Passives %": 26.0,
+     "Detractors %": 30.1,
+     "NPS": 13.9,
+     "Change vs previous month": -1.1,
+     "Satisfied %": 56.3
+    },
+    {
+     "Brand": "Northgate Bank",
+     "Base (n)": 100,
+     "Promoters %": 35.3,
+     "Passives %": 35.2,
+     "Detractors %": 29.5,
+     "NPS": 5.7,
+     "Change vs previous month": -22.6,
+     "Satisfied %": 53.4
+    },
+    {
+     "Brand": "Harbourline",
+     "Base (n)": 69,
+     "Promoters %": 44.0,
+     "Passives %": 33.2,
+     "Detractors %": 22.8,
+     "NPS": 21.2,
+     "Change vs previous month": -16.0,
+     "Satisfied %": 76.5
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "Base (n)": 62,
+     "Promoters %": 45.4,
+     "Passives %": 33.5,
+     "Detractors %": 21.1,
+     "NPS": 24.3,
+     "Change vs previous month": 22.5,
+     "Satisfied %": 67.9
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "Base (n)": 37,
+     "Promoters %": 36.3,
+     "Passives %": 45.8,
+     "Detractors %": 17.9,
+     "NPS": 18.4,
+     "Change vs previous month": -11.2,
+     "Satisfied %": 68.1
+    },
+    {
+     "Brand": "Total market",
+     "Base (n)": 413,
+     "Promoters %": 40.5,
+     "Passives %": 32.9,
+     "Detractors %": 26.6,
+     "NPS": 14.0,
+     "Change vs previous month": -9.3,
+     "Satisfied %": 61.8
+    }
+   ],
+   "trend": [
+    {
+     "Brand": "Corvale Bank",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 21.5,
+     "3m to Oct-25": 19.4,
+     "3m to Nov-25": 22.0,
+     "3m to Dec-25": 18.8,
+     "3m to Jan-26": 17.3
+    },
+    {
+     "Brand": "Northgate Bank",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 16.5,
+     "3m to Oct-25": 12.3,
+     "3m to Nov-25": 5.6,
+     "3m to Dec-25": 11.5,
+     "3m to Jan-26": 9.2
+    },
+    {
+     "Brand": "Harbourline",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 38.9,
+     "3m to Oct-25": 38.4,
+     "3m to Nov-25": 34.8,
+     "3m to Dec-25": 34.1,
+     "3m to Jan-26": 30.4
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 11.1,
+     "3m to Oct-25": 15.9,
+     "3m to Nov-25": 1.7,
+     "3m to Dec-25": -2.1,
+     "3m to Jan-26": 2.9
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 4.8,
+     "3m to Oct-25": 6.2,
+     "3m to Nov-25": 7.8,
+     "3m to Dec-25": 18.2,
+     "3m to Jan-26": 24.4
+    },
+    {
+     "Brand": "Total market",
+     "3m to Jan-25": "n/a",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 18.6,
+     "3m to Oct-25": 18.1,
+     "3m to Nov-25": 15.5,
+     "3m to Dec-25": 17.1,
+     "3m to Jan-26": 16.6
+    }
+   ]
+  },
+  "202602": {
+   "label": "February 2026",
+   "ok": true,
+   "checks": [
+    {
+     "name": "Columns",
+     "status": "PASS",
+     "message": "All the variables the report needs are in the file.",
+     "action": ""
+    },
+    {
+     "name": "Report month",
+     "status": "WARN",
+     "message": "February 2026 is in the file, but 7 earlier month(s) the report needs are not (earliest missing: December 2024). Those cells show 'n/a'.",
+     "action": "Fine for an early month. If a recent month is missing, ask the supplier."
+    },
+    {
+     "name": "Blank key fields",
+     "status": "PASS",
+     "message": "No blanks in respondent ID, month, date, main bank or weight.",
+     "action": ""
+    },
+    {
+     "name": "One row per respondent",
+     "status": "PASS",
+     "message": "Every respondent appears once.",
+     "action": ""
+    },
+    {
+     "name": "Answer codes",
+     "status": "PASS",
+     "message": "Every answer code is in the data dictionary.",
+     "action": ""
+    },
+    {
+     "name": "Interview dates",
+     "status": "PASS",
+     "message": "Every interview date falls in the month it is counted in.",
+     "action": ""
+    },
+    {
+     "name": "Sample size",
+     "status": "PASS",
+     "message": "February 2026 has 450 interviews against a target of 450.",
+     "action": ""
+    },
+    {
+     "name": "Weights",
+     "status": "PASS",
+     "message": "Weights average 1.00 in every month (largest in February 2026: 2.61).",
+     "action": ""
+    },
+    {
+     "name": "Brands present",
+     "status": "PASS",
+     "message": "Every brand has customers this month, in line with recent months.",
+     "action": ""
+    },
+    {
+     "name": "Don't know rate",
+     "status": "PASS",
+     "message": "5.3% gave no 0 to 10 score at the NPS question (left out of NPS).",
+     "action": ""
+    },
+    {
+     "name": "Figures add up",
+     "status": "PASS",
+     "message": "Promoters, passives and detractors add to 100% in every row; brand bases plus Other equal the total.",
+     "action": ""
+    },
+    {
+     "name": "Small bases",
+     "status": "PASS",
+     "message": "Every row has a base of 30 or more.",
+     "action": ""
+    },
+    {
+     "name": "Month-on-month movement",
+     "status": "PASS",
+     "message": "No NPS change is larger than sampling alone would produce. Corvale Bank moved +11.6; anything within ±22 can be sampling alone.",
+     "action": ""
+    },
+    {
+     "name": "Last month as sent",
+     "status": "PASS",
+     "message": "No sent workbook for January 2026 in inputs/ to compare with (skipped).",
+     "action": ""
+    }
+   ],
+   "summary": [
+    {
+     "Brand": "Corvale Bank",
+     "Base (n)": 133,
+     "Promoters %": 51.4,
+     "Passives %": 22.7,
+     "Detractors %": 25.9,
+     "NPS": 25.4,
+     "Change vs previous month": 11.6,
+     "Satisfied %": 69.6
+    },
+    {
+     "Brand": "Northgate Bank",
+     "Base (n)": 109,
+     "Promoters %": 39.8,
+     "Passives %": 30.7,
+     "Detractors %": 29.5,
+     "NPS": 10.3,
+     "Change vs previous month": 4.6,
+     "Satisfied %": 60.2
+    },
+    {
+     "Brand": "Harbourline",
+     "Base (n)": 79,
+     "Promoters %": 57.7,
+     "Passives %": 28.8,
+     "Detractors %": 13.5,
+     "NPS": 44.2,
+     "Change vs previous month": 23.0,
+     "Satisfied %": 72.2
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "Base (n)": 48,
+     "Promoters %": 32.6,
+     "Passives %": 48.2,
+     "Detractors %": 19.2,
+     "NPS": 13.5,
+     "Change vs previous month": -10.8,
+     "Satisfied %": 60.8
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "Base (n)": 35,
+     "Promoters %": 56.6,
+     "Passives %": 23.0,
+     "Detractors %": 20.4,
+     "NPS": 36.2,
+     "Change vs previous month": 17.8,
+     "Satisfied %": 65.0
+    },
+    {
+     "Brand": "Total market",
+     "Base (n)": 426,
+     "Promoters %": 46.6,
+     "Passives %": 29.8,
+     "Detractors %": 23.6,
+     "NPS": 23.0,
+     "Change vs previous month": 9.1,
+     "Satisfied %": 66.0
+    }
+   ],
+   "trend": [
+    {
+     "Brand": "Corvale Bank",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 21.5,
+     "3m to Oct-25": 19.4,
+     "3m to Nov-25": 22.0,
+     "3m to Dec-25": 18.8,
+     "3m to Jan-26": 17.3,
+     "3m to Feb-26": 18.3
+    },
+    {
+     "Brand": "Northgate Bank",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 16.5,
+     "3m to Oct-25": 12.3,
+     "3m to Nov-25": 5.6,
+     "3m to Dec-25": 11.5,
+     "3m to Jan-26": 9.2,
+     "3m to Feb-26": 14.3
+    },
+    {
+     "Brand": "Harbourline",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 38.9,
+     "3m to Oct-25": 38.4,
+     "3m to Nov-25": 34.8,
+     "3m to Dec-25": 34.1,
+     "3m to Jan-26": 30.4,
+     "3m to Feb-26": 34.5
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 11.1,
+     "3m to Oct-25": 15.9,
+     "3m to Nov-25": 1.7,
+     "3m to Dec-25": -2.1,
+     "3m to Jan-26": 2.9,
+     "3m to Feb-26": 14.7
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 4.8,
+     "3m to Oct-25": 6.2,
+     "3m to Nov-25": 7.8,
+     "3m to Dec-25": 18.2,
+     "3m to Jan-26": 24.4,
+     "3m to Feb-26": 28.1
+    },
+    {
+     "Brand": "Total market",
+     "3m to Feb-25": "n/a",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 18.6,
+     "3m to Oct-25": 18.1,
+     "3m to Nov-25": 15.5,
+     "3m to Dec-25": 17.1,
+     "3m to Jan-26": 16.6,
+     "3m to Feb-26": 20.1
+    }
+   ]
+  },
+  "202603": {
+   "label": "March 2026",
+   "ok": true,
+   "checks": [
+    {
+     "name": "Columns",
+     "status": "PASS",
+     "message": "All the variables the report needs are in the file.",
+     "action": ""
+    },
+    {
+     "name": "Report month",
+     "status": "WARN",
+     "message": "March 2026 is in the file, but 6 earlier month(s) the report needs are not (earliest missing: January 2025). Those cells show 'n/a'.",
+     "action": "Fine for an early month. If a recent month is missing, ask the supplier."
+    },
+    {
+     "name": "Blank key fields",
+     "status": "PASS",
+     "message": "No blanks in respondent ID, month, date, main bank or weight.",
+     "action": ""
+    },
+    {
+     "name": "One row per respondent",
+     "status": "PASS",
+     "message": "Every respondent appears once.",
+     "action": ""
+    },
+    {
+     "name": "Answer codes",
+     "status": "PASS",
+     "message": "Every answer code is in the data dictionary.",
+     "action": ""
+    },
+    {
+     "name": "Interview dates",
+     "status": "PASS",
+     "message": "Every interview date falls in the month it is counted in.",
+     "action": ""
+    },
+    {
+     "name": "Sample size",
+     "status": "PASS",
+     "message": "March 2026 has 450 interviews against a target of 450.",
+     "action": ""
+    },
+    {
+     "name": "Weights",
+     "status": "PASS",
+     "message": "Weights average 1.00 in every month (largest in March 2026: 2.86).",
+     "action": ""
+    },
+    {
+     "name": "Brands present",
+     "status": "PASS",
+     "message": "Every brand has customers this month, in line with recent months.",
+     "action": ""
+    },
+    {
+     "name": "Don't know rate",
+     "status": "PASS",
+     "message": "4.9% gave no 0 to 10 score at the NPS question (left out of NPS).",
+     "action": ""
+    },
+    {
+     "name": "Figures add up",
+     "status": "PASS",
+     "message": "Promoters, passives and detractors add to 100% in every row; brand bases plus Other equal the total.",
+     "action": ""
+    },
+    {
+     "name": "Small bases",
+     "status": "PASS",
+     "message": "Every row has a base of 30 or more.",
+     "action": ""
+    },
+    {
+     "name": "Month-on-month movement",
+     "status": "PASS",
+     "message": "No NPS change is larger than sampling alone would produce. Corvale Bank moved +5.9; anything within ±20 can be sampling alone.",
+     "action": ""
+    },
+    {
+     "name": "Last month as sent",
+     "status": "PASS",
+     "message": "No sent workbook for February 2026 in inputs/ to compare with (skipped).",
+     "action": ""
+    }
+   ],
+   "summary": [
+    {
+     "Brand": "Corvale Bank",
+     "Base (n)": 145,
+     "Promoters %": 48.4,
+     "Passives %": 34.6,
+     "Detractors %": 17.0,
+     "NPS": 31.3,
+     "Change vs previous month": 5.9,
+     "Satisfied %": 68.0
+    },
+    {
+     "Brand": "Northgate Bank",
+     "Base (n)": 108,
+     "Promoters %": 32.2,
+     "Passives %": 45.5,
+     "Detractors %": 22.3,
+     "NPS": 9.9,
+     "Change vs previous month": -0.4,
+     "Satisfied %": 59.4
+    },
+    {
+     "Brand": "Harbourline",
+     "Base (n)": 83,
+     "Promoters %": 58.4,
+     "Passives %": 26.2,
+     "Detractors %": 15.3,
+     "NPS": 43.1,
+     "Change vs previous month": -1.1,
+     "Satisfied %": 71.6
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "Base (n)": 42,
+     "Promoters %": 30.1,
+     "Passives %": 46.6,
+     "Detractors %": 23.3,
+     "NPS": 6.7,
+     "Change vs previous month": -6.8,
+     "Satisfied %": 50.7
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "Base (n)": 30,
+     "Promoters %": 38.8,
+     "Passives %": 42.9,
+     "Detractors %": 18.3,
+     "NPS": 20.5,
+     "Change vs previous month": -15.7,
+     "Satisfied %": 73.9
+    },
+    {
+     "Brand": "Total market",
+     "Base (n)": 428,
+     "Promoters %": 44.0,
+     "Passives %": 36.9,
+     "Detractors %": 19.1,
+     "NPS": 24.9,
+     "Change vs previous month": 1.9,
+     "Satisfied %": 64.8
+    }
+   ],
+   "trend": [
+    {
+     "Brand": "Corvale Bank",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 21.5,
+     "3m to Oct-25": 19.4,
+     "3m to Nov-25": 22.0,
+     "3m to Dec-25": 18.8,
+     "3m to Jan-26": 17.3,
+     "3m to Feb-26": 18.3,
+     "3m to Mar-26": 24.1
+    },
+    {
+     "Brand": "Northgate Bank",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 16.5,
+     "3m to Oct-25": 12.3,
+     "3m to Nov-25": 5.6,
+     "3m to Dec-25": 11.5,
+     "3m to Jan-26": 9.2,
+     "3m to Feb-26": 14.3,
+     "3m to Mar-26": 8.7
+    },
+    {
+     "Brand": "Harbourline",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 38.9,
+     "3m to Oct-25": 38.4,
+     "3m to Nov-25": 34.8,
+     "3m to Dec-25": 34.1,
+     "3m to Jan-26": 30.4,
+     "3m to Feb-26": 34.5,
+     "3m to Mar-26": 36.6
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 11.1,
+     "3m to Oct-25": 15.9,
+     "3m to Nov-25": 1.7,
+     "3m to Dec-25": -2.1,
+     "3m to Jan-26": 2.9,
+     "3m to Feb-26": 14.7,
+     "3m to Mar-26": 16.1
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 4.8,
+     "3m to Oct-25": 6.2,
+     "3m to Nov-25": 7.8,
+     "3m to Dec-25": 18.2,
+     "3m to Jan-26": 24.4,
+     "3m to Feb-26": 28.1,
+     "3m to Mar-26": 25.3
+    },
+    {
+     "Brand": "Total market",
+     "3m to Mar-25": "n/a",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 18.6,
+     "3m to Oct-25": 18.1,
+     "3m to Nov-25": 15.5,
+     "3m to Dec-25": 17.1,
+     "3m to Jan-26": 16.6,
+     "3m to Feb-26": 20.1,
+     "3m to Mar-26": 20.7
+    }
+   ]
+  },
+  "202604": {
+   "label": "April 2026",
+   "ok": true,
+   "checks": [
+    {
+     "name": "Columns",
+     "status": "PASS",
+     "message": "All the variables the report needs are in the file.",
+     "action": ""
+    },
+    {
+     "name": "Report month",
+     "status": "WARN",
+     "message": "April 2026 is in the file, but 5 earlier month(s) the report needs are not (earliest missing: February 2025). Those cells show 'n/a'.",
+     "action": "Fine for an early month. If a recent month is missing, ask the supplier."
+    },
+    {
+     "name": "Blank key fields",
+     "status": "PASS",
+     "message": "No blanks in respondent ID, month, date, main bank or weight.",
+     "action": ""
+    },
+    {
+     "name": "One row per respondent",
+     "status": "PASS",
+     "message": "Every respondent appears once.",
+     "action": ""
+    },
+    {
+     "name": "Answer codes",
+     "status": "PASS",
+     "message": "Every answer code is in the data dictionary.",
+     "action": ""
+    },
+    {
+     "name": "Interview dates",
+     "status": "PASS",
+     "message": "Every interview date falls in the month it is counted in.",
+     "action": ""
+    },
+    {
+     "name": "Sample size",
+     "status": "PASS",
+     "message": "April 2026 has 450 interviews against a target of 450.",
+     "action": ""
+    },
+    {
+     "name": "Weights",
+     "status": "PASS",
+     "message": "Weights average 1.00 in every month (largest in April 2026: 2.69).",
+     "action": ""
+    },
+    {
+     "name": "Brands present",
+     "status": "PASS",
+     "message": "Every brand has customers this month, in line with recent months.",
+     "action": ""
+    },
+    {
+     "name": "Don't know rate",
+     "status": "PASS",
+     "message": "4.9% gave no 0 to 10 score at the NPS question (left out of NPS).",
+     "action": ""
+    },
+    {
+     "name": "Figures add up",
+     "status": "PASS",
+     "message": "Promoters, passives and detractors add to 100% in every row; brand bases plus Other equal the total.",
+     "action": ""
+    },
+    {
+     "name": "Small bases",
+     "status": "PASS",
+     "message": "Every row has a base of 30 or more.",
+     "action": ""
+    },
+    {
+     "name": "Month-on-month movement",
+     "status": "WARN",
+     "message": "Unusually large NPS changes: Total market -15.0 (more than the ±11 that sampling explains).",
+     "action": "Either something real happened or the data is wrong. Look before sending, and have an explanation ready for the client."
+    },
+    {
+     "name": "Last month as sent",
+     "status": "PASS",
+     "message": "No sent workbook for March 2026 in inputs/ to compare with (skipped).",
+     "action": ""
+    }
+   ],
+   "summary": [
+    {
+     "Brand": "Corvale Bank",
+     "Base (n)": 127,
+     "Promoters %": 45.5,
+     "Passives %": 30.8,
+     "Detractors %": 23.7,
+     "NPS": 21.8,
+     "Change vs previous month": -9.5,
+     "Satisfied %": 63.9
+    },
+    {
+     "Brand": "Northgate Bank",
+     "Base (n)": 100,
+     "Promoters %": 25.9,
+     "Passives %": 40.6,
+     "Detractors %": 33.5,
+     "NPS": -7.5,
+     "Change vs previous month": -17.4,
+     "Satisfied %": 55.3
+    },
+    {
+     "Brand": "Harbourline",
+     "Base (n)": 83,
+     "Promoters %": 47.1,
+     "Passives %": 30.6,
+     "Detractors %": 22.3,
+     "NPS": 24.8,
+     "Change vs previous month": -18.3,
+     "Satisfied %": 60.0
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "Base (n)": 51,
+     "Promoters %": 31.6,
+     "Passives %": 34.1,
+     "Detractors %": 34.4,
+     "NPS": -2.8,
+     "Change vs previous month": -9.6,
+     "Satisfied %": 54.4
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "Base (n)": 37,
+     "Promoters %": 31.7,
+     "Passives %": 47.4,
+     "Detractors %": 20.9,
+     "NPS": 10.8,
+     "Change vs previous month": -9.7,
+     "Satisfied %": 64.4
+    },
+    {
+     "Brand": "Total market",
+     "Base (n)": 428,
+     "Promoters %": 37.6,
+     "Passives %": 34.7,
+     "Detractors %": 27.7,
+     "NPS": 9.9,
+     "Change vs previous month": -15.0,
+     "Satisfied %": 59.8
+    }
+   ],
+   "trend": [
+    {
+     "Brand": "Corvale Bank",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 21.5,
+     "3m to Oct-25": 19.4,
+     "3m to Nov-25": 22.0,
+     "3m to Dec-25": 18.8,
+     "3m to Jan-26": 17.3,
+     "3m to Feb-26": 18.3,
+     "3m to Mar-26": 24.1,
+     "3m to Apr-26": 26.4
+    },
+    {
+     "Brand": "Northgate Bank",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 16.5,
+     "3m to Oct-25": 12.3,
+     "3m to Nov-25": 5.6,
+     "3m to Dec-25": 11.5,
+     "3m to Jan-26": 9.2,
+     "3m to Feb-26": 14.3,
+     "3m to Mar-26": 8.7,
+     "3m to Apr-26": 4.6
+    },
+    {
+     "Brand": "Harbourline",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 38.9,
+     "3m to Oct-25": 38.4,
+     "3m to Nov-25": 34.8,
+     "3m to Dec-25": 34.1,
+     "3m to Jan-26": 30.4,
+     "3m to Feb-26": 34.5,
+     "3m to Mar-26": 36.6,
+     "3m to Apr-26": 36.8
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 11.1,
+     "3m to Oct-25": 15.9,
+     "3m to Nov-25": 1.7,
+     "3m to Dec-25": -2.1,
+     "3m to Jan-26": 2.9,
+     "3m to Feb-26": 14.7,
+     "3m to Mar-26": 16.1,
+     "3m to Apr-26": 5.7
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 4.8,
+     "3m to Oct-25": 6.2,
+     "3m to Nov-25": 7.8,
+     "3m to Dec-25": 18.2,
+     "3m to Jan-26": 24.4,
+     "3m to Feb-26": 28.1,
+     "3m to Mar-26": 25.3,
+     "3m to Apr-26": 22.6
+    },
+    {
+     "Brand": "Total market",
+     "3m to Apr-25": "n/a",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 18.6,
+     "3m to Oct-25": 18.1,
+     "3m to Nov-25": 15.5,
+     "3m to Dec-25": 17.1,
+     "3m to Jan-26": 16.6,
+     "3m to Feb-26": 20.1,
+     "3m to Mar-26": 20.7,
+     "3m to Apr-26": 19.3
+    }
+   ]
+  },
+  "202605": {
+   "label": "May 2026",
+   "ok": true,
+   "checks": [
+    {
+     "name": "Columns",
+     "status": "PASS",
+     "message": "All the variables the report needs are in the file.",
+     "action": ""
+    },
+    {
+     "name": "Report month",
+     "status": "WARN",
+     "message": "May 2026 is in the file, but 4 earlier month(s) the report needs are not (earliest missing: March 2025). Those cells show 'n/a'.",
+     "action": "Fine for an early month. If a recent month is missing, ask the supplier."
+    },
+    {
+     "name": "Blank key fields",
+     "status": "PASS",
+     "message": "No blanks in respondent ID, month, date, main bank or weight.",
+     "action": ""
+    },
+    {
+     "name": "One row per respondent",
+     "status": "PASS",
+     "message": "Every respondent appears once.",
+     "action": ""
+    },
+    {
+     "name": "Answer codes",
+     "status": "PASS",
+     "message": "Every answer code is in the data dictionary.",
+     "action": ""
+    },
+    {
+     "name": "Interview dates",
+     "status": "PASS",
+     "message": "Every interview date falls in the month it is counted in.",
+     "action": ""
+    },
+    {
+     "name": "Sample size",
+     "status": "PASS",
+     "message": "May 2026 has 450 interviews against a target of 450.",
+     "action": ""
+    },
+    {
+     "name": "Weights",
+     "status": "PASS",
+     "message": "Weights average 1.00 in every month (largest in May 2026: 2.65).",
+     "action": ""
+    },
+    {
+     "name": "Brands present",
+     "status": "PASS",
+     "message": "Every brand has customers this month, in line with recent months.",
+     "action": ""
+    },
+    {
+     "name": "Don't know rate",
+     "status": "PASS",
+     "message": "4.7% gave no 0 to 10 score at the NPS question (left out of NPS).",
+     "action": ""
+    },
+    {
+     "name": "Figures add up",
+     "status": "PASS",
+     "message": "Promoters, passives and detractors add to 100% in every row; brand bases plus Other equal the total.",
+     "action": ""
+    },
+    {
+     "name": "Small bases",
+     "status": "PASS",
+     "message": "Every row has a base of 30 or more.",
+     "action": ""
+    },
+    {
+     "name": "Month-on-month movement",
+     "status": "PASS",
+     "message": "No NPS change is larger than sampling alone would produce. Corvale Bank moved +5.4; anything within ±21 can be sampling alone.",
+     "action": ""
+    },
+    {
+     "name": "Last month as sent",
+     "status": "PASS",
+     "message": "No sent workbook for April 2026 in inputs/ to compare with (skipped).",
+     "action": ""
+    }
+   ],
+   "summary": [
+    {
+     "Brand": "Corvale Bank",
+     "Base (n)": 124,
+     "Promoters %": 49.6,
+     "Passives %": 28.0,
+     "Detractors %": 22.4,
+     "NPS": 27.2,
+     "Change vs previous month": 5.4,
+     "Satisfied %": 60.1
+    },
+    {
+     "Brand": "Northgate Bank",
+     "Base (n)": 109,
+     "Promoters %": 41.8,
+     "Passives %": 23.8,
+     "Detractors %": 34.4,
+     "NPS": 7.4,
+     "Change vs previous month": 14.9,
+     "Satisfied %": 63.1
+    },
+    {
+     "Brand": "Harbourline",
+     "Base (n)": 76,
+     "Promoters %": 57.9,
+     "Passives %": 24.3,
+     "Detractors %": 17.8,
+     "NPS": 40.1,
+     "Change vs previous month": 15.3,
+     "Satisfied %": 65.4
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "Base (n)": 55,
+     "Promoters %": 34.2,
+     "Passives %": 24.4,
+     "Detractors %": 41.5,
+     "NPS": -7.3,
+     "Change vs previous month": -4.5,
+     "Satisfied %": 65.2
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "Base (n)": 44,
+     "Promoters %": 22.7,
+     "Passives %": 43.2,
+     "Detractors %": 34.1,
+     "NPS": -11.4,
+     "Change vs previous month": -22.2,
+     "Satisfied %": 55.6
+    },
+    {
+     "Brand": "Total market",
+     "Base (n)": 429,
+     "Promoters %": 43.7,
+     "Passives %": 27.3,
+     "Detractors %": 29.0,
+     "NPS": 14.6,
+     "Change vs previous month": 4.7,
+     "Satisfied %": 61.2
+    }
+   ],
+   "trend": [
+    {
+     "Brand": "Corvale Bank",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 21.5,
+     "3m to Oct-25": 19.4,
+     "3m to Nov-25": 22.0,
+     "3m to Dec-25": 18.8,
+     "3m to Jan-26": 17.3,
+     "3m to Feb-26": 18.3,
+     "3m to Mar-26": 24.1,
+     "3m to Apr-26": 26.4,
+     "3m to May-26": 27.0
+    },
+    {
+     "Brand": "Northgate Bank",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 16.5,
+     "3m to Oct-25": 12.3,
+     "3m to Nov-25": 5.6,
+     "3m to Dec-25": 11.5,
+     "3m to Jan-26": 9.2,
+     "3m to Feb-26": 14.3,
+     "3m to Mar-26": 8.7,
+     "3m to Apr-26": 4.6,
+     "3m to May-26": 3.6
+    },
+    {
+     "Brand": "Harbourline",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 38.9,
+     "3m to Oct-25": 38.4,
+     "3m to Nov-25": 34.8,
+     "3m to Dec-25": 34.1,
+     "3m to Jan-26": 30.4,
+     "3m to Feb-26": 34.5,
+     "3m to Mar-26": 36.6,
+     "3m to Apr-26": 36.8,
+     "3m to May-26": 35.6
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 11.1,
+     "3m to Oct-25": 15.9,
+     "3m to Nov-25": 1.7,
+     "3m to Dec-25": -2.1,
+     "3m to Jan-26": 2.9,
+     "3m to Feb-26": 14.7,
+     "3m to Mar-26": 16.1,
+     "3m to Apr-26": 5.7,
+     "3m to May-26": -1.9
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 4.8,
+     "3m to Oct-25": 6.2,
+     "3m to Nov-25": 7.8,
+     "3m to Dec-25": 18.2,
+     "3m to Jan-26": 24.4,
+     "3m to Feb-26": 28.1,
+     "3m to Mar-26": 25.3,
+     "3m to Apr-26": 22.6,
+     "3m to May-26": 4.6
+    },
+    {
+     "Brand": "Total market",
+     "3m to May-25": "n/a",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 18.6,
+     "3m to Oct-25": 18.1,
+     "3m to Nov-25": 15.5,
+     "3m to Dec-25": 17.1,
+     "3m to Jan-26": 16.6,
+     "3m to Feb-26": 20.1,
+     "3m to Mar-26": 20.7,
+     "3m to Apr-26": 19.3,
+     "3m to May-26": 16.5
+    }
+   ]
+  },
+  "202606": {
+   "label": "June 2026",
+   "ok": true,
+   "checks": [
+    {
+     "name": "Columns",
+     "status": "PASS",
+     "message": "All the variables the report needs are in the file.",
+     "action": ""
+    },
+    {
+     "name": "Report month",
+     "status": "WARN",
+     "message": "June 2026 is in the file, but 3 earlier month(s) the report needs are not (earliest missing: April 2025). Those cells show 'n/a'.",
+     "action": "Fine for an early month. If a recent month is missing, ask the supplier."
+    },
+    {
+     "name": "Blank key fields",
+     "status": "PASS",
+     "message": "No blanks in respondent ID, month, date, main bank or weight.",
+     "action": ""
+    },
+    {
+     "name": "One row per respondent",
+     "status": "PASS",
+     "message": "Every respondent appears once.",
+     "action": ""
+    },
+    {
+     "name": "Answer codes",
+     "status": "PASS",
+     "message": "Every answer code is in the data dictionary.",
+     "action": ""
+    },
+    {
+     "name": "Interview dates",
+     "status": "PASS",
+     "message": "Every interview date falls in the month it is counted in.",
+     "action": ""
+    },
+    {
+     "name": "Sample size",
+     "status": "PASS",
+     "message": "June 2026 has 450 interviews against a target of 450.",
+     "action": ""
+    },
+    {
+     "name": "Weights",
+     "status": "PASS",
+     "message": "Weights average 1.00 in every month (largest in June 2026: 2.82).",
+     "action": ""
+    },
+    {
+     "name": "Brands present",
+     "status": "PASS",
+     "message": "Every brand has customers this month, in line with recent months.",
+     "action": ""
+    },
+    {
+     "name": "Don't know rate",
+     "status": "PASS",
+     "message": "6.2% gave no 0 to 10 score at the NPS question (left out of NPS).",
+     "action": ""
+    },
+    {
+     "name": "Figures add up",
+     "status": "PASS",
+     "message": "Promoters, passives and detractors add to 100% in every row; brand bases plus Other equal the total.",
+     "action": ""
+    },
+    {
+     "name": "Small bases",
+     "status": "PASS",
+     "message": "Every row has a base of 30 or more.",
+     "action": ""
+    },
+    {
+     "name": "Month-on-month movement",
+     "status": "PASS",
+     "message": "No NPS change is larger than sampling alone would produce. Corvale Bank moved -11.3; anything within ±22 can be sampling alone.",
+     "action": ""
+    },
+    {
+     "name": "Last month as sent",
+     "status": "PASS",
+     "message": "No sent workbook for May 2026 in inputs/ to compare with (skipped).",
+     "action": ""
+    }
+   ],
+   "summary": [
+    {
+     "Brand": "Corvale Bank",
+     "Base (n)": 128,
+     "Promoters %": 45.1,
+     "Passives %": 25.8,
+     "Detractors %": 29.2,
+     "NPS": 15.9,
+     "Change vs previous month": -11.3,
+     "Satisfied %": 66.4
+    },
+    {
+     "Brand": "Northgate Bank",
+     "Base (n)": 95,
+     "Promoters %": 43.0,
+     "Passives %": 25.1,
+     "Detractors %": 31.9,
+     "NPS": 11.0,
+     "Change vs previous month": 3.6,
+     "Satisfied %": 64.0
+    },
+    {
+     "Brand": "Harbourline",
+     "Base (n)": 75,
+     "Promoters %": 50.9,
+     "Passives %": 27.6,
+     "Detractors %": 21.5,
+     "NPS": 29.5,
+     "Change vs previous month": -10.7,
+     "Satisfied %": 63.6
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "Base (n)": 49,
+     "Promoters %": 23.6,
+     "Passives %": 50.0,
+     "Detractors %": 26.4,
+     "NPS": -2.7,
+     "Change vs previous month": 4.6,
+     "Satisfied %": 54.3
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "Base (n)": 45,
+     "Promoters %": 34.9,
+     "Passives %": 38.0,
+     "Detractors %": 27.2,
+     "NPS": 7.7,
+     "Change vs previous month": 19.1,
+     "Satisfied %": 73.5
+    },
+    {
+     "Brand": "Total market",
+     "Base (n)": 422,
+     "Promoters %": 40.7,
+     "Passives %": 30.3,
+     "Detractors %": 29.0,
+     "NPS": 11.7,
+     "Change vs previous month": -2.9,
+     "Satisfied %": 64.4
+    }
+   ],
+   "trend": [
+    {
+     "Brand": "Corvale Bank",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 21.5,
+     "3m to Oct-25": 19.4,
+     "3m to Nov-25": 22.0,
+     "3m to Dec-25": 18.8,
+     "3m to Jan-26": 17.3,
+     "3m to Feb-26": 18.3,
+     "3m to Mar-26": 24.1,
+     "3m to Apr-26": 26.4,
+     "3m to May-26": 27.0,
+     "3m to Jun-26": 21.5
+    },
+    {
+     "Brand": "Northgate Bank",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 16.5,
+     "3m to Oct-25": 12.3,
+     "3m to Nov-25": 5.6,
+     "3m to Dec-25": 11.5,
+     "3m to Jan-26": 9.2,
+     "3m to Feb-26": 14.3,
+     "3m to Mar-26": 8.7,
+     "3m to Apr-26": 4.6,
+     "3m to May-26": 3.6,
+     "3m to Jun-26": 3.7
+    },
+    {
+     "Brand": "Harbourline",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 38.9,
+     "3m to Oct-25": 38.4,
+     "3m to Nov-25": 34.8,
+     "3m to Dec-25": 34.1,
+     "3m to Jan-26": 30.4,
+     "3m to Feb-26": 34.5,
+     "3m to Mar-26": 36.6,
+     "3m to Apr-26": 36.8,
+     "3m to May-26": 35.6,
+     "3m to Jun-26": 31.2
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 11.1,
+     "3m to Oct-25": 15.9,
+     "3m to Nov-25": 1.7,
+     "3m to Dec-25": -2.1,
+     "3m to Jan-26": 2.9,
+     "3m to Feb-26": 14.7,
+     "3m to Mar-26": 16.1,
+     "3m to Apr-26": 5.7,
+     "3m to May-26": -1.9,
+     "3m to Jun-26": -4.5
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 4.8,
+     "3m to Oct-25": 6.2,
+     "3m to Nov-25": 7.8,
+     "3m to Dec-25": 18.2,
+     "3m to Jan-26": 24.4,
+     "3m to Feb-26": 28.1,
+     "3m to Mar-26": 25.3,
+     "3m to Apr-26": 22.6,
+     "3m to May-26": 4.6,
+     "3m to Jun-26": 2.0
+    },
+    {
+     "Brand": "Total market",
+     "3m to Jun-25": "n/a",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 18.6,
+     "3m to Oct-25": 18.1,
+     "3m to Nov-25": 15.5,
+     "3m to Dec-25": 17.1,
+     "3m to Jan-26": 16.6,
+     "3m to Feb-26": 20.1,
+     "3m to Mar-26": 20.7,
+     "3m to Apr-26": 19.3,
+     "3m to May-26": 16.5,
+     "3m to Jun-26": 12.1
+    }
+   ]
+  },
+  "202607": {
+   "label": "July 2026",
+   "ok": true,
+   "checks": [
+    {
+     "name": "Columns",
+     "status": "PASS",
+     "message": "All the variables the report needs are in the file.",
+     "action": ""
+    },
+    {
+     "name": "Report month",
+     "status": "WARN",
+     "message": "July 2026 is in the file, but 2 earlier month(s) the report needs are not (earliest missing: May 2025). Those cells show 'n/a'.",
+     "action": "Fine for an early month. If a recent month is missing, ask the supplier."
+    },
+    {
+     "name": "Blank key fields",
+     "status": "PASS",
+     "message": "No blanks in respondent ID, month, date, main bank or weight.",
+     "action": ""
+    },
+    {
+     "name": "One row per respondent",
+     "status": "PASS",
+     "message": "Every respondent appears once.",
+     "action": ""
+    },
+    {
+     "name": "Answer codes",
+     "status": "PASS",
+     "message": "Every answer code is in the data dictionary.",
+     "action": ""
+    },
+    {
+     "name": "Interview dates",
+     "status": "PASS",
+     "message": "Every interview date falls in the month it is counted in.",
+     "action": ""
+    },
+    {
+     "name": "Sample size",
+     "status": "PASS",
+     "message": "July 2026 has 450 interviews against a target of 450.",
+     "action": ""
+    },
+    {
+     "name": "Weights",
+     "status": "PASS",
+     "message": "Weights average 1.00 in every month (largest in July 2026: 2.48).",
+     "action": ""
+    },
+    {
+     "name": "Brands present",
+     "status": "PASS",
+     "message": "Every brand has customers this month, in line with recent months.",
+     "action": ""
+    },
+    {
+     "name": "Don't know rate",
+     "status": "PASS",
+     "message": "5.3% gave no 0 to 10 score at the NPS question (left out of NPS).",
+     "action": ""
+    },
+    {
+     "name": "Figures add up",
+     "status": "PASS",
+     "message": "Promoters, passives and detractors add to 100% in every row; brand bases plus Other equal the total.",
+     "action": ""
+    },
+    {
+     "name": "Small bases",
+     "status": "PASS",
+     "message": "Every row has a base of 30 or more.",
+     "action": ""
+    },
+    {
+     "name": "Month-on-month movement",
+     "status": "PASS",
+     "message": "No NPS change is larger than sampling alone would produce. Corvale Bank moved +10.4; anything within ±21 can be sampling alone.",
+     "action": ""
+    },
+    {
+     "name": "Last month as sent",
+     "status": "PASS",
+     "message": "No sent workbook for June 2026 in inputs/ to compare with (skipped).",
+     "action": ""
+    }
+   ],
+   "summary": [
+    {
+     "Brand": "Corvale Bank",
+     "Base (n)": 117,
+     "Promoters %": 45.6,
+     "Passives %": 35.0,
+     "Detractors %": 19.3,
+     "NPS": 26.3,
+     "Change vs previous month": 10.4,
+     "Satisfied %": 68.2
+    },
+    {
+     "Brand": "Northgate Bank",
+     "Base (n)": 118,
+     "Promoters %": 39.0,
+     "Passives %": 31.6,
+     "Detractors %": 29.4,
+     "NPS": 9.6,
+     "Change vs previous month": -1.4,
+     "Satisfied %": 65.5
+    },
+    {
+     "Brand": "Harbourline",
+     "Base (n)": 78,
+     "Promoters %": 53.0,
+     "Passives %": 32.6,
+     "Detractors %": 14.4,
+     "NPS": 38.6,
+     "Change vs previous month": 9.2,
+     "Satisfied %": 71.9
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "Base (n)": 53,
+     "Promoters %": 39.0,
+     "Passives %": 25.6,
+     "Detractors %": 35.4,
+     "NPS": 3.5,
+     "Change vs previous month": 6.3,
+     "Satisfied %": 58.8
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "Base (n)": 42,
+     "Promoters %": 35.2,
+     "Passives %": 42.2,
+     "Detractors %": 22.7,
+     "NPS": 12.5,
+     "Change vs previous month": 4.9,
+     "Satisfied %": 57.3
+    },
+    {
+     "Brand": "Total market",
+     "Base (n)": 426,
+     "Promoters %": 42.8,
+     "Passives %": 33.1,
+     "Detractors %": 24.1,
+     "NPS": 18.7,
+     "Change vs previous month": 7.0,
+     "Satisfied %": 65.2
+    }
+   ],
+   "trend": [
+    {
+     "Brand": "Corvale Bank",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 21.5,
+     "3m to Oct-25": 19.4,
+     "3m to Nov-25": 22.0,
+     "3m to Dec-25": 18.8,
+     "3m to Jan-26": 17.3,
+     "3m to Feb-26": 18.3,
+     "3m to Mar-26": 24.1,
+     "3m to Apr-26": 26.4,
+     "3m to May-26": 27.0,
+     "3m to Jun-26": 21.5,
+     "3m to Jul-26": 22.9
+    },
+    {
+     "Brand": "Northgate Bank",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 16.5,
+     "3m to Oct-25": 12.3,
+     "3m to Nov-25": 5.6,
+     "3m to Dec-25": 11.5,
+     "3m to Jan-26": 9.2,
+     "3m to Feb-26": 14.3,
+     "3m to Mar-26": 8.7,
+     "3m to Apr-26": 4.6,
+     "3m to May-26": 3.6,
+     "3m to Jun-26": 3.7,
+     "3m to Jul-26": 9.3
+    },
+    {
+     "Brand": "Harbourline",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 38.9,
+     "3m to Oct-25": 38.4,
+     "3m to Nov-25": 34.8,
+     "3m to Dec-25": 34.1,
+     "3m to Jan-26": 30.4,
+     "3m to Feb-26": 34.5,
+     "3m to Mar-26": 36.6,
+     "3m to Apr-26": 36.8,
+     "3m to May-26": 35.6,
+     "3m to Jun-26": 31.2,
+     "3m to Jul-26": 36.2
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 11.1,
+     "3m to Oct-25": 15.9,
+     "3m to Nov-25": 1.7,
+     "3m to Dec-25": -2.1,
+     "3m to Jan-26": 2.9,
+     "3m to Feb-26": 14.7,
+     "3m to Mar-26": 16.1,
+     "3m to Apr-26": 5.7,
+     "3m to May-26": -1.9,
+     "3m to Jun-26": -4.5,
+     "3m to Jul-26": -2.2
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 4.8,
+     "3m to Oct-25": 6.2,
+     "3m to Nov-25": 7.8,
+     "3m to Dec-25": 18.2,
+     "3m to Jan-26": 24.4,
+     "3m to Feb-26": 28.1,
+     "3m to Mar-26": 25.3,
+     "3m to Apr-26": 22.6,
+     "3m to May-26": 4.6,
+     "3m to Jun-26": 2.0,
+     "3m to Jul-26": 3.3
+    },
+    {
+     "Brand": "Total market",
+     "3m to Jul-25": "n/a",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 18.6,
+     "3m to Oct-25": 18.1,
+     "3m to Nov-25": 15.5,
+     "3m to Dec-25": 17.1,
+     "3m to Jan-26": 16.6,
+     "3m to Feb-26": 20.1,
+     "3m to Mar-26": 20.7,
+     "3m to Apr-26": 19.3,
+     "3m to May-26": 16.5,
+     "3m to Jun-26": 12.1,
+     "3m to Jul-26": 15.0
+    }
+   ]
+  },
+  "202608": {
+   "label": "August 2026",
+   "ok": true,
+   "checks": [
+    {
+     "name": "Columns",
+     "status": "PASS",
+     "message": "All the variables the report needs are in the file.",
+     "action": ""
+    },
+    {
+     "name": "Report month",
+     "status": "WARN",
+     "message": "August 2026 is in the file, but 1 earlier month(s) the report needs are not (earliest missing: June 2025). Those cells show 'n/a'.",
+     "action": "Fine for an early month. If a recent month is missing, ask the supplier."
+    },
+    {
+     "name": "Blank key fields",
+     "status": "PASS",
+     "message": "No blanks in respondent ID, month, date, main bank or weight.",
+     "action": ""
+    },
+    {
+     "name": "One row per respondent",
+     "status": "PASS",
+     "message": "Every respondent appears once.",
+     "action": ""
+    },
+    {
+     "name": "Answer codes",
+     "status": "PASS",
+     "message": "Every answer code is in the data dictionary.",
+     "action": ""
+    },
+    {
+     "name": "Interview dates",
+     "status": "PASS",
+     "message": "Every interview date falls in the month it is counted in.",
+     "action": ""
+    },
+    {
+     "name": "Sample size",
+     "status": "PASS",
+     "message": "August 2026 has 450 interviews against a target of 450.",
+     "action": ""
+    },
+    {
+     "name": "Weights",
+     "status": "PASS",
+     "message": "Weights average 1.00 in every month (largest in August 2026: 2.63).",
+     "action": ""
+    },
+    {
+     "name": "Brands present",
+     "status": "PASS",
+     "message": "Every brand has customers this month, in line with recent months.",
+     "action": ""
+    },
+    {
+     "name": "Don't know rate",
+     "status": "PASS",
+     "message": "5.1% gave no 0 to 10 score at the NPS question (left out of NPS).",
+     "action": ""
+    },
+    {
+     "name": "Figures add up",
+     "status": "PASS",
+     "message": "Promoters, passives and detractors add to 100% in every row; brand bases plus Other equal the total.",
+     "action": ""
+    },
+    {
+     "name": "Small bases",
+     "status": "PASS",
+     "message": "Every row has a base of 30 or more.",
+     "action": ""
+    },
+    {
+     "name": "Month-on-month movement",
+     "status": "PASS",
+     "message": "No NPS change is larger than sampling alone would produce. Corvale Bank moved -1.4; anything within ±22 can be sampling alone.",
+     "action": ""
+    },
+    {
+     "name": "Last month as sent",
+     "status": "PASS",
+     "message": "No sent workbook for July 2026 in inputs/ to compare with (skipped).",
+     "action": ""
+    }
+   ],
+   "summary": [
+    {
+     "Brand": "Corvale Bank",
+     "Base (n)": 112,
+     "Promoters %": 51.2,
+     "Passives %": 22.5,
+     "Detractors %": 26.3,
+     "NPS": 25.0,
+     "Change vs previous month": -1.4,
+     "Satisfied %": 78.3
+    },
+    {
+     "Brand": "Northgate Bank",
+     "Base (n)": 104,
+     "Promoters %": 42.1,
+     "Passives %": 30.5,
+     "Detractors %": 27.4,
+     "NPS": 14.7,
+     "Change vs previous month": 5.1,
+     "Satisfied %": 57.2
+    },
+    {
+     "Brand": "Harbourline",
+     "Base (n)": 86,
+     "Promoters %": 52.9,
+     "Passives %": 31.1,
+     "Detractors %": 16.0,
+     "NPS": 37.0,
+     "Change vs previous month": -1.7,
+     "Satisfied %": 69.8
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "Base (n)": 51,
+     "Promoters %": 23.5,
+     "Passives %": 41.4,
+     "Detractors %": 35.1,
+     "NPS": -11.7,
+     "Change vs previous month": -15.2,
+     "Satisfied %": 47.3
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "Base (n)": 47,
+     "Promoters %": 38.3,
+     "Passives %": 30.3,
+     "Detractors %": 31.4,
+     "NPS": 7.0,
+     "Change vs previous month": -5.6,
+     "Satisfied %": 57.3
+    },
+    {
+     "Brand": "Total market",
+     "Base (n)": 427,
+     "Promoters %": 43.3,
+     "Passives %": 30.4,
+     "Detractors %": 26.3,
+     "NPS": 17.0,
+     "Change vs previous month": -1.7,
+     "Satisfied %": 63.5
+    }
+   ],
+   "trend": [
+    {
+     "Brand": "Corvale Bank",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 21.5,
+     "3m to Oct-25": 19.4,
+     "3m to Nov-25": 22.0,
+     "3m to Dec-25": 18.8,
+     "3m to Jan-26": 17.3,
+     "3m to Feb-26": 18.3,
+     "3m to Mar-26": 24.1,
+     "3m to Apr-26": 26.4,
+     "3m to May-26": 27.0,
+     "3m to Jun-26": 21.5,
+     "3m to Jul-26": 22.9,
+     "3m to Aug-26": 22.2
+    },
+    {
+     "Brand": "Northgate Bank",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 16.5,
+     "3m to Oct-25": 12.3,
+     "3m to Nov-25": 5.6,
+     "3m to Dec-25": 11.5,
+     "3m to Jan-26": 9.2,
+     "3m to Feb-26": 14.3,
+     "3m to Mar-26": 8.7,
+     "3m to Apr-26": 4.6,
+     "3m to May-26": 3.6,
+     "3m to Jun-26": 3.7,
+     "3m to Jul-26": 9.3,
+     "3m to Aug-26": 11.7
+    },
+    {
+     "Brand": "Harbourline",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 38.9,
+     "3m to Oct-25": 38.4,
+     "3m to Nov-25": 34.8,
+     "3m to Dec-25": 34.1,
+     "3m to Jan-26": 30.4,
+     "3m to Feb-26": 34.5,
+     "3m to Mar-26": 36.6,
+     "3m to Apr-26": 36.8,
+     "3m to May-26": 35.6,
+     "3m to Jun-26": 31.2,
+     "3m to Jul-26": 36.2,
+     "3m to Aug-26": 35.2
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 11.1,
+     "3m to Oct-25": 15.9,
+     "3m to Nov-25": 1.7,
+     "3m to Dec-25": -2.1,
+     "3m to Jan-26": 2.9,
+     "3m to Feb-26": 14.7,
+     "3m to Mar-26": 16.1,
+     "3m to Apr-26": 5.7,
+     "3m to May-26": -1.9,
+     "3m to Jun-26": -4.5,
+     "3m to Jul-26": -2.2,
+     "3m to Aug-26": -3.3
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 4.8,
+     "3m to Oct-25": 6.2,
+     "3m to Nov-25": 7.8,
+     "3m to Dec-25": 18.2,
+     "3m to Jan-26": 24.4,
+     "3m to Feb-26": 28.1,
+     "3m to Mar-26": 25.3,
+     "3m to Apr-26": 22.6,
+     "3m to May-26": 4.6,
+     "3m to Jun-26": 2.0,
+     "3m to Jul-26": 3.3,
+     "3m to Aug-26": 9.1
+    },
+    {
+     "Brand": "Total market",
+     "3m to Aug-25": "n/a",
+     "3m to Sep-25": 18.6,
+     "3m to Oct-25": 18.1,
+     "3m to Nov-25": 15.5,
+     "3m to Dec-25": 17.1,
+     "3m to Jan-26": 16.6,
+     "3m to Feb-26": 20.1,
+     "3m to Mar-26": 20.7,
+     "3m to Apr-26": 19.3,
+     "3m to May-26": 16.5,
+     "3m to Jun-26": 12.1,
+     "3m to Jul-26": 15.0,
+     "3m to Aug-26": 15.8
+    }
+   ]
+  },
+  "202609": {
+   "label": "September 2026",
+   "ok": true,
+   "checks": [
+    {
+     "name": "Columns",
+     "status": "PASS",
+     "message": "All the variables the report needs are in the file.",
+     "action": ""
+    },
+    {
+     "name": "Report month",
+     "status": "PASS",
+     "message": "September 2026 and the 14 months before it are all in the file.",
+     "action": ""
+    },
+    {
+     "name": "Blank key fields",
+     "status": "PASS",
+     "message": "No blanks in respondent ID, month, date, main bank or weight.",
+     "action": ""
+    },
+    {
+     "name": "One row per respondent",
+     "status": "PASS",
+     "message": "Every respondent appears once.",
+     "action": ""
+    },
+    {
+     "name": "Answer codes",
+     "status": "PASS",
+     "message": "Every answer code is in the data dictionary.",
+     "action": ""
+    },
+    {
+     "name": "Interview dates",
+     "status": "PASS",
+     "message": "Every interview date falls in the month it is counted in.",
+     "action": ""
+    },
+    {
+     "name": "Sample size",
+     "status": "PASS",
+     "message": "September 2026 has 450 interviews against a target of 450.",
+     "action": ""
+    },
+    {
+     "name": "Weights",
+     "status": "PASS",
+     "message": "Weights average 1.00 in every month (largest in September 2026: 2.76).",
+     "action": ""
+    },
+    {
+     "name": "Brands present",
+     "status": "PASS",
+     "message": "Every brand has customers this month, in line with recent months.",
+     "action": ""
+    },
+    {
+     "name": "Don't know rate",
+     "status": "PASS",
+     "message": "8.0% gave no 0 to 10 score at the NPS question (left out of NPS).",
+     "action": ""
+    },
+    {
+     "name": "Figures add up",
+     "status": "PASS",
+     "message": "Promoters, passives and detractors add to 100% in every row; brand bases plus Other equal the total.",
+     "action": ""
+    },
+    {
+     "name": "Small bases",
+     "status": "PASS",
+     "message": "Every row has a base of 30 or more.",
+     "action": ""
+    },
+    {
+     "name": "Month-on-month movement",
+     "status": "PASS",
+     "message": "No NPS change is larger than sampling alone would produce. Corvale Bank moved -3.8; anything within ±23 can be sampling alone.",
+     "action": ""
+    },
+    {
+     "name": "Last month as sent",
+     "status": "PASS",
+     "message": "No sent workbook for August 2026 in inputs/ to compare with (skipped).",
+     "action": ""
+    }
+   ],
+   "summary": [
+    {
+     "Brand": "Corvale Bank",
+     "Base (n)": 111,
+     "Promoters %": 45.9,
+     "Passives %": 29.4,
+     "Detractors %": 24.7,
+     "NPS": 21.1,
+     "Change vs previous month": -3.8,
+     "Satisfied %": 69.7
+    },
+    {
+     "Brand": "Northgate Bank",
+     "Base (n)": 127,
+     "Promoters %": 41.9,
+     "Passives %": 35.9,
+     "Detractors %": 22.2,
+     "NPS": 19.6,
+     "Change vs previous month": 4.9,
+     "Satisfied %": 68.9
+    },
+    {
+     "Brand": "Harbourline",
+     "Base (n)": 67,
+     "Promoters %": 48.3,
+     "Passives %": 41.1,
+     "Detractors %": 10.6,
+     "NPS": 37.7,
+     "Change vs previous month": 0.7,
+     "Satisfied %": 72.7
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "Base (n)": 47,
+     "Promoters %": 39.2,
+     "Passives %": 31.3,
+     "Detractors %": 29.5,
+     "NPS": 9.7,
+     "Change vs previous month": 21.4,
+     "Satisfied %": 64.6
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "Base (n)": 37,
+     "Promoters %": 48.8,
+     "Passives %": 26.5,
+     "Detractors %": 24.8,
+     "NPS": 24.0,
+     "Change vs previous month": 17.0,
+     "Satisfied %": 61.1
+    },
+    {
+     "Brand": "Total market",
+     "Base (n)": 414,
+     "Promoters %": 44.4,
+     "Passives %": 32.8,
+     "Detractors %": 22.9,
+     "NPS": 21.5,
+     "Change vs previous month": 4.5,
+     "Satisfied %": 67.6
+    }
+   ],
+   "trend": [
+    {
+     "Brand": "Corvale Bank",
+     "3m to Sep-25": 21.5,
+     "3m to Oct-25": 19.4,
+     "3m to Nov-25": 22.0,
+     "3m to Dec-25": 18.8,
+     "3m to Jan-26": 17.3,
+     "3m to Feb-26": 18.3,
+     "3m to Mar-26": 24.1,
+     "3m to Apr-26": 26.4,
+     "3m to May-26": 27.0,
+     "3m to Jun-26": 21.5,
+     "3m to Jul-26": 22.9,
+     "3m to Aug-26": 22.2,
+     "3m to Sep-26": 24.2
+    },
+    {
+     "Brand": "Northgate Bank",
+     "3m to Sep-25": 16.5,
+     "3m to Oct-25": 12.3,
+     "3m to Nov-25": 5.6,
+     "3m to Dec-25": 11.5,
+     "3m to Jan-26": 9.2,
+     "3m to Feb-26": 14.3,
+     "3m to Mar-26": 8.7,
+     "3m to Apr-26": 4.6,
+     "3m to May-26": 3.6,
+     "3m to Jun-26": 3.7,
+     "3m to Jul-26": 9.3,
+     "3m to Aug-26": 11.7,
+     "3m to Sep-26": 14.8
+    },
+    {
+     "Brand": "Harbourline",
+     "3m to Sep-25": 38.9,
+     "3m to Oct-25": 38.4,
+     "3m to Nov-25": 34.8,
+     "3m to Dec-25": 34.1,
+     "3m to Jan-26": 30.4,
+     "3m to Feb-26": 34.5,
+     "3m to Mar-26": 36.6,
+     "3m to Apr-26": 36.8,
+     "3m to May-26": 35.6,
+     "3m to Jun-26": 31.2,
+     "3m to Jul-26": 36.2,
+     "3m to Aug-26": 35.2,
+     "3m to Sep-26": 37.7
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "3m to Sep-25": 11.1,
+     "3m to Oct-25": 15.9,
+     "3m to Nov-25": 1.7,
+     "3m to Dec-25": -2.1,
+     "3m to Jan-26": 2.9,
+     "3m to Feb-26": 14.7,
+     "3m to Mar-26": 16.1,
+     "3m to Apr-26": 5.7,
+     "3m to May-26": -1.9,
+     "3m to Jun-26": -4.5,
+     "3m to Jul-26": -2.2,
+     "3m to Aug-26": -3.3,
+     "3m to Sep-26": 0.9
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "3m to Sep-25": 4.8,
+     "3m to Oct-25": 6.2,
+     "3m to Nov-25": 7.8,
+     "3m to Dec-25": 18.2,
+     "3m to Jan-26": 24.4,
+     "3m to Feb-26": 28.1,
+     "3m to Mar-26": 25.3,
+     "3m to Apr-26": 22.6,
+     "3m to May-26": 4.6,
+     "3m to Jun-26": 2.0,
+     "3m to Jul-26": 3.3,
+     "3m to Aug-26": 9.1,
+     "3m to Sep-26": 14.0
+    },
+    {
+     "Brand": "Total market",
+     "3m to Sep-25": 18.6,
+     "3m to Oct-25": 18.1,
+     "3m to Nov-25": 15.5,
+     "3m to Dec-25": 17.1,
+     "3m to Jan-26": 16.6,
+     "3m to Feb-26": 20.1,
+     "3m to Mar-26": 20.7,
+     "3m to Apr-26": 19.3,
+     "3m to May-26": 16.5,
+     "3m to Jun-26": 12.1,
+     "3m to Jul-26": 15.0,
+     "3m to Aug-26": 15.8,
+     "3m to Sep-26": 19.1
+    }
+   ]
+  },
+  "202610": {
+   "label": "October 2026",
+   "ok": true,
+   "checks": [
+    {
+     "name": "Columns",
+     "status": "PASS",
+     "message": "All the variables the report needs are in the file.",
+     "action": ""
+    },
+    {
+     "name": "Report month",
+     "status": "PASS",
+     "message": "October 2026 and the 14 months before it are all in the file.",
+     "action": ""
+    },
+    {
+     "name": "Blank key fields",
+     "status": "PASS",
+     "message": "No blanks in respondent ID, month, date, main bank or weight.",
+     "action": ""
+    },
+    {
+     "name": "One row per respondent",
+     "status": "WARN",
+     "message": "40 interviews were in the file twice (40 in October 2026; interview dates 14 Oct 2026, 15 Oct 2026). The second copies were identical and have been removed.",
+     "action": "Tell the supplier and ask for a corrected file, so the file and the report agree."
+    },
+    {
+     "name": "Answer codes",
+     "status": "WARN",
+     "message": "Approved recodes were applied: main_bank code 14 counted as code 4 on 49 interviews.",
+     "action": "Nothing to do if the recode in tracker/config.py is still right. Ask the supplier to confirm which code they will send from now on."
+    },
+    {
+     "name": "Interview dates",
+     "status": "PASS",
+     "message": "Every interview date falls in the month it is counted in.",
+     "action": ""
+    },
+    {
+     "name": "Sample size",
+     "status": "PASS",
+     "message": "October 2026 has 450 interviews against a target of 450.",
+     "action": ""
+    },
+    {
+     "name": "Weights",
+     "status": "PASS",
+     "message": "Weights average 1.00 in every month (largest in October 2026: 2.88).",
+     "action": ""
+    },
+    {
+     "name": "Brands present",
+     "status": "PASS",
+     "message": "Every brand has customers this month, in line with recent months.",
+     "action": ""
+    },
+    {
+     "name": "Don't know rate",
+     "status": "PASS",
+     "message": "6.0% gave no 0 to 10 score at the NPS question (left out of NPS).",
+     "action": ""
+    },
+    {
+     "name": "Figures add up",
+     "status": "PASS",
+     "message": "Promoters, passives and detractors add to 100% in every row; brand bases plus Other equal the total.",
+     "action": ""
+    },
+    {
+     "name": "Small bases",
+     "status": "PASS",
+     "message": "Every row has a base of 30 or more.",
+     "action": ""
+    },
+    {
+     "name": "Month-on-month movement",
+     "status": "PASS",
+     "message": "No NPS change is larger than sampling alone would produce. Corvale Bank moved -2.3; anything within ±23 can be sampling alone.",
+     "action": ""
+    },
+    {
+     "name": "Last month as sent",
+     "status": "WARN",
+     "message": "September 2026 NPS recalculated from this file does not match what the client was sent: Corvale Bank sent 13.3, now 21.1; Northgate Bank sent 11.1, now 19.6; Harbourline sent 21.4, now 37.7; Kestrel Mutual sent 1, now 9.7; Copperfield Bank sent 18.5, now 24.0; Total market sent 12.1, now 21.5.",
+     "action": "The client will see history change. Agree with the account director how to explain it before this report goes out."
+    }
+   ],
+   "summary": [
+    {
+     "Brand": "Corvale Bank",
+     "Base (n)": 123,
+     "Promoters %": 46.3,
+     "Passives %": 26.3,
+     "Detractors %": 27.4,
+     "NPS": 18.8,
+     "Change vs previous month": -2.3,
+     "Satisfied %": 62.5
+    },
+    {
+     "Brand": "Northgate Bank",
+     "Base (n)": 113,
+     "Promoters %": 37.8,
+     "Passives %": 27.3,
+     "Detractors %": 35.0,
+     "NPS": 2.8,
+     "Change vs previous month": -16.8,
+     "Satisfied %": 54.2
+    },
+    {
+     "Brand": "Harbourline",
+     "Base (n)": 79,
+     "Promoters %": 56.8,
+     "Passives %": 25.2,
+     "Detractors %": 18.0,
+     "NPS": 38.8,
+     "Change vs previous month": 1.1,
+     "Satisfied %": 64.4
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "Base (n)": 44,
+     "Promoters %": 35.4,
+     "Passives %": 36.9,
+     "Detractors %": 27.6,
+     "NPS": 7.8,
+     "Change vs previous month": -1.9,
+     "Satisfied %": 68.2
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "Base (n)": 46,
+     "Promoters %": 41.4,
+     "Passives %": 39.3,
+     "Detractors %": 19.3,
+     "NPS": 22.1,
+     "Change vs previous month": -1.9,
+     "Satisfied %": 71.4
+    },
+    {
+     "Brand": "Total market",
+     "Base (n)": 423,
+     "Promoters %": 43.4,
+     "Passives %": 28.8,
+     "Detractors %": 27.8,
+     "NPS": 15.7,
+     "Change vs previous month": -5.8,
+     "Satisfied %": 61.4
+    }
+   ],
+   "trend": [
+    {
+     "Brand": "Corvale Bank",
+     "3m to Oct-25": 19.4,
+     "3m to Nov-25": 22.0,
+     "3m to Dec-25": 18.8,
+     "3m to Jan-26": 17.3,
+     "3m to Feb-26": 18.3,
+     "3m to Mar-26": 24.1,
+     "3m to Apr-26": 26.4,
+     "3m to May-26": 27.0,
+     "3m to Jun-26": 21.5,
+     "3m to Jul-26": 22.9,
+     "3m to Aug-26": 22.2,
+     "3m to Sep-26": 24.2,
+     "3m to Oct-26": 21.6
+    },
+    {
+     "Brand": "Northgate Bank",
+     "3m to Oct-25": 12.3,
+     "3m to Nov-25": 5.6,
+     "3m to Dec-25": 11.5,
+     "3m to Jan-26": 9.2,
+     "3m to Feb-26": 14.3,
+     "3m to Mar-26": 8.7,
+     "3m to Apr-26": 4.6,
+     "3m to May-26": 3.6,
+     "3m to Jun-26": 3.7,
+     "3m to Jul-26": 9.3,
+     "3m to Aug-26": 11.7,
+     "3m to Sep-26": 14.8,
+     "3m to Oct-26": 12.6
+    },
+    {
+     "Brand": "Harbourline",
+     "3m to Oct-25": 38.4,
+     "3m to Nov-25": 34.8,
+     "3m to Dec-25": 34.1,
+     "3m to Jan-26": 30.4,
+     "3m to Feb-26": 34.5,
+     "3m to Mar-26": 36.6,
+     "3m to Apr-26": 36.8,
+     "3m to May-26": 35.6,
+     "3m to Jun-26": 31.2,
+     "3m to Jul-26": 36.2,
+     "3m to Aug-26": 35.2,
+     "3m to Sep-26": 37.7,
+     "3m to Oct-26": 37.8
+    },
+    {
+     "Brand": "Kestrel Mutual",
+     "3m to Oct-25": 15.9,
+     "3m to Nov-25": 1.7,
+     "3m to Dec-25": -2.1,
+     "3m to Jan-26": 2.9,
+     "3m to Feb-26": 14.7,
+     "3m to Mar-26": 16.1,
+     "3m to Apr-26": 5.7,
+     "3m to May-26": -1.9,
+     "3m to Jun-26": -4.5,
+     "3m to Jul-26": -2.2,
+     "3m to Aug-26": -3.3,
+     "3m to Sep-26": 0.9,
+     "3m to Oct-26": 2.0
+    },
+    {
+     "Brand": "Copperfield Bank",
+     "3m to Oct-25": 6.2,
+     "3m to Nov-25": 7.8,
+     "3m to Dec-25": 18.2,
+     "3m to Jan-26": 24.4,
+     "3m to Feb-26": 28.1,
+     "3m to Mar-26": 25.3,
+     "3m to Apr-26": 22.6,
+     "3m to May-26": 4.6,
+     "3m to Jun-26": 2.0,
+     "3m to Jul-26": 3.3,
+     "3m to Aug-26": 9.1,
+     "3m to Sep-26": 14.0,
+     "3m to Oct-26": 17.3
+    },
+    {
+     "Brand": "Total market",
+     "3m to Oct-25": 18.1,
+     "3m to Nov-25": 15.5,
+     "3m to Dec-25": 17.1,
+     "3m to Jan-26": 16.6,
+     "3m to Feb-26": 20.1,
+     "3m to Mar-26": 20.7,
+     "3m to Apr-26": 19.3,
+     "3m to May-26": 16.5,
+     "3m to Jun-26": 12.1,
+     "3m to Jul-26": 15.0,
+     "3m to Aug-26": 15.8,
+     "3m to Sep-26": 19.1,
+     "3m to Oct-26": 18.0
+    }
+   ]
+  }
+ },
+ "latest_month": "202610",
+ "min_base": 30
+}

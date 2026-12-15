@@ -1,0 +1,26 @@
+STEP 0  The file as the supplier sent it
+   File now: 7,240 rows | October: 490 | Kestrel (code 4) in October: 0
+   Corvale October NPS: 4.8
+   (NPS worked out the old way. This is the 4.8 in the first draft.)
+
+STEP 1  Remove interviews that appear twice
+   Found 40 rows that are exact copies of an earlier row (same ID, date and answers).
+   Dates: 14 Oct, 15 Oct. Kept the first, removed the copy.
+   Weights in October now add up to 450.0, like every other month, so no re-weighting is needed.
+   File now: 7,200 rows | October: 450 | Kestrel (code 4) in October: 0
+   Corvale October NPS: 9.7
+
+STEP 2  Count Kestrel Bank (code 14) as Kestrel (code 4)
+   Changed 49 October rows from code 14 to code 4.
+   File now: 7,200 rows | October: 450 | Kestrel (code 4) in October: 49
+   Corvale October NPS: 9.7
+   (Corvale does not move here. This step brings back the Kestrel row.)
+
+STEP 3  Leave 'don't know' (99) out of the NPS, as the report spec says
+   No rows change: 99 is a real answer and stays in the file, marked as missing in SPSS.
+   What changes is the sum: the 10 Corvale 'don't know' answers in October are no longer counted as detractors.
+   File now: 7,200 rows | October: 450 | Kestrel (code 4) in October: 49
+   Corvale October NPS: 18.8
+
+RESULT  Corvale October NPS 18.8, September 21.1: a change of -2.3.
+        7,240 rows in, 7,200 rows out. 89 rows logged in cleaning_log.csv.

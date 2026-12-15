@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+web/.hallmark/shots/
+web/.hallmark/before/
+web/node_modules/
+web/dist/
+web/.vercel/
+.env
+.env.*
+*.log

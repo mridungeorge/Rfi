@@ -1,0 +1,19 @@
+Corvale NPS Tracker checks: October 2026  (file as delivered, no fixes applied)
+Result: NOT BUILT. Fix the failed checks first.
+
+[PASS] Columns: All the variables the report needs are in the file.
+[PASS] Report month: October 2026 and the 14 months before it are all in the file.
+[PASS] Blank key fields: No blanks in respondent ID, month, date, main bank or weight.
+[FAIL] One row per respondent: 40 respondents appear more than once (80 rows; 40 rows are exact copies of another row). Interview dates involved: 14 Oct 2026, 15 Oct 2026. Counting people twice changes every figure.
+       Next step: Ask the supplier which rows are correct, or rebuild with the fixes switched on if they are exact copies.
+[FAIL] Answer codes: The file contains codes that are not in the data dictionary: main_bank has code 14 ('Kestrel Bank') on 51 interviews in October 2026. These people are not counted in any brand row.
+       Next step: Find out from the supplier what the code means. If it belongs to an existing brand, add it to RECODES in tracker/config.py; if it is a new brand, the report layout needs a decision.
+[PASS] Interview dates: Every interview date falls in the month it is counted in.
+[FAIL] Sample size: October 2026 has 490 interviews. The agreed target is 450, so this is +40 (+9%).
+       Next step: Check for interviews sent twice or a partial upload, then ask the supplier. If the target really changed, update TARGET_INTERVIEWS in tracker/config.py.
+[PASS] Weights: Weights average 1.00 in every month (largest in October 2026: 2.88).
+[FAIL] Brands present: Kestrel Mutual (code 4) has no customers in October 2026 but had 51 in September 2026. A whole brand does not vanish in a month.
+       Next step: Look for a new or changed code at main_bank (a rename or a re-code by the supplier).
+[PASS] Don't know rate: 5.7% gave no 0 to 10 score at the NPS question (left out of NPS).
+
+6 passed, 0 warnings, 4 failed.
