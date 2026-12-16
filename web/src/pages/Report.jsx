@@ -222,7 +222,7 @@ export default function Report({ site }) {
           <section className="panel span-2" aria-labelledby="trend-h">
             <div className="panel-head">
               <h2 id="trend-h">{measureLabel} by month{useBasis === 'pooled' ? ', three months pooled' : ''}</h2>
-              <p className="note">{useBasis === 'pooled' ? 'Each point pools three months of interviews, so the line moves less than single months do.' : 'Single months. Bases of about 40 to 150 people per bank, so a few points either way is normal.'} {focus} is in blue.</p>
+              <p className="note">{useBasis === 'pooled' ? 'Each point pools three months of interviews, so the line moves less than single months do.' : `Single months, on bases of ${site.bank_base_range[0]} to ${site.bank_base_range[1]} people per bank, so large moves from one month to the next can be sampling alone.`} {focus} is in blue.</p>
             </div>
             <figure className="chart-wrap" key={`t-${month}-${measure}-${useBasis}-${picked.join()}`}>
               <Lines periods={chart.periods} series={chart.series} lead={picked.includes(focus) ? focus : null} height={300}

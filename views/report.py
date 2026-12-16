@@ -191,7 +191,10 @@ def page():
         tab_month, tab_roll, tab_compare = st.tabs(["Month by month", "Three-month trend", "Compare two months"])
         with tab_month:
             hist = history(raw, labels, key, not as_sent)
-            st.caption("Single months move a lot on bases of 40 to 120 people. Hover to read every bank; click a legend name to isolate it.")
+            banks = hist[hist["Brand"] != "Total market"]["Base (n)"]
+            if len(banks):
+                st.caption(f"Single months, on bases of {int(banks.min())} to {int(banks.max())} people per bank, so large moves "
+                           "from one month to the next can be sampling alone. Hover to read every bank; click a legend name to isolate it.")
             st.altair_chart(month_lines(hist, focus, month), width="stretch")
         with tab_roll:
             st.caption("Each point pools three months of interviews, as on the workbook's Trend sheet.")

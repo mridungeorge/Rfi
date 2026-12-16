@@ -29,7 +29,7 @@ def bars(df, x, y, red, title=None):
 def overview():
     s = c.investigation()
     h = s["headline"]
-    st.title("Corvale's NPS didn't fall 9 points")
+    st.title(f"Corvale's NPS didn't fall to {h['corvale_draft']:.1f}")
     st.write("The first draft of the October report was wrong. Three problems in the data and in the old formula "
              "pulled Corvale down. Fixed, October is close to September.")
 
@@ -47,7 +47,7 @@ def overview():
         st.caption("NPS (Net Promoter Score) is the share of customers who would recommend their bank (9 or 10) "
                    "minus the share who would not (0 to 6). It runs from −100 to +100.")
 
-    st.subheader("How 4.8 became 18.8")
+    st.subheader(f"How {h['corvale_draft']:.1f} became {h['corvale_correct']:.1f}")
     steps = s["fix_steps"]
     last = steps["step"].max()
     rows = "".join(
@@ -120,7 +120,7 @@ def fix():
         tooltip=["label", "what", "corvale_nps"]) + base.mark_text(align="left", dx=6, font=c.SANS, fontSize=13, fontWeight=600).encode(
         text=alt.Text("corvale_nps:Q", format=".1f"))
     st.altair_chart(chart.properties(height=200), width="stretch")
-    st.caption("Step 2 does not move Corvale. It brings Kestrel’s customers back, which changes Kestrel’s row and the total market.")
+    st.caption("Step 2 does not move Corvale or the total market, which always counted everyone. It brings Kestrel’s customers back into Kestrel’s own row.")
     st.dataframe(steps.drop(columns="step"), hide_index=True, width="stretch")
     st.subheader("Before and after, every bank")
     st.dataframe(s["compare"], hide_index=True, width="stretch")

@@ -109,7 +109,7 @@ export default function WhatWentWrong({ site }) {
       <Problem n="3" id="p3" title="“Don’t know” was counted as unhappy">
         <p>
           The old hand-built report treated “don’t know” (stored as 99) as a detractor. The report spec says to leave it
-          out, so every NPS ever sent was too low. Here is Corvale in September: <span className="num">{fmt(h.sep_people)}</span> people,
+          out. Counting it against the score always pulls NPS down when anyone says “don’t know”. Here is Corvale in September: <span className="num">{fmt(h.sep_people)}</span> people,
           of whom <span className="num">{fmt(h.sep_dont_know)}</span> said “don’t know”.
         </p>
         <figure className="chart">

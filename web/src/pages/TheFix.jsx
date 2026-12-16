@@ -21,7 +21,7 @@ export default function TheFix({ site }) {
             rows={steps.map((s) => ({ label: curly(s.label), value: s.corvale_nps, tone: s.step === 0 ? 'hl' : s.step === last ? 'ok' : 'ink' }))}
           />
           <figcaption className="chart-caption">
-            Step 2 does not move Corvale. It brings Kestrel’s customers back, which changes Kestrel’s row and the total market.
+            Step 2 does not move Corvale or the total market, which always counted everyone. It brings Kestrel’s customers back into Kestrel’s own row.
           </figcaption>
         </figure>
         <h3>What each step changed</h3>

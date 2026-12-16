@@ -29,6 +29,11 @@ def records(df):
     return None if df is None else json.loads(df.to_json(orient="records"))
 
 
+
+def _base_range(report):
+    bases = [r["Base (n)"] for rep in report.values() for r in rep["summary"] if r["Brand"] != "Total market"]
+    return [min(bases), max(bases)]
+
 def main():
     clean_data.main()                                   # refreshes output/cleaning_steps.txt and the fixed file
     raw, labels = data.load_raw()
@@ -58,6 +63,8 @@ def main():
         report=report,
         latest_month=str(months[-1]),
         min_base=config.MIN_BASE,
+        # Smallest and largest single-month base of any bank row, for the chart notes.
+        bank_base_range=_base_range(report),
         # The chat (web/api/chat.js) answers only from these facts, under the same rules as the Streamlit app.
         assistant=dict(rules=assistant.RULES, models=assistant.MODELS, charts=grounding.TRACKER_CHARTS,
                        facts=grounding.tracker_facts(raw, labels)),
