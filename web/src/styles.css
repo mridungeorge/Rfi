@@ -798,4 +798,24 @@ tr.hl-strong td, tr.hl-focus td { font-weight: 600; }
   .sheet-head { padding-top: var(--space-lg); }
   .sheet-head::before { content: ""; position: absolute; inset: var(--space-xs) 0 auto; width: 36px; height: 4px; margin-inline: auto; border-radius: var(--radius-pill); background: var(--color-rule-2); }
   @media (prefers-reduced-motion: no-preference) { .sheet[open] { animation-name: sheet-up; } }
+  /* phone: the chips in use stay on one line and scroll sideways, so the figures do not move down */
+  .ctl-active { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--space-2xs) * -1); padding-inline: var(--space-xs); }
+  .ctl-active li { flex: none; }
+  .ctl-measure .seg button { font-size: var(--text-xs); min-height: 36px; }
+  /* phone: the whole sheet fits a typical screen without scrolling inside it */
+  .sheet { max-height: 92dvh; }
+  .sheet-head { padding: var(--space-md) var(--space-xs) var(--space-2xs) var(--space-md); }
+  .sheet-body { gap: var(--space-md); padding: var(--space-md); }
+  .sheet-body .filter { gap: var(--space-xs); }
+  .sheet-body .chip { min-height: 36px; padding: 0 var(--space-sm); }
+  .sheet-note { font-size: var(--text-xs); }
+  .sheet-foot { padding: var(--space-sm) var(--space-md) calc(var(--space-sm) + env(safe-area-inset-bottom)); }
+}
+/* small phones (360px and so): the month name and the site title stay whole */
+@media (max-width: 25rem) {
+  .step { width: 32px; }
+  .step-month select { padding: 0; font-size: 15px; }
+  .ctl-more { gap: var(--space-2xs); padding: 0 var(--space-xs); }
+  .wordmark { font-size: 15px; gap: var(--space-xs); }
+  .ask-cta { padding: 0 var(--space-sm); }
 }
