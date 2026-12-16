@@ -702,13 +702,18 @@ tr.hl-strong td, tr.hl-focus td { font-weight: 600; }
 .starter-q { padding: var(--space-sm) var(--space-md); min-height: 56px; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-inner); background: var(--color-paper-2); }
 .starter-q:hover { border-color: var(--color-accent); background: var(--color-accent-soft); }
 .starter-q:disabled { opacity: 0.5; cursor: not-allowed; }
-.thinking .step { margin: 0; display: flex; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+/* Waiting for an answer: one status line that names the stage, and three lines where the answer will appear.
+   Its own class names: .step and .skeleton belong to the report's month stepper and page loader. */
+.turn.bot.thinking { width: 100%; }
+.thinking-step { margin: 0; display: flex; align-items: center; gap: var(--space-xs); min-height: 1.5rem; font-size: var(--text-sm); line-height: 1.4; color: var(--color-ink-2); }
+.thinking-step .pulse { flex: none; }
 .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); animation: pulse 1.2s var(--ease-out) infinite; }
 @keyframes pulse { 50% { opacity: 0.25; } }
-.skeleton { display: grid; gap: var(--space-xs); }
-.skeleton i { display: block; height: 12px; border-radius: 6px; background: var(--color-paper-3); }
-.skeleton i:nth-child(2) { width: 85%; }
-.skeleton i:nth-child(3) { width: 60%; }
+.thinking-lines { display: grid; gap: var(--space-xs); padding-block-start: var(--space-2xs); }
+.thinking-lines i { display: block; height: 12px; border-radius: 6px; background: var(--color-paper-3); animation: line-wait 1.6s var(--ease-out) infinite; }
+.thinking-lines i:nth-child(2) { width: 85%; animation-delay: 0.2s; }
+.thinking-lines i:nth-child(3) { width: 60%; animation-delay: 0.4s; }
+@keyframes line-wait { 50% { opacity: 0.45; } }
 .composer { position: sticky; bottom: var(--space-sm); display: flex; align-items: flex-end; gap: var(--space-xs); padding: var(--space-xs); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); background: var(--color-paper-2); transition: border-color var(--dur-micro) var(--ease-out); }
 .composer:focus-within { border-color: var(--color-accent); }
 .composer textarea { flex: 1; min-width: 0; resize: none; border: 0; outline: 0; background: none; font: inherit; font-size: 16px; line-height: 1.5; padding: var(--space-xs) var(--space-sm); color: var(--color-ink); max-height: 140px; }
@@ -725,7 +730,7 @@ tr.hl-strong td, tr.hl-focus td { font-weight: 600; }
 .note-form input { flex: 1; min-width: 0; }
 @media (min-width: 56rem) { .ask-side summary { display: none; } .ask-side { position: sticky; top: var(--space-lg); } }
 @media (max-width: 48rem) { .turn.user { max-width: 92%; } .chat-head .btn { min-height: 40px; } }
-@media (prefers-reduced-motion: reduce) { .pulse, .turn { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pulse, .turn, .thinking-lines i { animation: none; } }
 @media (hover: none) { [data-tip] { -webkit-tap-highlight-color: transparent; } }
 /* the composer sits on a band of the panel colour, so the thread never shows through around it */
 .composer { box-shadow: 0 0 0 var(--space-sm) var(--color-paper-2); z-index: var(--z-raised); }

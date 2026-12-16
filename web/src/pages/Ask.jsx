@@ -167,8 +167,8 @@ function Thinking({ started }) {
   const step = s < 3 ? 'Finding the figures that answer this' : s < 12 ? 'Checking every number against the report data' : 'Still checking. The AI service is slow right now';
   return (
     <div className="turn bot thinking" role="status">
-      <p className="step"><span className="pulse" aria-hidden="true" />{step}</p>
-      <div className="skeleton" aria-hidden="true"><i /><i /><i /></div>
+      <p className="thinking-step"><span className="pulse" aria-hidden="true" /><span>{step}</span></p>
+      <div className="thinking-lines" aria-hidden="true"><i /><i /><i /></div>
     </div>
   );
 }
