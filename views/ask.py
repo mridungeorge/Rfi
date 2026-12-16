@@ -169,7 +169,7 @@ def page():
     facts, charts, label, ctx = _context(dataset)
 
     if not history:
-        st.caption(f"Answering from {len(facts)} figures about the {options[dataset].lower()}. Try:")
+        st.caption(f"Answering from {len(facts)} figures about {'the Corvale tracker' if dataset == 'tracker' else 'your uploaded file'}. Try these:")
         pick = st.pills("Try", STARTERS[dataset], label_visibility="collapsed", key="starter")
         if pick:
             st.session_state["queued"] = pick

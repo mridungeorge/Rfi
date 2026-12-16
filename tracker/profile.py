@@ -383,6 +383,8 @@ def facts(df, meta, issues, name, log=None):
         out.append(fact("file.weight", f"Weight column used: {w}", w, f"{src}.weight_column"))
     scales = scale_columns(df, meta)
     cats = [c for c in df.columns if kind(df, meta, c) == "category" and 2 <= df[c].nunique() <= 12][:8]
+    for c in scales:
+        out.append(fact(f"scale.{c}", f"{c}: answers are scores on a 0 to 10 scale", "0 to 10", f"{src}.scale_columns"))
     for c in df.columns:
         k = kind(df, meta, c)
         if k in ("number",):

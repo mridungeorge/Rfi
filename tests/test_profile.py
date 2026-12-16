@@ -123,3 +123,17 @@ def test_a_real_answer_that_mentions_prefer_not_is_kept():
     meta = {"value_labels": {"gender": {1: "Woman", 2: "Man", 3: "Another term / prefer not to say"}},
             "column_labels": {}, "missing_values": {}}
     assert "special_code" not in {x["kind"] for x in profile.find_issues(df, meta)}
+
+
+def test_an_answer_naming_the_0_to_10_scale_can_be_verified():
+    """Saying "0-10 scores" is not a made-up figure: the scale is a fact the answer can cite."""
+    from tracker import grounding
+    df = survey()
+    issues = profile.find_issues(df, META)
+    clean, log = profile.clean(df, META, issues, [i["id"] for i in issues])
+    facts = profile.facts(clean, META, issues, "survey.csv", log)
+    scale = [f for f in facts if f["id"] == "scale.score"]
+    assert scale, "each 0 to 10 column gets a scale fact"
+    answer = "99 is a \"Don't know\" code; left in, it would be averaged as if it were a real 0‑10 score."
+    dk = [f["id"] for f in facts if f["id"].startswith("issue.") and "99" in f["label"]]
+    assert grounding.verify(answer, ["scale.score"] + dk, facts)["ok"]
