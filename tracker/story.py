@@ -215,6 +215,12 @@ def code_steps(printed):
     ]
 
 
+def kestrel_counts(raw):
+    """Rows that arrived under the unknown code 14, and the interviews among them once exact copies are removed."""
+    k = raw["main_bank"] == 14
+    return dict(kestrel_new_code=int(k.sum()), kestrel_recovered=int((k & ~raw.duplicated()).sum()))
+
+
 def headline(raw):
     comp = {r["brand"]: r for r in nps_compare(raw)}
     c = comp["Corvale Bank"]
@@ -222,7 +228,7 @@ def headline(raw):
     return dict(total_rows=len(raw), oct_rows=int((raw["wave_month"] == OCT).sum()),
                 duplicates=int(raw.duplicated().sum()),
                 corvale_duplicates=int((raw.duplicated() & (raw["main_bank"] == CORVALE)).sum()),
-                kestrel_new_code=int((raw["main_bank"] == 14).sum()),
+                **kestrel_counts(raw),
                 corvale_draft=c["oct_draft"], corvale_correct=c["oct_correct"], corvale_change=c["change"],
                 corvale_sep_sent=c["sep_sent"], corvale_sep_correct=c["sep_correct"],
                 sep_dont_know=int((dk["nps_rec"] == 99).sum()), sep_people=len(dk))

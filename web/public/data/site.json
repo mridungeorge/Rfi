@@ -1,11 +1,12 @@
 {
- "generated": "2026-12-15T23:29:03+00:00",
+ "generated": "2026-12-16T01:41:43+00:00",
  "headline": {
   "total_rows": 7240,
   "oct_rows": 490,
   "duplicates": 40,
   "corvale_duplicates": 16,
   "kestrel_new_code": 51,
+  "kestrel_recovered": 49,
   "corvale_draft": 4.8,
   "corvale_correct": 18.8,
   "corvale_change": -2.3,
@@ -5040,8 +5041,15 @@
    },
    {
     "id": "headline.kestrel_new_code",
-    "label": "October interviews that arrived under the unknown bank code 14 (Kestrel)",
+    "label": "Rows in the file as sent under the unknown bank code 14 (Kestrel), copies included",
     "value": 51,
+    "unit": "",
+    "source": "tracker.story.headline"
+   },
+   {
+    "id": "headline.kestrel_recovered",
+    "label": "Kestrel interviews recovered: code 14 rows once exact copies are removed",
+    "value": 49,
     "unit": "",
     "source": "tracker.story.headline"
    },

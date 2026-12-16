@@ -44,7 +44,7 @@ def page():
           <div class="fix-big">{h['corvale_correct']:.1f}</div>
           <div class="facts">
             <div><span>Duplicate interviews removed</span><b>{h['duplicates']}</b></div>
-            <div><span>Kestrel rows recovered</span><b>{h['kestrel_new_code']}</b></div>
+            <div><span>Kestrel interviews recovered</span><b>{h['kestrel_recovered']}</b></div>
             <div><span>Change on September</span><b>{explain.signed(h['corvale_change'])}</b></div>
           </div>""")
         st.page_link(pages["overview"], label="What went wrong", icon=":material/arrow_forward:")

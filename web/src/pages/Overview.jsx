@@ -38,7 +38,7 @@ export default function Overview({ site }) {
   // What each step was about, in plain words; the counts come from site.json.
   const why = {
     1: `${fmt(h.duplicates)} interviews from 14 and 15 October were in the file twice. ${fmt(h.corvale_duplicates)} of them were Corvale customers.`,
-    2: `Kestrel Bank arrived as code 14, which is not in our code list, so ${fmt(h.kestrel_new_code)} interviews were counted under no bank. Corvale does not move here.`,
+    2: `Kestrel Bank arrived as code 14, which is not in our code list, so ${fmt(h.kestrel_new_code)} rows (${fmt(h.kestrel_recovered)} interviews once copies are removed) were counted under no bank. Corvale does not move here.`,
     3: `The old report counted “don’t know” as unhappy. The spec says to leave it out.`,
   };
 

@@ -132,3 +132,11 @@ def test_fixed_file_passes_every_check_with_no_fixes(tmp_path, monkeypatch):
     assert (s.loc["Corvale Bank", "NPS"], s.loc["Kestrel Mutual", "Base (n)"]) == (18.8, 44)
     log = pd.read_csv(tmp_path / "cleaning_log.csv")
     assert (log.step == 1).sum() == 40 and (log.step == 2).sum() == 49
+
+
+def test_headline_counts_kestrel_interviews_once_copies_are_removed():
+    from tracker import story
+    raw = pd.concat([people([9, 9, 3], bank=14), people([9], bank=14, start_id=1)], ignore_index=True)
+    raw = pd.concat([raw, people([7, 8], bank=1, start_id=10)], ignore_index=True)
+    h = story.kestrel_counts(raw)
+    assert h == {"kestrel_new_code": 4, "kestrel_recovered": 3}
