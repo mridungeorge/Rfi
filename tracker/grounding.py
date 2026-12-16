@@ -85,9 +85,12 @@ def parse_reply(text, chart_ids):
 
 # ---- the charts the model may choose for the tracker (drawn by views/chartkit.py and web/src/pages/Ask.jsx)
 TRACKER_CHARTS = [
-    {"id": "nps_by_bank", "when": "Compare every bank's NPS in one month.", "params": "month: YYYYMM (default latest)"},
+    {"id": "nps_by_bank", "when": "Compare every bank's NPS in one month.",
+     "params": "month: YYYYMM (default latest); brand: the bank your answer is about, which the chart highlights "
+               "(one of " + ", ".join(b for b, _ in config.BRANDS) + ")"},
     {"id": "bank_history", "when": "How one bank's single-month NPS moved over time.", "params": "brand: one of " + ", ".join(b for b, _ in config.BRANDS)},
-    {"id": "score_mix", "when": "Promoters, passives and detractors for every bank in one month.", "params": "month: YYYYMM"},
+    {"id": "score_mix", "when": "Promoters, passives and detractors for every bank in one month.",
+     "params": "month: YYYYMM; brand: the bank your answer is about, which the chart highlights"},
     {"id": "fix_steps", "when": "How Corvale's October figure moved with each fix (4.8 to 18.8)."},
     {"id": "sent_vs_correct", "when": "September as sent to the client against September by the spec, every bank."},
     {"id": "september_old_vs_correct", "when": "Why the old formula was wrong: how 'don't know' was counted."},

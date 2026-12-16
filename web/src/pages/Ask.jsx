@@ -54,10 +54,12 @@ function AnswerChart({ spec, site }) {
   let caption = '';
   let table = null;
   if ((spec.id === 'nps_by_bank' || spec.id === 'score_mix') && r?.ok) {
+    // Highlight the bank the answer is about (the model names it); Corvale when it names none.
+    const focus = r.summary.some((s) => s.Brand === spec.brand) ? spec.brand : 'Corvale Bank';
     if (spec.id === 'nps_by_bank') {
-      chart = <Bars ariaLabel={`NPS by bank, ${r.label}.`} rows={r.summary.filter((s) => num(s.NPS) !== null)
-        .map((s) => ({ label: s.Brand, value: s.NPS, tone: s.Brand === 'Corvale Bank' ? 'acc' : 'ink' }))} />;
-      caption = `NPS by bank, ${r.label}.`;
+      chart = <Bars ariaLabel={`NPS by bank, ${r.label}. ${focus} highlighted.`} rows={r.summary.filter((s) => num(s.NPS) !== null)
+        .map((s) => ({ label: s.Brand, value: s.NPS, tone: s.Brand === focus ? 'acc' : 'ink' }))} />;
+      caption = `NPS by bank, ${r.label}. ${focus} in blue.`;
     } else {
       chart = <Stack ariaLabel={`What each bank's score is made of, ${r.label}.`} rows={r.summary.map((s) => ({
         label: s.Brand, parts: GROUPS.slice(0, 3).map((g) => ({ ...g, value: num(s[`${g.key} %`]) })).filter((p) => p.value !== null) }))} />;

@@ -44,10 +44,12 @@ def tracker_chart(spec, raw, labels, key):
         if not r.ok:
             return None
         s = r.summary
+        # Highlight the bank the answer is about (the model names it); Corvale when it names none.
+        brand = spec.get("brand") if spec.get("brand") in BRANDS else "Corvale Bank"
         if k == "nps_by_bank":
-            return report.nps_by_bank(s, "Corvale Bank"), s[["Brand", "Base (n)", "NPS"]], f"NPS by bank, {c.month_name(month)}. Corvale in amber."
-        return report.make_up(s, "Corvale Bank"), s[["Brand", "Promoters %", "Passives %", "Detractors %"]], \
-            f"What each bank's score is made of, {c.month_name(month)}."
+            return report.nps_by_bank(s, brand), s[["Brand", "Base (n)", "NPS"]], f"NPS by bank, {c.month_name(month)}. {brand} in blue."
+        return report.make_up(s, brand), s[["Brand", "Promoters %", "Passives %", "Detractors %"]], \
+            f"What each bank's score is made of, {c.month_name(month)}. {brand} highlighted; other banks faded."
     if k == "bank_history":
         brand = spec.get("brand") if spec.get("brand") in BRANDS else "Corvale Bank"
         h = report.history(raw, labels, key, True)

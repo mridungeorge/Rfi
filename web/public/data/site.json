@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T04:42:24+00:00",
+ "generated": "2026-12-16T05:26:00+00:00",
  "headline": {
   "total_rows": 7240,
   "oct_rows": 490,
@@ -5064,7 +5064,7 @@
    {
     "id": "nps_by_bank",
     "when": "Compare every bank's NPS in one month.",
-    "params": "month: YYYYMM (default latest)"
+    "params": "month: YYYYMM (default latest); brand: the bank your answer is about, which the chart highlights (one of Corvale Bank, Northgate Bank, Harbourline, Kestrel Mutual, Copperfield Bank, Total market)"
    },
    {
     "id": "bank_history",
@@ -5074,7 +5074,7 @@
    {
     "id": "score_mix",
     "when": "Promoters, passives and detractors for every bank in one month.",
-    "params": "month: YYYYMM"
+    "params": "month: YYYYMM; brand: the bank your answer is about, which the chart highlights"
    },
    {
     "id": "fix_steps",
