@@ -115,8 +115,12 @@ HEADLINE = {
 }
 
 
-def tracker_facts(raw, labels, month=None):
-    """Every figure the chat may quote about the tracker, each with the function that produced it."""
+def tracker_facts(raw, labels, month=None, every_month=False):
+    """Every figure the chat may quote about the tracker, each with the function that produced it.
+
+    every_month=True gives every summary column for every month (for the web chat, which retrieves only the
+    facts a question needs); otherwise only the report month is in full and other months give NPS.
+    """
     out = [fact("definition.nps", "NPS definition: % promoters (scored 9 or 10) minus % detractors (0 to 6), "
                 "among people who gave a 0 to 10 score; runs from -100 to +100", "", "report spec")]
     h = story.headline(raw)
@@ -140,11 +144,11 @@ def tracker_facts(raw, labels, month=None):
     for k, v in sums["correct"].items():
         out.append(fact(f"sepsum.correct.{k}", f"Corvale September 2026, by the spec: {k}", v,
                         "tracker.story.september_sums", unit="" if k == "nps" else "%"))
-    out += month_facts(raw, labels, month)
+    out += month_facts(raw, labels, month, every_month=every_month)
     return out
 
 
-def month_facts(raw, labels, month=None, fixes=True):
+def month_facts(raw, labels, month=None, fixes=True, every_month=False):
     """The client summary for one month (default the latest), plus single-month NPS history per bank."""
     months = sorted(int(m) for m in raw["wave_month"].dropna().unique())
     month = month or months[-1]
@@ -160,7 +164,7 @@ def month_facts(raw, labels, month=None, fixes=True):
             continue
         for row in r.summary.to_dict("records"):
             key = row["Brand"].lower().replace(" ", "_")
-            if m == month:
+            if m == month or every_month:
                 for col, v in row.items():
                     if col == "Brand" or v is None:
                         continue
@@ -169,6 +173,17 @@ def month_facts(raw, labels, month=None, fixes=True):
             else:
                 out.append(fact(f"m{m}.{key}.NPS", f"{row['Brand']}, {name}: NPS", row["NPS"],
                                 "tracker.pipeline.run_on (summary)"))
+        if m == month or every_month:
+            # Ready-made rankings, so "which bank is highest" is a lookup, never a comparison the model makes.
+            banks = [row for row in r.summary.to_dict("records") if row["Brand"] != "Total market"]
+            for col in ("NPS", "Promoters %", "Detractors %", "Satisfied %", "Base (n)"):
+                shown = sorted((b for b in banks if isinstance(b[col], (int, float))), key=lambda b: -b[col])
+                hidden = [b["Brand"] for b in banks if not isinstance(b[col], (int, float))]
+                unit = "%" if "%" in col else ""
+                value = ", ".join(f"{b['Brand']} {b[col]}{unit}" for b in shown) + (
+                    f" (not shown, base under 30: {', '.join(hidden)})" if hidden else "")
+                out.append(fact(f"m{m}.ranking.{col}", f"{name}: banks ranked by {col}, highest first "
+                                f"(Total market not ranked)", value, "tracker.pipeline.run_on (summary)"))
         if m == month:
             for c in r.checks:
                 if c.status != "PASS":

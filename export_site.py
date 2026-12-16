@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 import pandas as pd
 
 import clean_data
-from tracker import assistant, config, data, grounding, metrics, pipeline, story
+from tracker import retrieval, assistant, config, data, grounding, metrics, pipeline, story
 
 WEB = config.ROOT / "web" / "public" / "data"
 
@@ -67,10 +67,16 @@ def main():
         bank_base_range=_base_range(report),
         # The chat (web/api/chat.js) answers only from these facts, under the same rules as the Streamlit app.
         assistant=dict(rules=assistant.RULES, models=assistant.MODELS, charts=grounding.TRACKER_CHARTS,
-                       facts=grounding.tracker_facts(raw, labels)),
+                       facts=grounding.tracker_facts(raw, labels, every_month=True)),
     )
     WEB.mkdir(parents=True, exist_ok=True)
     (WEB / "site.json").write_text(json.dumps(site, ensure_ascii=False, indent=1), encoding="utf-8")
+    vectors = retrieval.fact_vectors(site["assistant"]["facts"])
+    if vectors:
+        (WEB / "fact_vectors.json").write_text(json.dumps(vectors), encoding="utf-8")
+        print(f"Embedded {len(vectors['ids'])} chat facts for retrieval")
+    else:
+        print("No NVIDIA key here: fact_vectors.json not rebuilt (the chat falls back to keyword search)")
 
     out = raw.copy()
     out.insert(0, "file_row", range(1, len(out) + 1))

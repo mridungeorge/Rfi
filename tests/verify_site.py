@@ -209,6 +209,21 @@ for m in months:
 bank_bases = [stats(bank(month(clean, m), code))["base"] for m in months for _, code in BRANDS if code]
 same("bank base range", SITE["bank_base_range"], [min(bank_bases), max(bank_bases)])
 
+# ---- the chat's ranking facts: order and values from the recalculation --------------------------
+for f in SITE["assistant"]["facts"]:
+    mm = re.match(r"^m(\d{6})\.ranking\.(.+)$", f["id"])
+    if not mm:
+        continue
+    m, col = int(mm.group(1)), mm.group(2)
+    rows = [(name, stats(bank(month(clean, m), code))) for name, code in BRANDS if code]
+    key = {"NPS": "nps", "Promoters %": "p", "Detractors %": "de", "Satisfied %": "sat", "Base (n)": "base"}[col]
+    val = lambda st: st["base"] if col == "Base (n)" else r1(st[key])
+    shown = sorted([(n, val(st)) for n, st in rows if col == "Base (n)" or st["base"] >= 30], key=lambda x: -x[1])
+    hidden = [n for n, st in rows if col != "Base (n)" and st["base"] < 30]
+    unit = "%" if "%" in col else ""
+    expect = ", ".join(f"{n} {v}{unit}" for n, v in shown) + (f" (not shown, base under 30: {', '.join(hidden)})" if hidden else "")
+    same(f"chat fact {f['id']}", f["value"], expect)
+
 # ---- the chat's fact list: each fact must equal the figure shown elsewhere -----------------------
 slug = lambda b: b.lower().replace(" ", "_")
 lookup = {f"headline.{k}": v for k, v in h.items()}
@@ -231,7 +246,7 @@ for m in months:
             lookup[f"m{m}.{slug(row['Brand'])}.{col}"] = v
 unmatched = []
 for f in SITE["assistant"]["facts"]:
-    if f["value"] == "" or ".check." in f["id"]:
+    if f["value"] == "" or ".check." in f["id"] or ".ranking." in f["id"]:
         continue
     if f["id"] in lookup:
         same(f"chat fact {f['id']}", f["value"], lookup[f["id"]])

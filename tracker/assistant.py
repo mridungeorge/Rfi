@@ -12,9 +12,10 @@ import urllib.request
 from . import grounding
 
 URL = "https://integrate.api.nvidia.com/v1/chat/completions"
-# Tested Dec 2026 with thinking off: both answer in 2 to 9 s and keep to the facts. kimi returned empty or 503;
+# Tested Dec 2026 with thinking off, 20 questions each, interleaved: super median 3 s (slowest 6 s), ultra median
+# 5 to 8 s (slowest 17 to 30 s); both keep to the facts, super traced every figure. kimi returned empty or 503;
 # nemotron-3.5-lightning was fast but quoted figures from the wrong month, so it is not a fallback.
-MODELS = ["nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-3.5-super-vl-120b-a12b"]
+MODELS = ["nvidia/nemotron-3.5-super-vl-120b-a12b", "nvidia/nemotron-3-ultra-550b-a55b"]
 MAX_QUESTION = 1000
 MAX_HISTORY = 8
 
@@ -27,6 +28,8 @@ How to answer:
 - A fact describes exactly what its label says: that bank, that month, that group. Never use it for a different
   bank, month or group, and never call rows "interviews" or the reverse. If no fact matches, say the data does not
   show it.
+- For "which bank is highest / lowest / best / worst", use the ranking fact for that month; never compare figures
+  yourself. When the question says "last month", "this month" or "latest", name the month you used.
 - Cite facts for "no data" answers too: for example cite the fact that lists which months exist.
 - If the facts do not answer the question, say so plainly in one sentence, say what data would answer it, and
   leave "sources" empty. Saying "the data does not show that" is a good answer.

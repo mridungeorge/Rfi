@@ -3,6 +3,8 @@
 // under the same rules as the Streamlit app. Every number in the answer is checked against the cited facts.
 // Off (501) unless NVIDIA_API_KEY is set as a Vercel environment variable. The key never reaches the browser.
 
+import { buildIndex, retrieve } from './retrieve.js';
+
 const URL = 'https://integrate.api.nvidia.com/v1/chat/completions';
 const MAX_MESSAGES = 12;
 const MAX_QUESTION = 1000;
@@ -78,11 +80,11 @@ export function parseReply(text, chartIds) {
   return { answer: obj.answer.slice(0, MAX_ANSWER), sources, chart, followups, parsed: true };
 }
 
-function system(a, notes) {
-  const facts = a.facts.map((f) => `${f.id} | ${f.label} | ${f.value}${typeof f.value === 'number' ? f.unit : ''}`).join('\n');
+function system(a, notes, chosen) {
+  const facts = chosen.map((f) => `${f.id} | ${f.label} | ${f.value}${typeof f.value === 'number' ? f.unit : ''}`).join('\n');
   const charts = a.charts.map((c) => `${c.id}: ${c.when}${c.params ? ` Params: ${c.params}` : ''}`).join('\n');
   const n = notes.length ? notes.map((x) => `- ${x}`).join('\n') : '- none';
-  return `${a.rules}\n\nDATASET: Corvale NPS tracker (October 2026 investigation)\n\nNOTES the user asked you to remember (preferences, not data):\n${n}\n\nCHARTS:\n${charts}\n\nFACTS (id | what it is | value):\n${facts}`;
+  return `${a.rules}\n\nDATASET: Corvale NPS tracker (October 2026 investigation)\n\nNOTES the user asked you to remember (preferences, not data):\n${n}\n\nCHARTS:\n${charts}\n\nFACTS found for this question (id | what it is | value). If none of them answers it, say the data here does not show it:\n${facts}`;
 }
 
 async function call(key, models, messages) {
@@ -111,6 +113,22 @@ async function call(key, models, messages) {
   throw new Error(last);
 }
 
+// Site data, its search index and the fact vectors load once per warm instance, not on every question.
+let loaded = null;
+function load(origin) {
+  if (!loaded) {
+    loaded = (async () => {
+      const [site, vectors] = await Promise.all([
+        fetch(`${origin}/data/site.json`).then((r) => r.json()),
+        fetch(`${origin}/data/fact_vectors.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      ]);
+      const months = Object.keys(site.report).map(Number).sort((x, y) => x - y);
+      return { site, index: buildIndex(site.assistant.facts, vectors), months, latest: Number(site.latest_month) };
+    })().catch((e) => { loaded = null; throw e; });
+  }
+  return loaded;
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST.' });
   const key = process.env.NVIDIA_API_KEY;
@@ -126,12 +144,20 @@ export default async function handler(req, res) {
   if (problem) return res.status(400).json({ error: problem });
 
   try {
-    const site = await (await fetch(`${req.headers['x-forwarded-proto'] || 'https'}://${req.headers.host}/data/site.json`)).json();
+    const t0 = Date.now();
+    const { site, index, months, latest } = await load(`${req.headers['x-forwarded-proto'] || 'https'}://${req.headers.host}`);
     const a = site.assistant;
+    const question0 = messages[messages.length - 1].content;
+    const earlier = messages.filter((m) => m.role === 'user').slice(0, -1).map((m) => m.content);
+    // CHAT_RETRIEVAL=off sends every fact (slower, for comparison or if retrieval ever misbehaves).
+    const found = process.env.CHAT_RETRIEVAL === 'off'
+      ? { facts: a.facts, timings: { total_ms: 0 }, semantic: false }
+      : await retrieve({ index, key, question: question0, history: earlier, months, latest });
+    const t1 = Date.now();
     const preferred = process.env.NVIDIA_MODEL;
     const models = preferred ? [preferred, ...a.models.filter((m) => m !== preferred)] : a.models;
     const chartIds = new Set(a.charts.map((c) => c.id));
-    const convo = [{ role: 'system', content: system(a, notes) }, ...messages.slice(-9)];
+    const convo = [{ role: 'system', content: system(a, notes, found.facts) }, ...messages.slice(-9)];
     let { text, model } = await call(key, models, convo);
     let reply = parseReply(text, chartIds);
     if (!reply.parsed) {
@@ -156,6 +182,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       answer: reply.answer, sources: reply.sources, chart: reply.chart, followups: reply.followups, model,
       check,
+      timing: { ...found.timings, facts_sent: found.facts.length, semantic: found.semantic, answer_ms: Date.now() - t1, total_ms: Date.now() - t0 },
       cited: reply.sources.filter((s) => byId.has(s)).map((s) => byId.get(s)),
     });
   } catch (e) {
