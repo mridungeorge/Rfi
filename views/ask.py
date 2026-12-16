@@ -8,7 +8,7 @@ import time
 import pandas as pd
 import streamlit as st
 
-from tracker import assistant, grounding, profile, retrieval
+from tracker import assistant, config, grounding, profile, retrieval
 from views import chartkit, explore, memory
 from views import common as c
 
@@ -208,7 +208,11 @@ def page():
                     found = retrieval.select(question, earlier, facts, months, months[-1],
                                              fact_vectors() if src == "bundled" else None, key)
                     sent = found["facts"]
-                reply = assistant.ask(key, question, history, facts, charts, notes, label, _models(), prompt_facts=sent)
+                if ctx[0] == "tracker" and found["entities"]["period_missing"]:  # unclear: ask which period
+                    names = {b.lower().replace(" ", "_"): b for b, _ in config.BRANDS}
+                    reply = assistant.asked_back(retrieval.which_period(question, found["entities"], months, names), facts, time.time())
+                else:
+                    reply = assistant.ask(key, question, history, facts, charts, notes, label, _models(), prompt_facts=sent)
             except Exception as e:
                 reply = None
                 err = str(e)

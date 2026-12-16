@@ -28,6 +28,10 @@ How to answer:
 - A fact describes exactly what its label says: that bank, that month, that group. Never use it for a different
   bank, month or group, and never call rows "interviews" or the reverse. If no fact matches, say the data does not
   show it.
+- If a question is unclear, or could mean different things that would give different answers, ask one short
+  question back instead of answering, give no figures, set "chart" to null and put the choices in "followups" as
+  complete questions they can tap. (Questions that rank banks or ask how a bank is doing without naming a month are
+  asked back by the app before they reach you.)
 - For "which bank is highest / lowest / best / worst", use the ranking fact for that month; never compare figures
   yourself. When the question says "last month", "this month" or "latest", name the month you used.
 - A month-to-month change is only real if it is larger than its margin. Before saying any bank got better or
@@ -114,6 +118,15 @@ def call(key, msgs, models=None, timeout=30):
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
             last = f"{model}: {e.__class__.__name__}"
     raise RuntimeError(last)
+
+
+def asked_back(reply, facts, t0):
+    """Finish a question the app asked back itself (retrieval.which_period): checked and stamped like an answer."""
+    reply["check"] = grounding.verify(reply["answer"], reply["sources"], facts, "")
+    by_id = {f["id"]: f for f in facts}
+    reply["cited"] = [by_id[s] for s in reply["sources"] if s in by_id]
+    reply["model"], reply["seconds"] = "asked back by the app (no model call)", round(time.time() - t0, 1)
+    return reply
 
 
 def ask(key, question, history, facts, charts, notes, dataset, models=None, prompt_facts=None):

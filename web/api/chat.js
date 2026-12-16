@@ -3,7 +3,7 @@
 // under the same rules as the Streamlit app. Every number in the answer is checked against the cited facts.
 // Off (501) unless NVIDIA_API_KEY is set as a Vercel environment variable. The key never reaches the browser.
 
-import { buildIndex, retrieve } from './retrieve.js';
+import { buildIndex, retrieve, whichPeriod } from './retrieve.js';
 
 const URL = 'https://integrate.api.nvidia.com/v1/chat/completions';
 const MAX_MESSAGES = 12;
@@ -153,6 +153,12 @@ export default async function handler(req, res) {
     const found = process.env.CHAT_RETRIEVAL === 'off'
       ? { facts: a.facts, timings: { total_ms: 0 }, semantic: false }
       : await retrieve({ index, key, question: question0, history: earlier, months, latest });
+    if (found.entities?.periodMissing) {  // unclear (no month named): the app asks which period, no model call
+      const back = whichPeriod(question0, found.entities, months);
+      const byIdBack = new Map(a.facts.map((f) => [f.id, f]));
+      return res.status(200).json({ ...back, model: 'asked back by the app (no model call)', check: verify(back.answer, back.sources, a.facts, ''),
+        timing: { ...found.timings, total_ms: Date.now() - t0 }, cited: back.sources.map((s) => byIdBack.get(s)).filter(Boolean) });
+    }
     const t1 = Date.now();
     const preferred = process.env.NVIDIA_MODEL;
     const models = preferred ? [preferred, ...a.models.filter((m) => m !== preferred)] : a.models;

@@ -85,9 +85,28 @@ STOP = set("the and what was were did does how why which for with this that its 
 RANKING = re.compile(r"\b(best|worst|highest|lowest|most|least|top|bottom|rank|ranked|ranking|leader|lead|compare|versus|vs)\b")
 
 
+def which_period(question, ent, months, names):
+    """The question back, asked by the app (no model call) when entities() finds no period. No figures in it."""
+    label = lambda m: f"{MONTH_NAMES[m % 100 - 1].title()} {m // 100}"
+    latest, prev = label(months[-1]), label(months[-2])
+    bank = names.get(ent["banks"][0]) if ent["banks"] and not ent["ranking"] else None
+    if bank:
+        moved, options = f"how {bank} has moved", [f"How did {bank} do in {latest}?", f"How did {bank} do in {prev}?",
+                                                    f"How has {bank}'s NPS moved month by month?"]
+    else:
+        word = "lowest" if re.search(r"\b(worst|lowest|least|bottom)\b", question.lower()) else "highest"
+        moved, options = "how the banks have moved", [f"Which bank had the {word} NPS in {latest}?",
+                                                      f"Which bank had the {word} NPS in {prev}?",
+                                                      "How has each bank's NPS moved month by month?"]
+    return {"answer": f"Which period do you mean: {latest} (the latest month), a different month, or {moved} month by month?",
+            "sources": ["coverage.months"], "chart": None, "followups": options, "parsed": True}
+
+
 def _tokens(s):
     return [t for t in re.sub(r"[^a-z0-9%]+", " ", str(s).lower()).split() if len(t) > 1 and t not in STOP]
 
+
+PERFORMANCE = re.compile(r"\b(doing|perform\w*|going|top|bottom)\b")
 
 def entities(q, months, latest):
     """The months, banks and measures a question names. 'Last month' gives both readings."""
@@ -109,7 +128,10 @@ def entities(q, months, latest):
         found.append(latest)
     banks = [k for k, words in BANK_WORDS.items() if any(w in s for w in words)]
     cols = [c for c, words in COLUMN_WORDS.items() if any(w in s for w in words)]
-    return {"months": list(dict.fromkeys(found)), "banks": banks, "cols": cols, "ranking": bool(RANKING.search(s))}
+    ranking = bool(RANKING.search(s))
+    # Ranks banks or asks how a bank is doing, with no month named: unclear, so the app asks which period.
+    return {"months": list(dict.fromkeys(found)), "banks": banks, "cols": cols, "ranking": ranking,
+            "period_missing": not found and (ranking or bool(PERFORMANCE.search(s)))}
 
 
 def _bm25(docs, q):

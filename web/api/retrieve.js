@@ -105,7 +105,24 @@ export function entities(q, months, latest) {
   const banks = Object.entries(BANKS).filter(([, words]) => words.some((w) => s.includes(w))).map(([k]) => k);
   const cols = Object.entries(COLUMN_WORDS).filter(([, words]) => words.some((w) => s.includes(w))).map(([c]) => c);
   const ranking = /\b(best|worst|highest|lowest|most|least|top|bottom|rank|ranked|ranking|leader|lead|compare|versus|vs)\b/.test(s);
-  return { months: [...found].filter(Boolean), banks, cols, ranking };
+  // A ranking or "how is it doing" question that names no month is unclear: the code decides, and the
+  // assistant asks which period is meant (same rule as tracker/retrieval.py).
+  const periodMissing = !found.size && (ranking || /\b(doing|perform\w*|going|top|bottom)\b/.test(s));
+  return { months: [...found].filter(Boolean), banks, cols, ranking, periodMissing };
+}
+
+/** The question back, asked by the app (no model call) when entities() finds no period. Same as retrieval.which_period. */
+export function whichPeriod(question, ent, months) {
+  const label = (m) => `${MONTHS[(m % 100) - 1][0].toUpperCase()}${MONTHS[(m % 100) - 1].slice(1)} ${Math.floor(m / 100)}`;
+  const latest = label(months[months.length - 1]); const prev = label(months[months.length - 2]);
+  const slug = ent.banks.length && !ent.ranking ? ent.banks[0] : null;
+  const bank = slug && (slug === 'total_market' ? 'Total market' : slug.split('_').map((w) => w[0].toUpperCase() + w.slice(1)).join(' '));
+  const word = /\b(worst|lowest|least|bottom)\b/.test(question.toLowerCase()) ? 'lowest' : 'highest';
+  const [moved, followups] = bank
+    ? [`how ${bank} has moved`, [`How did ${bank} do in ${latest}?`, `How did ${bank} do in ${prev}?`, `How has ${bank}'s NPS moved month by month?`]]
+    : ['how the banks have moved', [`Which bank had the ${word} NPS in ${latest}?`, `Which bank had the ${word} NPS in ${prev}?`, "How has each bank's NPS moved month by month?"]];
+  return { answer: `Which period do you mean: ${latest} (the latest month), a different month, or ${moved} month by month?`,
+    sources: ['coverage.months'], chart: null, followups };
 }
 
 /**
