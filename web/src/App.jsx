@@ -70,15 +70,18 @@ export default function App() {
       <header className="topbar">
         <div className="shell">
           <a className="wordmark" href="#overview" aria-label="Corvale NPS tracker, overview">
-            Corvale NPS tracker <span>October 2026</span>
+            <span className="mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 1.5h4.2L13 8l-4.8 6.5H4L8.8 8z" /></svg></span>
+            Corvale NPS tracker
           </a>
+          <span className="for">Prepared for RFI Global</span>
           <nav className="sections" aria-label="Sections" ref={navRef}>
-            {PAGES.map((p) => (
+            {PAGES.filter((p) => p.id !== 'ask' && p.id !== 'overview').map((p) => (
               <a key={p.id} href={`#${p.id}`} aria-current={p.id === page ? 'page' : undefined}>
                 {p.label}
               </a>
             ))}
           </nav>
+          <a className="btn primary ask-cta" href="#ask" aria-current={page === 'ask' ? 'page' : undefined}>Ask the data</a>
         </div>
       </header>
       <main className="shell">
@@ -93,8 +96,10 @@ export default function App() {
       </main>
       <footer className="foot">
         <div className="shell">
-          All data is synthetic. Every figure on this site was produced by the project’s Python code
-          {site ? ` on ${site.generated.slice(0, 10)}` : ''}; the site only displays them.
+          <span>Synthetic data, prepared as a take-home exercise for RFI Global. Not an RFI Global product.</span>
+          <span>
+            Every figure was produced by the project’s Python code{site ? ` on ${site.generated.slice(0, 10)}` : ''}; this site only displays them.
+          </span>
         </div>
       </footer>
     </>
