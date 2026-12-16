@@ -19,7 +19,7 @@
   --color-mark: #c9d1e8; --color-mark-2: #8f9ac0;
   --color-code: #000d32; --color-code-ink: #e8ecf9; --color-code-muted: #8f9ac0;
   --color-code-kw: #8fa9ff; --color-code-st: #7fd6a8;
-  --color-navy: #000d32; --color-navy-2: #0a1a4d; --color-on-navy: #f7f9ff; --color-on-navy-dim: #47548a; --color-on-navy-muted: #a3afd6;
+  --color-navy: #000d32; --color-navy-2: #0a1a4d; --color-on-navy: #f7f9ff; --color-on-navy-dim: #47548a; --color-on-navy-muted: #a3afd6; --color-scrim: rgb(0 13 50 / 36%);
   --color-on-navy-line: rgb(255 255 255 / 16%); --color-on-navy-accent: #8fa9ff; --color-on-navy-bad: #ff8a9a;
   --color-blue-2: #1a52ff; --color-blue-3: #4d7bff; --color-chevron: #2a5cff; --color-chevron-2: #0a2fc2;
   --font-display: "Raleway", ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display);

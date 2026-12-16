@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Lines, Stack } from '../charts.jsx';
 import { Check, Flag, dec1, fmt, signed } from '../ui.jsx';
 
@@ -36,10 +36,20 @@ function writeParams(p) {
   window.history.replaceState(null, '', `#report${q ? `?${q}` : ''}`);
 }
 
-function Segmented({ label, value, options, onChange }) {
+const ICON = { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.75, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true };
+const Prev = () => <svg {...ICON}><path d="m15 18-6-6 6-6" /></svg>;
+const Next = () => <svg {...ICON}><path d="m9 18 6-6-6-6" /></svg>;
+const Sliders = () => <svg {...ICON}><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg>;
+const Cross = ({ size = 18 }) => <svg {...ICON} width={size} height={size}><path d="M18 6 6 18M6 6l12 12" /></svg>;
+
+// Light dismiss where <dialog closedby="any"> is not supported yet (Safari): a press and release both outside the sheet.
+const outside = (e, d) => { const b = d.getBoundingClientRect(); return e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom; };
+const nativeLightDismiss = typeof HTMLDialogElement !== 'undefined' && 'closedBy' in HTMLDialogElement.prototype;
+
+function Segmented({ label, value, options, onChange, hideLabel }) {
   return (
     <div className="filter">
-      <span className="filter-label" id={`seg-${label}`}>{label}</span>
+      <span className={hideLabel ? 'sr-only' : 'filter-label'} id={`seg-${label}`}>{label}</span>
       <div className="seg" role="group" aria-labelledby={`seg-${label}`}>
         {options.map((o) => (
           <button key={o.value} type="button" aria-pressed={o.value === value} disabled={o.disabled} onClick={() => onChange(o.value)}>{o.label}</button>
@@ -90,8 +100,8 @@ export default function Report({ site }) {
   const [basis, setBasis] = useState(init.basis === 'pooled' ? 'pooled' : 'single');
   const [sort, setSort] = useState({ key: init.sort || 'NPS', dir: init.dir === 'asc' ? 'asc' : 'desc' });
   const [asSent, setAsSent] = useState(false);
-  // On a phone the filters fold behind one button so the figures come first; on wider screens they stay open.
-  const [filtersOpen, setFiltersOpen] = useState(() => window.matchMedia('(min-width: 48rem)').matches);
+  const sheet = useRef(null);
+  const pressedOutside = useRef(false);
 
   useEffect(() => {
     writeParams({ month: month === site.latest_month ? '' : month, banks: picked.length === brands.length ? '' : picked.join('|'), focus: focus === FOCUS ? '' : focus, measure: measure === 'NPS' ? '' : measure, basis: basis === 'single' ? '' : basis, sort: sort.key === 'NPS' ? '' : sort.key, dir: sort.dir === 'desc' ? '' : sort.dir });
@@ -145,6 +155,16 @@ export default function Report({ site }) {
     URL.revokeObjectURL(a.href);
   };
   const sortBy = (key) => setSort((s) => ({ key, dir: s.key === key && s.dir === 'desc' ? 'asc' : 'desc' }));
+  const mi = months.indexOf(month);
+  const allBanks = picked.length === brands.length;
+  // Every filter that differs from the default, each removable in one tap.
+  const inUse = [
+    !allBanks && { key: 'banks', label: `${picked.length} of ${brands.length} banks`, clear: () => setPicked(brands) },
+    focus !== FOCUS && { key: 'focus', label: `Following ${focus}`, clear: () => setFocus(FOCUS) },
+    useBasis === 'pooled' && { key: 'basis', label: 'Three months pooled', clear: () => setBasis('single') },
+    showingAsSent && { key: 'sent', label: 'File as sent', clear: () => setAsSent(false) },
+  ].filter(Boolean);
+  const pickFocus = (b) => { setFocus(b); if (!picked.includes(b)) setPicked(brands.filter((x) => picked.includes(x) || x === b)); };
   const reset = () => { setMonth(site.latest_month); setPicked(brands); setFocus(FOCUS); setMeasure('NPS'); setBasis('single'); setSort({ key: 'NPS', dir: 'desc' }); setAsSent(false); };
 
   return (
@@ -159,46 +179,74 @@ export default function Report({ site }) {
         </div>
       </header>
 
-      <section className="filters" aria-label="Report filters">
-        <button type="button" className="filters-toggle" aria-expanded={filtersOpen} aria-controls="filters-body" onClick={() => setFiltersOpen((o) => !o)}>
-          <span>Filters</span>
-          <span className="filters-summary">{r.label}, {measureLabel}, {picked.length === brands.length ? 'all banks' : `${picked.length} of ${brands.length} banks`}</span>
-        </button>
-        <div className="filters-body" id="filters-body" hidden={!filtersOpen}>
-          <div className="filter-row">
-            <label className="filter">
-              <span className="filter-label">Month</span>
+      <section className="ctl" aria-label="Report filters">
+        <div className="ctl-bar">
+          <div className="stepper" role="group" aria-label="Report month">
+            <button type="button" className="step" disabled={mi === 0} onClick={() => setMonth(months[mi - 1])}
+              aria-label={mi > 0 ? `Previous month, ${site.report[months[mi - 1]].label}` : 'Previous month'}><Prev /></button>
+            <label className="step-month">
+              <span className="sr-only">Month</span>
               <select value={month} onChange={(e) => setMonth(e.target.value)}>
                 {[...months].reverse().map((m) => <option key={m} value={m}>{site.report[m].label}</option>)}
               </select>
             </label>
-            <label className="filter">
-              <span className="filter-label">Focus bank</span>
-              <select value={focus} onChange={(e) => { setFocus(e.target.value); if (!picked.includes(e.target.value)) setPicked(brands.filter((x) => picked.includes(x) || x === e.target.value)); }}>
-                {brands.map((b) => <option key={b}>{b}</option>)}
-              </select>
-            </label>
-            <Segmented label="Measure" value={measure} onChange={setMeasure} options={MEASURES.map((m) => ({ value: m.key, label: m.label }))} />
-            <Segmented label="Trend basis" value={useBasis} onChange={setBasis} options={[{ value: 'single', label: 'Single month' }, { value: 'pooled', label: 'Three months', disabled: !pooledOk }]} />
+            <button type="button" className="step" disabled={mi === months.length - 1} onClick={() => setMonth(months[mi + 1])}
+              aria-label={mi < months.length - 1 ? `Next month, ${site.report[months[mi + 1]].label}` : 'Next month'}><Next /></button>
           </div>
-          <div className="filter-row">
-            <div className="filter filter-banks">
-              <span className="filter-label" id="banks-label">Banks shown</span>
-              <div className="chips" role="group" aria-labelledby="banks-label">
-                {brands.map((b) => (
-                  <button key={b} type="button" className="chip" aria-pressed={picked.includes(b)} onClick={() => toggle(b)}>{b}</button>
-                ))}
-              </div>
-            </div>
-            <div className="filter-end">
-              {month === site.latest_month && (
-                <label className="switch"><input type="checkbox" checked={asSent} onChange={(e) => setAsSent(e.target.checked)} />File as sent</label>
-              )}
-              <button type="button" className="btn ghost" onClick={reset}>Reset filters</button>
-            </div>
+          <div className="ctl-measure">
+            <Segmented label="Measure" hideLabel value={measure} onChange={setMeasure} options={MEASURES.map((m) => ({ value: m.key, label: m.label }))} />
           </div>
+          <button type="button" className="ctl-more" aria-haspopup="dialog" onClick={() => sheet.current.showModal()}>
+            <Sliders /><span>Filters</span>{inUse.length > 0 && <span className="count" aria-label={`, ${inUse.length} in use`}>{inUse.length}</span>}
+          </button>
         </div>
+        {inUse.length > 0 && (
+          <ul className="ctl-active" aria-label="Filters in use">
+            {inUse.map((c) => (
+              <li key={c.key}><button type="button" className="active-chip" onClick={c.clear} aria-label={`Remove filter: ${c.label}`}>{c.label}<Cross size={14} /></button></li>
+            ))}
+            {inUse.length > 1 && <li><button type="button" className="clear-all" onClick={reset}>Clear all</button></li>}
+          </ul>
+        )}
       </section>
+
+      <dialog ref={sheet} className="sheet" closedby="any" aria-labelledby="sheet-h"
+        onPointerDown={(e) => { pressedOutside.current = !nativeLightDismiss && outside(e, sheet.current); }}
+        onPointerUp={(e) => { if (pressedOutside.current && outside(e, sheet.current)) sheet.current.close(); }}>
+        <div className="sheet-head">
+          <h2 id="sheet-h">Filters</h2>
+          <button type="button" className="sheet-x" aria-label="Close filters" onClick={() => sheet.current.close()}><Cross /></button>
+        </div>
+        <div className="sheet-body">
+          <div className="filter">
+            <span className="filter-label" id="focus-label">Bank to follow</span>
+            <p className="sheet-note">Its figures lead the report and its line is blue.</p>
+            <div className="chips" role="group" aria-labelledby="focus-label">
+              {brands.map((b) => <button key={b} type="button" className="chip" aria-pressed={focus === b} onClick={() => pickFocus(b)}>{b}</button>)}
+            </div>
+          </div>
+          <div className="filter">
+            <div className="sheet-row">
+              <span className="filter-label" id="banks-label">Banks shown</span>
+              <button type="button" className="clear-all" disabled={allBanks} onClick={() => setPicked(brands)}>Show all</button>
+            </div>
+            <div className="chips" role="group" aria-labelledby="banks-label">
+              {brands.map((b) => <button key={b} type="button" className="chip" aria-pressed={picked.includes(b)} onClick={() => toggle(b)}>{b}</button>)}
+            </div>
+          </div>
+          <Segmented label="Trend basis" value={useBasis} onChange={setBasis} options={[{ value: 'single', label: 'Single month' }, { value: 'pooled', label: 'Three months', disabled: !pooledOk }]} />
+          {!pooledOk && <p className="sheet-note">Three months pooled is available for NPS only.</p>}
+          {month === site.latest_month && (
+            <label className="switch"><input type="checkbox" checked={asSent} onChange={(e) => setAsSent(e.target.checked)} />Show the file as the supplier sent it</label>
+          )}
+        </div>
+        <div className="sheet-foot">
+          <button type="button" className="btn ghost" onClick={reset}>Reset</button>
+          <button type="button" className="btn primary" onClick={() => sheet.current.close()}>
+            {showingAsSent ? 'Show the file as sent' : `Show ${picked.length === brands.length ? 'all banks' : `${picked.length} banks`}`}
+          </button>
+        </div>
+      </dialog>
 
       {showingAsSent && (
         <Flag tone="bad" title="The file as sent fails its checks">
