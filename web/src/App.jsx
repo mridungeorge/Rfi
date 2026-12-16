@@ -5,24 +5,25 @@ import Overview from './pages/Overview.jsx';
 import WhatWentWrong from './pages/WhatWentWrong.jsx';
 import TheFix from './pages/TheFix.jsx';
 import TheCode from './pages/TheCode.jsx';
-import MonthlyReport from './pages/MonthlyReport.jsx';
+import Report from './pages/Report.jsx';
 import TheData from './pages/TheData.jsx';
 import Ask from './pages/Ask.jsx';
 import { Skeleton } from './ui.jsx';
 
 const PAGES = [
-  { id: 'overview', label: 'Overview', Page: Overview },
+  { id: 'report', label: 'Report', Page: Report },
+  { id: 'overview', label: 'The story', Page: Overview },
   { id: 'wrong', label: 'What went wrong', Page: WhatWentWrong },
   { id: 'fix', label: 'The fix', Page: TheFix },
-  { id: 'code', label: 'The code', Page: TheCode },
-  { id: 'report', label: 'Monthly report', Page: MonthlyReport },
   { id: 'data', label: 'The data', Page: TheData },
+  { id: 'code', label: 'The code', Page: TheCode },
   { id: 'ask', label: 'Ask', Page: Ask },
 ];
 
 const pageFromHash = () => {
-  const id = window.location.hash.replace('#', '');
-  return PAGES.some((p) => p.id === id) ? id : 'overview';
+  // The part after ? holds a page's own filters (the report keeps its filters there).
+  const id = window.location.hash.replace('#', '').split('?')[0];
+  return PAGES.some((p) => p.id === id) ? id : 'report';
 };
 
 export default function App() {
@@ -40,7 +41,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    let last = pageFromHash();
     const onHash = () => {
+      if (pageFromHash() === last) return;
+      last = pageFromHash();
       // Cross-fade between sections where the browser supports view transitions.
       transition(() => {
         flushSync(() => setPage(pageFromHash()));
@@ -69,13 +73,13 @@ export default function App() {
       <div className="progress" aria-hidden="true" />
       <header className="topbar">
         <div className="shell">
-          <a className="wordmark" href="#overview" aria-label="Corvale NPS tracker, overview">
+          <a className="wordmark" href="#report" aria-label="Corvale NPS tracker, the report">
             <span className="mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 1.5h4.2L13 8l-4.8 6.5H4L8.8 8z" /></svg></span>
             Corvale NPS tracker
           </a>
           <span className="for">Prepared for RFI Global</span>
           <nav className="sections" aria-label="Sections" ref={navRef}>
-            {PAGES.filter((p) => p.id !== 'ask' && p.id !== 'overview').map((p) => (
+            {PAGES.filter((p) => p.id !== 'ask').map((p) => (
               <a key={p.id} href={`#${p.id}`} aria-current={p.id === page ? 'page' : undefined}>
                 {p.label}
               </a>

@@ -114,7 +114,7 @@ export function Stack({ rows, ariaLabel }) {
                     <rect className={`${p.cls} grow-x`} style={{ '--i': n++ }} x={at} y={rowH / 2 - 14} width={Math.max(0, w - 1)} height={28}>
                       <title>{`${r.label}, ${p.key}: ${fmt(p.value)}%`}</title>
                     </rect>
-                    {w > 44 && <text className={`seg-label fade ${p.dark ? "dark" : ""}`} x={at + w / 2} y={rowH / 2 + 4} textAnchor="middle">{`${fmt(p.value)}%`}</text>}
+                    {w > 44 && <text className={`seg-label fade ${p.dark ? "dark" : ""}`} x={at + w / 2} y={rowH / 2 + 4} textAnchor="middle">{`${typeof p.value === 'number' ? p.value.toFixed(1) : p.value}%`}</text>}
                   </g>
                 );
               })}
@@ -153,7 +153,7 @@ export function Lines({ periods, series, lead, height = 280, ariaLabel }) {
       <svg width={width} height={height} role="img" aria-label={ariaLabel} onPointerMove={pick} onPointerDown={pick} onPointerLeave={() => setAt(null)}>
         <g className="grid">{grid.map((g) => <line key={g} x1={pad.l} x2={width - pad.r} y1={y(g)} y2={y(g)} className={g === 0 ? 'zero' : ''} />)}</g>
         {grid.map((g) => <text key={g} className="axis" x={pad.l - 8} y={y(g) + 4} textAnchor="end">{fmt(g)}</text>)}
-        {periods.map((p, i) => (i % every === 0 || i === periods.length - 1) && (
+        {periods.map((p, i) => ((i % every === 0 && periods.length - 1 - i >= every) || i === periods.length - 1) && (
           <text key={p} className="axis" x={x(i)} y={height - 8} textAnchor={i === 0 ? 'start' : i === periods.length - 1 ? 'end' : 'middle'}>{p}</text>
         ))}
         {at !== null && <line className="cursor" x1={x(at)} x2={x(at)} y1={pad.t} y2={pad.t + innerH} />}
