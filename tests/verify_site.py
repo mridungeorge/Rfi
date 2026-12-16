@@ -88,6 +88,8 @@ same("headline.corvale_sep_correct", h["corvale_sep_correct"], r1(corv_c(SEP)["n
 sep_corv = bank(month(clean, SEP), 1)
 same("headline.sep_dont_know", h["sep_dont_know"], int((sep_corv["nps_rec"] == 99).sum()))
 same("headline.sep_people", h["sep_people"], len(sep_corv))
+same("headline.oct_dont_know_draft", h["oct_dont_know_draft"], int((bank(month(raw, OCT), 1)["nps_rec"] == 99).sum()))
+same("headline.oct_dont_know", h["oct_dont_know"], int((bank(month(clean, OCT), 1)["nps_rec"] == 99).sum()))
 
 # ---- September as sent, from the workbook itself ------------------------------------------------
 ws = openpyxl.load_workbook(ROOT / "inputs/Corvale NPS Tracker - Sep 2026 (sent to client).xlsx", data_only=True)["Summary"]

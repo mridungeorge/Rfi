@@ -221,6 +221,14 @@ def kestrel_counts(raw):
     return dict(kestrel_new_code=int(k.sum()), kestrel_recovered=int((k & ~raw.duplicated()).sum()))
 
 
+def _oct_dont_know(raw):
+    """Corvale's October "don't know" answers: in the first draft (file as sent) and once the file is fixed."""
+    clean, _ = data.clean(raw)
+    corv = lambda d: d[(d["wave_month"] == OCT) & (d["main_bank"] == CORVALE)]
+    return dict(oct_dont_know_draft=int((corv(raw)["nps_rec"] == 99).sum()),
+                oct_dont_know=int((corv(clean)["nps_rec"] == 99).sum()))
+
+
 def headline(raw):
     comp = {r["brand"]: r for r in nps_compare(raw)}
     c = comp["Corvale Bank"]
@@ -231,4 +239,5 @@ def headline(raw):
                 **kestrel_counts(raw),
                 corvale_draft=c["oct_draft"], corvale_correct=c["oct_correct"], corvale_change=c["change"],
                 corvale_sep_sent=c["sep_sent"], corvale_sep_correct=c["sep_correct"],
-                sep_dont_know=int((dk["nps_rec"] == 99).sum()), sep_people=len(dk))
+                sep_dont_know=int((dk["nps_rec"] == 99).sum()), sep_people=len(dk),
+                **_oct_dont_know(raw))

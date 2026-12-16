@@ -12,7 +12,9 @@ import urllib.request
 from . import grounding
 
 URL = "https://integrate.api.nvidia.com/v1/chat/completions"
-MODELS = ["nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-3.5-super-vl-120b-a12b", "moonshotai/kimi-k3.1-pro"]
+# Tested Dec 2026 with thinking off: both answer in 2 to 9 s and keep to the facts. kimi returned empty or 503;
+# nemotron-3.5-lightning was fast but quoted figures from the wrong month, so it is not a fallback.
+MODELS = ["nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-3.5-super-vl-120b-a12b"]
 MAX_QUESTION = 1000
 MAX_HISTORY = 8
 
@@ -22,6 +24,9 @@ managers and other people who are not technical.
 How to answer:
 - Use ONLY the FACTS below. Every figure you write must be copied from a fact, and you must list the id of every
   fact you used in "sources". Never calculate a new figure, never estimate, never round differently, never invent.
+- A fact describes exactly what its label says: that bank, that month, that group. Never use it for a different
+  bank, month or group, and never call rows "interviews" or the reverse. If no fact matches, say the data does not
+  show it.
 - Cite facts for "no data" answers too: for example cite the fact that lists which months exist.
 - If the facts do not answer the question, say so plainly in one sentence, say what data would answer it, and
   leave "sources" empty. Saying "the data does not show that" is a good answer.
@@ -62,12 +67,12 @@ def messages(question, history, facts, charts, notes, dataset):
     return out
 
 
-def call(key, msgs, models=None, timeout=90):
+def call(key, msgs, models=None, timeout=30):
     """POST to NVIDIA, trying each model in turn. Returns (text, model). Errors never include the key."""
     last = "no model answered"
     for model in models or MODELS:
         body = {"model": model, "messages": msgs, "temperature": 0.1, "max_tokens": 1800,
-                "response_format": {"type": "json_object"}}
+                "response_format": {"type": "json_object"}, "chat_template_kwargs": {"enable_thinking": False}}
         req = urllib.request.Request(URL, data=json.dumps(body).encode(),
                                      headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
         try:
@@ -98,6 +103,19 @@ def ask(key, question, history, facts, charts, notes, dataset, models=None):
         text, model = call(key, retry, [model] + [m for m in (models or MODELS) if m != model])
         reply = grounding.parse_reply(text, {c["id"] for c in charts})
     reply["check"] = grounding.verify(reply["answer"], reply["sources"], facts, question)
+    if not reply["check"]["ok"]:  # one chance to cite the fact behind each number, or drop the number
+        bad = [str(x) for x in reply["check"]["unsupported"] + reply["check"]["unknown_sources"]]
+        try:
+            text2, _ = call(key, msgs + [{"role": "assistant", "content": text[:2000]}, {"role": "user", "content":
+                f"These numbers in your answer are not in the facts you cited: {', '.join(bad)}. Add the id of the fact "
+                "each number comes from to sources, or remove the number. Reply as the JSON object only."}], [model])
+            fixed = grounding.parse_reply(text2, {c["id"] for c in charts})
+            if fixed.get("parsed"):
+                fixed["check"] = grounding.verify(fixed["answer"], fixed["sources"], facts, question)
+                if fixed["check"]["ok"]:
+                    reply = fixed
+        except RuntimeError:
+            pass  # keep the first reply; the page says which figures could not be traced
     reply["model"], reply["seconds"] = model, round(time.time() - t, 1)
     by_id = {f["id"]: f for f in facts}
     reply["cited"] = [by_id[s] for s in reply["sources"] if s in by_id]

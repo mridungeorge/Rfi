@@ -68,7 +68,8 @@ function AnswerChart({ spec, site }) {
     const brand = r?.summary?.some((s) => s.Brand === spec.brand) ? spec.brand : 'Corvale Bank';
     const ok = months.filter((m) => site.report[m].ok);
     const values = ok.map((m) => num(site.report[m].summary.find((s) => s.Brand === brand)?.NPS));
-    chart = <Lines periods={ok.map((m) => site.report[m].label)} series={[{ name: brand, values }]} lead={brand}
+    const short = Object.fromEntries(site.months.map((x) => [String(x.month), x.label]));
+    chart = <Lines periods={ok.map((m) => short[m] ?? site.report[m].label)} series={[{ name: brand, values }]} lead={brand}
       ariaLabel={`${brand} NPS each month.`} />;
     caption = `${brand}: NPS each month. Single months on small bases move a lot.`;
     table = ok.map((m, i) => [site.report[m].label, values[i]]);
@@ -108,35 +109,64 @@ function AnswerChart({ spec, site }) {
   );
 }
 
+const Icon = {
+  check: <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" /></svg>,
+  warn: <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l6.5 11.5h-13zM8 6.5v3M8 11.5v.5" /></svg>,
+  send: <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" /></svg>,
+  stop: <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.5" /></svg>,
+  copy: <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5" /><path d="M10.5 3H4a1.5 1.5 0 00-1.5 1.5V11" /></svg>,
+};
+
 function Answer({ m, site, onAsk, last }) {
   const chk = m.check || {};
+  const [copied, setCopied] = useState(false);
+  const copy = () => navigator.clipboard?.writeText(m.content).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1600); });
   return (
-    <div className="msg bot answer">
-      <Rich text={m.content} />
+    <article className="turn bot" aria-label="Answer">
+      <div className="answer-text"><Rich text={m.content} /></div>
       <AnswerChart spec={m.chart} site={site} />
-      {chk.ok && chk.checked > 0 && <p className="checked ok">All {chk.checked} figures checked against the data.</p>}
+      {chk.ok && chk.checked > 0 && (
+        <p className="verify ok">{Icon.check}{chk.checked === 1 ? 'The figure matches' : `All ${chk.checked} figures match`} the report data.</p>
+      )}
+      {chk.ok && !chk.checked && <p className="verify ok">{Icon.check}No figures quoted.</p>}
       {chk.ok === false && (
-        <p className="checked warn">
-          Some figures could not be traced to the data
-          {chk.unsupported?.length ? ` (${chk.unsupported.map(dec1).join(', ')})` : ''}. Check them on the report pages.
-        </p>
+        <p className="verify warn">{Icon.warn}
+          {chk.unsupported?.length ? `${chk.unsupported.map(dec1).join(', ')} could not be traced to the report data.` : 'A source could not be found.'} Check {chk.unsupported?.length === 1 ? 'it' : 'them'} on the report pages before using.</p>
       )}
       {m.cited?.length > 0 && (
-        <details className="passed sources"><summary>Where this comes from ({m.cited.length} figures)</summary>
-          <ul className="source-list">
+        <details className="sources">
+          <summary>Sources <span className="count">{m.cited.length}</span></summary>
+          <ol className="source-list">
             {m.cited.map((f) => (
-              <li key={f.id}><b>{typeof f.value === 'number' ? `${dec1(f.value)}${f.unit}` : curly(String(f.value))}</b> {curly(f.label)}.
-                <span className="note"> Produced by <code>{f.source}</code>.</span></li>
+              <li key={f.id}><b>{typeof f.value === 'number' ? `${Number.isInteger(f.value) ? f.value.toLocaleString('en-AU') : dec1(f.value)}${f.unit}` : curly(String(f.value))}</b><span>{curly(f.label)}</span></li>
             ))}
-          </ul>
-          <p className="note">Every figure was calculated by the project’s Python code. The assistant only chose which to quote.</p>
+          </ol>
+          <p className="note">Every figure was worked out by the project’s Python code. The assistant only chose which to quote.</p>
         </details>
       )}
+      <div className="turn-actions">
+        <button type="button" className="icon-btn" onClick={copy}>{Icon.copy}{copied ? 'Copied' : 'Copy'}</button>
+      </div>
       {last && m.followups?.length > 0 && (
-        <div className="chips" role="group" aria-label="Ask next">
-          {m.followups.map((f) => <button key={f} type="button" className="chip" onClick={() => onAsk(f)}>{f}</button>)}
+        <div className="related" role="group" aria-label="Ask next">
+          <span className="related-label">Ask next</span>
+          {m.followups.map((f) => <button key={f} type="button" className="related-q" onClick={() => onAsk(f)}>{f}</button>)}
         </div>
       )}
+    </article>
+  );
+}
+
+// Named steps while waiting (no tokens flow until the answer is checked), with a skeleton where the answer will go.
+function Thinking({ started }) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 500); return () => clearInterval(t); }, []);
+  const s = (now - started) / 1000;
+  const step = s < 3 ? 'Finding the figures that answer this' : s < 12 ? 'Checking every number against the report data' : 'Still checking. The AI service is slow right now';
+  return (
+    <div className="turn bot thinking" role="status">
+      <p className="step"><span className="pulse" aria-hidden="true" />{step}</p>
+      <div className="skeleton" aria-hidden="true"><i /><i /><i /></div>
     </div>
   );
 }
@@ -146,12 +176,16 @@ export default function Ask({ site }) {
   const [current, setCurrent] = useState(() => load().conversations[0]?.id ?? null);
   const [input, setInput] = useState('');
   const [note, setNote] = useState('');
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(0); // 0, or the time the question was sent
   const [status, setStatus] = useState('checking'); // checking | on | off | missing
-  const [error, setError] = useState('');
-  const logRef = useRef(null);
+  const [failed, setFailed] = useState(null); // { q, message }
+  const logEnd = useRef(null);
+  const box = useRef(null);
+  const ctrl = useRef(null);
+  const [sideOpen] = useState(() => window.matchMedia('(min-width: 56rem)').matches);
   const conv = store.conversations.find((c) => c.id === current);
   const messages = conv?.messages ?? [];
+  const suggested = [`Why did the first draft say ${dec1(site.headline.corvale_draft)}?`, ...SUGGESTED.slice(1)];
 
   useEffect(() => {
     try { localStorage.setItem(STORE, JSON.stringify(store)); } catch { /* storage full or blocked: memory lasts this visit only */ }
@@ -164,7 +198,10 @@ export default function Ask({ site }) {
       .catch(() => setStatus('missing'));
   }, []);
 
-  useEffect(() => { logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: 'smooth' }); }, [messages.length, busy]);
+  useEffect(() => { if (messages.length || busy) logEnd.current?.scrollIntoView({ block: 'end', behavior: 'smooth' }); }, [messages.length, busy]);
+
+  // The box grows with the question, up to about five lines.
+  useEffect(() => { const el = box.current; if (!el) return; el.style.height = 'auto'; el.style.height = `${Math.min(el.scrollHeight, 140)}px`; }, [input]);
 
   const update = (id, fn) => setStore((s) => ({ ...s, conversations: s.conversations.map((c) => (c.id === id ? fn(c) : c)) }));
 
@@ -181,27 +218,31 @@ export default function Ask({ site }) {
     const asked = [...before, { role: 'user', content: q }];
     update(id, (c) => ({ ...c, messages: asked }));
     setInput('');
-    setError('');
-    setBusy(true);
-    // Turns alternate and end with the question; send only the text of recent turns.
+    setFailed(null);
+    setBusy(Date.now());
     let sendable = asked.map(({ role, content }) => ({ role, content })).slice(-MAX_SEND);
     if (sendable[0].role !== 'user') sendable = sendable.slice(1);
+    ctrl.current = new AbortController();
+    const timer = setTimeout(() => ctrl.current?.abort('timeout'), 75000);
     try {
       const r = await fetch('/api/chat', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.current.signal,
         body: JSON.stringify({ messages: sendable, notes: store.notes.map((n) => n.text) }),
       });
       if (r.status === 501) { setStatus('off'); return; }
       const body = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(body.error || `The chat service returned ${r.status}.`);
+      if (!r.ok) throw new Error(body.error || 'The AI service did not answer.');
       const { answer, ...rest } = body;
       update(id, (c) => ({ ...c, messages: [...asked, { role: 'assistant', content: answer, ...rest }] }));
     } catch (e) {
       update(id, (c) => ({ ...c, messages: before })); // take the unanswered question back out so turns still alternate
-      setInput(q);
-      setError(e.message);
+      const stopped = ctrl.current?.signal.aborted;
+      setFailed(stopped && ctrl.current.signal.reason !== 'timeout' ? null
+        : { q, message: stopped ? 'No answer after 75 seconds. The AI service is busy.' : e.message });
+      if (stopped && ctrl.current.signal.reason !== 'timeout') setInput(q);
     } finally {
-      setBusy(false);
+      clearTimeout(timer);
+      setBusy(0);
     }
   }
 
@@ -226,48 +267,67 @@ export default function Ask({ site }) {
     );
   }
 
+  const shown = failed ? [...messages, { role: 'user', content: failed.q, failed: true }] : messages;
   return (
     <>
-      <PageHead title="Ask the data">
-        Ask in plain English. Answers use only the figures this project’s code produced, show where each one came from,
-        and say so when the data cannot answer.
-      </PageHead>
+      <PageHead title="Ask the data">Plain-English answers that quote only this report’s figures, each one checked.</PageHead>
       <div className="ask-layout">
-        <section className="panel" aria-label="Chat">
-          {messages.length === 0 && (
-            <div className="chips" role="group" aria-label="Suggested questions">
-              {SUGGESTED.map((s) => <button key={s} type="button" className="chip" disabled={busy || status !== 'on'} onClick={() => send(s)}>{s}</button>)}
-            </div>
-          )}
-          <div className="chat-log" ref={logRef} aria-live="polite">
-            {messages.length === 0 && <p className="note">No questions yet. Pick one above or type your own.</p>}
-            {messages.map((m, i) => (m.role === 'user'
-              ? <div key={i} className="msg user">{m.content}</div>
-              : <Answer key={i} m={m} site={site} onAsk={send} last={i === messages.length - 1 && !busy} />))}
-            {busy && <div className="msg bot" role="status">Reading the figures and checking every number…</div>}
+        <section className="panel chat" aria-label="Chat">
+          <div className="chat-head">
+            <h2>{conv ? curly(conv.title) : 'New conversation'}</h2>
+            {conv && <button type="button" className="btn ghost" onClick={() => { setCurrent(null); setFailed(null); }} disabled={!!busy}>New conversation</button>}
           </div>
-          {error && <Flag tone="bad" title="That did not work">{error}</Flag>}
-          <form className="chat-form" onSubmit={(e) => { e.preventDefault(); send(input); }}>
-            <input type="text" name="question" autoComplete="off" aria-label="Your question" placeholder="Type a question" maxLength={MAX_CHARS}
-              value={input} onChange={(e) => setInput(e.target.value)} disabled={status !== 'on'} />
-            <button type="submit" className="btn primary" disabled={busy || !input.trim() || status !== 'on'}>Send</button>
+          <div className="chat-log" aria-live="polite">
+            {shown.length === 0 && !busy && (
+              <div className="starter">
+                <p className="starter-title">What do you want to know about the October report?</p>
+                <div className="starter-grid" role="group" aria-label="Suggested questions">
+                  {suggested.map((s) => <button key={s} type="button" className="starter-q" disabled={status !== 'on'} onClick={() => send(s)}>{s}</button>)}
+                </div>
+              </div>
+            )}
+            {shown.map((m, i) => (m.role === 'user'
+              ? (
+                <div key={i} className={`turn user${m.failed ? ' failed' : ''}`}>
+                  <p className="q">{m.content}</p>
+                  {m.failed && (
+                    <p className="fail" role="alert">{Icon.warn}<span>{failed.message} Your question was not answered.</span>
+                      <button type="button" className="btn ghost" onClick={() => send(failed.q)}>Try again</button></p>
+                  )}
+                </div>
+              )
+              : <Answer key={i} m={m} site={site} onAsk={send} last={i === shown.length - 1 && !busy} />))}
+            {!!busy && <Thinking started={busy} />}
+            <div ref={logEnd} />
+          </div>
+          <form className="composer" onSubmit={(e) => { e.preventDefault(); send(input); }}>
+            <textarea ref={box} rows={1} name="question" aria-label="Your question" placeholder="Ask about the figures" maxLength={MAX_CHARS}
+              value={input} onChange={(e) => setInput(e.target.value)} disabled={status !== 'on'}
+              onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(input); } }} />
+            {busy
+              ? <button type="button" className="send stop" onClick={() => ctrl.current?.abort('stop')} aria-label="Stop">{Icon.stop}</button>
+              : <button type="submit" className="send" disabled={!input.trim() || status !== 'on'} aria-label="Send">{Icon.send}</button>}
           </form>
+          <p className="composer-note">Answers quote only figures this project’s code produced. Check anything important on the report pages.</p>
         </section>
-        <aside className="panel ask-side" aria-label="Your conversations and notes">
-          <h2>Your conversations</h2>
-          <button type="button" className="btn" onClick={() => setCurrent(null)} disabled={busy}>New conversation</button>
-          <ul className="conv-list">
-            {store.conversations.map((c) => (
-              <li key={c.id}>
-                <button type="button" className="conv" aria-current={c.id === current ? 'true' : undefined} onClick={() => setCurrent(c.id)} disabled={busy}>{c.title}</button>
-                <button type="button" className="conv-x" aria-label={`Delete “${c.title}”`} disabled={busy}
-                  onClick={() => { setStore((s) => ({ ...s, conversations: s.conversations.filter((x) => x.id !== c.id) })); if (c.id === current) setCurrent(null); }}>Delete</button>
-              </li>
-            ))}
-          </ul>
+        <details className="panel ask-side" open={sideOpen}>
+          <summary>Past conversations and notes</summary>
+          <div className="ask-side-body">
+          <h2>Past conversations</h2>
+          {store.conversations.length === 0 ? <p className="note">None yet.</p> : (
+            <ul className="conv-list">
+              {store.conversations.map((c) => (
+                <li key={c.id}>
+                  <button type="button" className="conv" aria-current={c.id === current ? 'true' : undefined} onClick={() => { setCurrent(c.id); setFailed(null); }} disabled={!!busy}>{curly(c.title)}</button>
+                  <button type="button" className="conv-x" aria-label={`Delete “${c.title}”`} disabled={!!busy}
+                    onClick={() => { setStore((s) => ({ ...s, conversations: s.conversations.filter((x) => x.id !== c.id) })); if (c.id === current) setCurrent(null); }}>Delete</button>
+                </li>
+              ))}
+            </ul>
+          )}
           <h2>Remember</h2>
-          <p className="note">Preferences the assistant keeps across visits, such as who you report to. Not data. Kept only in this browser.</p>
-          <form className="chat-form" onSubmit={addNote}>
+          <p className="note">Preferences kept across visits, such as who you report to. Not data. Stored only in this browser.</p>
+          <form className="note-form" onSubmit={addNote}>
             <input type="text" aria-label="Add a note" placeholder="Add a note" maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} />
             <button type="submit" className="btn">Save</button>
           </form>
@@ -278,7 +338,8 @@ export default function Ask({ site }) {
                   onClick={() => setStore((s) => ({ ...s, notes: s.notes.filter((x) => x.id !== n.id) }))}>Forget</button></li>
             ))}
           </ul>
-        </aside>
+          </div>
+        </details>
       </div>
     </>
   );

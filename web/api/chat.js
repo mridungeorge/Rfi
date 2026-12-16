@@ -92,8 +92,10 @@ async function call(key, models, messages) {
       const r = await fetch(URL, {
         method: 'POST',
         headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model, messages, temperature: 0.1, max_tokens: 1800, response_format: { type: 'json_object' } }),
-        signal: AbortSignal.timeout(55000),
+        // Thinking off: the same answer in about 4 seconds instead of 15 to 30, and no empty replies.
+        body: JSON.stringify({ model, messages, temperature: 0.1, max_tokens: 1800, response_format: { type: 'json_object' },
+          chat_template_kwargs: { enable_thinking: false } }),
+        signal: AbortSignal.timeout(25000),
       });
       if (r.status === 401 || r.status === 403) throw Object.assign(new Error('The AI key was refused.'), { fatal: true });
       if (!r.ok) { last = `${model}: ${r.status}`; continue; }
@@ -139,9 +141,21 @@ export default async function handler(req, res) {
     }
     const question = messages[messages.length - 1].content;
     const byId = new Map(a.facts.map((f) => [f.id, f]));
+    let check = verify(reply.answer, reply.sources, a.facts, question);
+    if (!check.ok) {
+      // One chance to fix it: cite the fact behind each number, or drop the number. Keep whichever reply checks out.
+      try {
+        const again = await call(key, [model], [...convo, { role: 'assistant', content: text.slice(0, 2000) }, { role: 'user', content:
+          `These numbers in your answer are not in the facts you cited: ${[...check.unsupported, ...check.unknown_sources].join(', ')}. ` +
+          'Add the id of the fact each number comes from to sources, or remove the number. Reply as the JSON object only.' }]);
+        const fixed = parseReply(again.text, chartIds);
+        const fixedCheck = fixed.parsed ? verify(fixed.answer, fixed.sources, a.facts, question) : { ok: false };
+        if (fixedCheck.ok) { reply = fixed; check = fixedCheck; }
+      } catch { /* keep the first reply; the page shows which figures could not be traced */ }
+    }
     return res.status(200).json({
       answer: reply.answer, sources: reply.sources, chart: reply.chart, followups: reply.followups, model,
-      check: verify(reply.answer, reply.sources, a.facts, question),
+      check,
       cited: reply.sources.filter((s) => byId.has(s)).map((s) => byId.get(s)),
     });
   } catch (e) {

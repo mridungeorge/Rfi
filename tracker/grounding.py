@@ -101,14 +101,16 @@ HEADLINE = {
     "oct_rows": "Interviews dated October 2026 in the file as sent",
     "duplicates": "October interviews that were in the file twice",
     "corvale_duplicates": "Of the duplicated interviews, how many were Corvale customers",
-    "kestrel_new_code": "Rows in the file as sent under the unknown bank code 14 (Kestrel), copies included",
-    "kestrel_recovered": "Kestrel interviews recovered: code 14 rows once exact copies are removed",
+    "kestrel_new_code": "Rows (not interviews) in the file as sent under the unknown bank code 14 (Kestrel); some are copies, so say rows, never interviews",
+    "kestrel_recovered": "Kestrel interviews recovered and counted as Kestrel: the code 14 rows once exact copies are removed",
     "corvale_draft": "Corvale Bank NPS, October 2026, in the first (wrong) draft",
     "corvale_correct": "Corvale Bank NPS, October 2026, corrected",
     "corvale_change": "Corvale Bank NPS change from September to October 2026 (corrected)",
     "corvale_sep_sent": "Corvale Bank NPS, September 2026, as sent to the client (old formula)",
     "corvale_sep_correct": "Corvale Bank NPS, September 2026, by the spec",
     "sep_dont_know": "Corvale customers in September 2026 who answered \"don't know\"",
+    "oct_dont_know_draft": "Corvale rows in the October 2026 file as sent (copies included) that answered \"don't know\": what the first draft counted as detractors",
+    "oct_dont_know": "Corvale customers in October 2026, after removing copies, who answered \"don't know\"",
     "sep_people": "Corvale customers interviewed in September 2026",
 }
 

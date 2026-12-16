@@ -38,35 +38,70 @@ function tipFor(columns, r, ci) {
   return `${name}\n${columns[ci].label}: ${plain(r[columns[ci].key])}`;
 }
 
-/** The one tooltip: follows the pointer over anything with data-tip, and sits by a focused element for keyboard users. */
+/**
+ * The one tooltip. Mouse: follows the pointer. Touch: opens on a tap (never on a drag or scroll), sits above the
+ * thing tapped, and closes on a tap elsewhere, a second tap or a scroll. Keyboard: sits by the focused element.
+ * Always kept inside the screen.
+ */
 export function Tip() {
   const [tip, setTip] = React.useState(null);
+  const ref = React.useRef(null);
   React.useEffect(() => {
-    let cur = null; let pos = [0, 0];
-    const at = (el, x, y) => { cur = el; pos = [x, y]; const text = el?.getAttribute('data-tip'); setTip(text ? { text, x, y } : null); };
+    let cur = null; let place = null; let down = null;
+    const show = (el, p) => { cur = el; place = p; const text = el?.getAttribute('data-tip'); setTip(text ? { text, ...p } : null); };
+    const hide = () => { cur = null; setTip(null); };
     // A chart rewrites its data-tip as the pointer crosses periods; show the new text as soon as it lands.
-    const mo = new MutationObserver((ms) => { if (ms.some((m) => m.target === cur)) at(cur, ...pos); });
+    const mo = new MutationObserver((ms) => { if (cur && ms.some((m) => m.target === cur)) show(cur, place); });
     mo.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-tip'] });
-    const move = (e) => at(e.target.closest?.('[data-tip], .chart svg'), e.clientX, e.clientY);
-    const focus = (e) => { const el = e.target.closest?.('[data-tip]'); if (!el) return; const b = el.getBoundingClientRect(); at(el, b.left + b.width / 2, b.bottom); };
-    const hide = () => setTip(null);
+    const target = (e) => e.target.closest?.('[data-tip], .chart svg');
+    const move = (e) => { if (e.pointerType === 'mouse') show(target(e), { x: e.clientX, y: e.clientY, mode: 'pointer' }); };
+    const pdown = (e) => { if (e.pointerType !== 'mouse') down = { x: e.clientX, y: e.clientY, t: Date.now() }; };
+    const pup = (e) => {
+      if (e.pointerType === 'mouse' || !down) return;
+      const tap = Math.hypot(e.clientX - down.x, e.clientY - down.y) < 10 && Date.now() - down.t < 500;
+      down = null;
+      if (!tap) return;
+      const el = target(e);
+      // In a chart the readout depends on where the finger landed, so a second tap there moves it rather than closing it.
+      if (!el || (el === cur && !el.matches('.chart svg'))) return hide();
+      const b = el.getBoundingClientRect();
+      requestAnimationFrame(() => show(el, { x: el.matches('.chart svg') ? e.clientX : b.left + b.width / 2, top: b.top, bottom: b.bottom, mode: 'anchor' }));
+    };
+    const focus = (e) => { const el = e.target.closest?.('[data-tip]'); if (!el) return; const b = el.getBoundingClientRect(); show(el, { x: b.left + b.width / 2, top: b.top, bottom: b.bottom, mode: 'anchor' }); };
     document.addEventListener('pointermove', move, { passive: true });
-    document.addEventListener('pointerdown', move, { passive: true });
+    document.addEventListener('pointerdown', pdown, { passive: true });
+    document.addEventListener('pointerup', pup, { passive: true });
     document.addEventListener('focusin', focus);
     document.addEventListener('focusout', hide);
-    window.addEventListener('scroll', hide, { passive: true });
+    window.addEventListener('scroll', hide, { passive: true, capture: true });
+    window.addEventListener('resize', hide);
     document.documentElement.addEventListener('pointerleave', hide);
     return () => {
-      document.removeEventListener('pointermove', move); document.removeEventListener('pointerdown', move);
+      document.removeEventListener('pointermove', move); document.removeEventListener('pointerdown', pdown); document.removeEventListener('pointerup', pup);
       document.removeEventListener('focusin', focus); document.removeEventListener('focusout', hide);
-      window.removeEventListener('scroll', hide); mo.disconnect(); document.documentElement.removeEventListener('pointerleave', hide);
+      window.removeEventListener('scroll', hide, { capture: true }); window.removeEventListener('resize', hide);
+      mo.disconnect(); document.documentElement.removeEventListener('pointerleave', hide);
     };
   }, []);
+  // Place after measuring, so it never runs off the screen.
+  React.useLayoutEffect(() => {
+    const el = ref.current; if (!el || !tip) return;
+    const w = el.offsetWidth; const h = el.offsetHeight; const vw = window.innerWidth; const vh = window.innerHeight; const m = 8;
+    let x; let y;
+    if (tip.mode === 'pointer') {
+      x = tip.x + 14 + w > vw - m ? tip.x - 14 - w : tip.x + 14;
+      y = tip.y + 18 + h > vh - m ? tip.y - 14 - h : tip.y + 18;
+    } else {
+      x = tip.x - w / 2;
+      y = tip.top - 10 - h >= m ? tip.top - 10 - h : tip.bottom + 10;
+    }
+    el.style.left = `${Math.max(m, Math.min(x, vw - w - m))}px`;
+    el.style.top = `${Math.max(m, Math.min(y, vh - h - m))}px`;
+    el.style.visibility = 'visible';
+  }, [tip]);
   if (!tip) return null;
-  const left = tip.x > window.innerWidth - 260;
-  const up = tip.y > window.innerHeight - 160;
   return (
-    <div className="tip" role="tooltip" style={{ left: tip.x, top: tip.y, '--tx': left ? 'calc(-100% - 14px)' : '14px', '--ty': up ? 'calc(-100% - 14px)' : '18px' }}>
+    <div ref={ref} className="tip" role="tooltip" style={{ left: 0, top: 0, visibility: 'hidden' }}>
       {tip.text.split('\n').map((l, i) => (i === 0 ? <b key={i}>{l}</b> : <span key={i}>{l}</span>))}
     </div>
   );

@@ -144,7 +144,7 @@ export function Lines({ periods, series, lead, height = 280, ariaLabel }) {
   const ordered = [...series.filter((s) => s.name !== lead), ...series.filter((s) => s.name === lead)];
   return (
     <div className="chart" ref={ref}>
-      <svg width={width} height={height} role="img" aria-label={ariaLabel} onPointerMove={pick} onPointerDown={pick} onPointerLeave={() => setAt(null)}
+      <svg width={width} height={height} role="img" aria-label={ariaLabel} onPointerMove={pick} onPointerDown={pick} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setAt(null); }}
         data-tip={at === null ? undefined : [periods[at], ...[...series].filter((s) => typeof s.values[at] === 'number').sort((a, b) => (a.name === lead ? -1 : b.name === lead ? 1 : b.values[at] - a.values[at])).map((s) => `${s.name}: ${dec1(s.values[at])}`)].join('\n')}>
         <g className="grid">{grid.map((g) => <line key={g} x1={pad.l} x2={width - pad.r} y1={y(g)} y2={y(g)} className={g === 0 ? 'zero' : ''} />)}</g>
         {grid.map((g) => <text key={g} className="axis" x={pad.l - 8} y={y(g) + 4} textAnchor="end">{fmt(g)}</text>)}
