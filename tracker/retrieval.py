@@ -190,7 +190,7 @@ def select(question, history, facts, months, latest, vectors=None, key=None):
             pass  # keep the fused order
 
     ids = {facts[i]["id"] for i in chosen}
-    ids |= {f["id"] for f in facts if re.match(r"^(definition|coverage|headline)\.", f["id"])}
+    ids |= {f["id"] for f in facts if re.match(r"^(definition|coverage|headline|movement|old_definition)\.", f["id"])}
     named = ent["months"] or ([latest] if ent["banks"] or ent["cols"] or ent["ranking"] else [])
     for m in named:
         for b in BANK_WORDS:

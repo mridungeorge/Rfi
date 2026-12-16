@@ -819,3 +819,18 @@ tr.hl-strong td, tr.hl-focus td { font-weight: 600; }
   .wordmark { font-size: 15px; gap: var(--space-xs); }
   .ask-cta { padding: 0 var(--space-sm); }
 }
+
+/* what to tell the client: the decision first, then one script per definition */
+.say-decision { margin: 0; font-weight: 600; color: var(--color-ink); max-width: 62ch; }
+.say-scripts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-md); }
+.say-script { display: grid; align-content: start; gap: var(--space-sm); padding: var(--space-md) var(--space-lg); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-inner); }
+.say-script.recommended { border-color: var(--color-accent); }
+.say-script h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); margin: 0; font-size: var(--text-md); font-weight: 600; }
+.say-tag { padding: var(--space-3xs) var(--space-xs); border-radius: var(--radius-pill); background: var(--color-accent-soft); color: var(--color-accent-text); font-size: var(--text-xs); }
+.say-script q { font-size: var(--text-md); }
+
+/* a change inside its sampling margin is neutral; only a change larger than sampling explains is coloured */
+td.chg-neutral, .swatch-text.chg-neutral { color: var(--color-muted); }
+.swatch-text.neg { color: var(--color-bad); font-weight: 600; }
+.movement-notes { display: grid; gap: var(--space-2xs); }
+.movement-notes b { font-weight: 600; color: var(--color-ink); font-variant-numeric: lining-nums tabular-nums; }

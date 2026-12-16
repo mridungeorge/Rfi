@@ -224,6 +224,51 @@ for f in SITE["assistant"]["facts"]:
     expect = ", ".join(f"{n} {v}{unit}" for n, v in shown) + (f" (not shown, base under 30: {', '.join(hidden)})" if hidden else "")
     same(f"chat fact {f['id']}", f["value"], expect)
 
+# ---- September to October against sampling, and Corvale by the old definition ------------------
+def nps_margin(d):
+    """95% margin of a weighted NPS: each person scored +100 (9-10), 0 (7-8) or -100 (0-6); 1.96 x the standard
+    error of the weighted mean."""
+    sc = d[d["nps_rec"].between(0, 10)]
+    w, s = sc["weight"], sc["nps_rec"]
+    x = (s >= 9) * 100.0 - (s <= 6) * 100.0
+    mean = (w * x).sum() / w.sum()
+    return 1.96 * ((w ** 2 * (x - mean) ** 2).sum() ** 0.5) / w.sum()
+
+for row in SITE["movement"]:
+    code = dict(BRANDS)[row["brand"]]
+    sd, od = bank(month(clean, 202609), code), bank(month(clean, 202610), code)
+    s, o = stats(sd), stats(od)
+    chg, mar = o["nps"] - s["nps"], (nps_margin(sd) ** 2 + nps_margin(od) ** 2) ** 0.5
+    for k, v in dict(sep_nps=r1(s["nps"]), oct_nps=r1(o["nps"]), change=r1(chg), margin=r1(mar),
+                     within_sampling=abs(chg) <= mar, sep_base=s["base"], oct_base=o["base"]).items():
+        same(f"movement {row['brand']} {k}", row[k], v)
+    for k, v in dict(change=r1(chg), margin=r1(mar), bases=f"{s['base']} and {o['base']}",
+                     within_sampling="yes, within sampling variation: not evidence of a real rise or fall" if abs(chg) <= mar
+                     else "no, larger than sampling alone explains").items():
+        lookup_extra = SITE["assistant"]["facts"]
+        f = next(x for x in lookup_extra if x["id"] == f"movement.{row['brand'].lower().replace(' ', '_')}.{k}")
+        same(f"chat fact {f['id']}", f["value"], v)
+
+ws_sent = openpyxl.load_workbook(ROOT / "inputs/Corvale NPS Tracker - Sep 2026 (sent to client).xlsx", data_only=True)["Summary"]
+sent13 = next(ws_sent.cell(r, 6).value for r in range(5, 11) if ws_sent.cell(r, 1).value == "Corvale Bank")
+def old_margin(d):
+    """Old method: everyone counts; 9-10 is +100, 7-8 is 0, anything else (don't know too) is -100."""
+    w, s = d["weight"], d["nps_rec"]
+    x = s.isin(range(9, 11)) * 100.0 - (~s.isin(range(7, 11))) * 100.0
+    mean = (w * x).sum() / w.sum()
+    return 1.96 * ((w ** 2 * (x - mean) ** 2).sum() ** 0.5) / w.sum()
+
+corv = lambda m: bank(month(clean, m), 1)
+old_oct = old_way(corv(202610))
+same("old method September recalculated = sent", r1(old_way(corv(202609))), sent13)
+omar = (old_margin(corv(202609)) ** 2 + old_margin(corv(202610)) ** 2) ** 0.5
+od = SITE["old_definition"]
+for k, v in dict(oct_old=r1(old_oct), sep_sent=sent13, change=r1(old_oct - sent13), margin=r1(omar)).items():
+    same(f"old_definition {k}", od[k], v)
+    f = next(x for x in SITE["assistant"]["facts"] if x["id"] == f"old_definition.{k}")
+    same(f"chat fact {f['id']}", f["value"], v)
+same("old_definition within_sampling", od["within_sampling"], abs(old_oct - sent13) <= omar)
+
 # ---- the chat's fact list: each fact must equal the figure shown elsewhere -----------------------
 slug = lambda b: b.lower().replace(" ", "_")
 lookup = {f"headline.{k}": v for k, v in h.items()}
@@ -246,7 +291,7 @@ for m in months:
             lookup[f"m{m}.{slug(row['Brand'])}.{col}"] = v
 unmatched = []
 for f in SITE["assistant"]["facts"]:
-    if f["value"] == "" or ".check." in f["id"] or ".ranking." in f["id"]:
+    if f["value"] == "" or ".check." in f["id"] or ".ranking." in f["id"] or f["id"].startswith(("movement.", "old_definition.")):
         continue
     if f["id"] in lookup:
         same(f"chat fact {f['id']}", f["value"], lookup[f["id"]])

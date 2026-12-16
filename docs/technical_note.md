@@ -8,7 +8,7 @@
 | 2 | Kestrel arrives as `main_bank` = 14 ("Kestrel Bank") | Code 4 has 51 rows in September and 0 in October. Code 14 appears only in October (51 rows, 49 unique). Supplier notes confirm it. | Row was empty. Restored: base 44, NPS 7.8. |
 | 3 | The hand-built report does not follow the spec | I can reproduce every September Summary and Trend figure only by keeping "don't know" (99) in the base and treating it as a detractor (detractors = 100 - promoters - passives). Satisfied % is correct. | NPS understated in every row and month, 6.6 points on average. September Corvale: 13.3 sent, 21.1 per spec. Brand order unchanged; some monthly changes differ (Northgate Sep: -0.4 sent, +4.9 per spec). |
 
-Corvale September to October, each respondent once: -3.5 on the old method (13.3 to 9.7), -2.3 on the spec (21.1 to 18.8). The 95% margin on that change is about ±23 points, so neither is a real movement.
+Corvale September to October, each respondent once: -3.6 on the old method (13.3 as sent to 9.7), -2.3 on the spec (21.1 to 18.8). The 95% margin on that change is about ±23 points, so neither is a real movement.
 
 ## What I changed
 

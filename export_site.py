@@ -57,6 +57,9 @@ def main():
         september=story.september_breakdown(raw),
         september_sums=story.september_sums(raw),
         nps_compare=story.nps_compare(raw),
+        movement=story.movement(raw),
+        movement_month=str(story.OCT),   # the report month the movement margins belong to
+        old_definition=story.old_definition(raw),
         fix_steps=story.fix_steps(raw),
         code_steps=story.code_steps((config.OUTPUT_DIR / "cleaning_steps.txt").read_text()),
         as_sent_checks=[asdict(c) for c in as_sent.checks],

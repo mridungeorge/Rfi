@@ -35,6 +35,13 @@ export default function Overview({ site }) {
   const steps = site.fix_steps;
   const last = steps[steps.length - 1].step;
   const movement = site.report[site.latest_month].checks.find((c) => c.name === 'Month-on-month movement');
+  const mv = site.movement.find((r) => r.brand === 'Corvale Bank');
+  const od = site.old_definition;
+  // Whether a move is normal is read from the data (within_sampling), never assumed.
+  const normal = (r) => (r.within_sampling
+    ? <>That is normal month-to-month movement, well within the ±{dec1(r.margin)} that sampling alone can produce.</>
+    : <>That is larger than sampling alone (±{dec1(r.margin)}) explains, so it needs an explanation before it goes out.</>);
+  const draft = <>The first draft double-counted some interviews after a supplier upload problem; we caught it before anything was sent.</>;
   // What each step was about, in plain words; the counts come from site.json.
   const why = {
     1: `${fmt(h.duplicates)} interviews from 14 and 15 October were in the file twice. ${fmt(h.corvale_duplicates)} of them were Corvale customers.`,
@@ -113,7 +120,7 @@ export default function Overview({ site }) {
         <dl className="count-stats">
           <div><dt>Duplicate interviews removed</dt><dd data-count={h.duplicates}>{fmt(h.duplicates)}</dd></div>
           <div><dt>Kestrel interviews counted again</dt><dd data-count={kestrel}>{fmt(kestrel)}</dd></div>
-          <div><dt>Change on September, normal movement</dt><dd data-count={h.corvale_change} data-dp="1">{signed(h.corvale_change)}</dd></div>
+          <div><dt>Change on September{mv.within_sampling ? ', normal movement' : ''}</dt><dd data-count={h.corvale_change} data-dp="1">{signed(h.corvale_change)}</dd></div>
         </dl>
         <p className="navy-note">
           NPS (Net Promoter Score) is the share of customers who would recommend their bank (a score of 9 or 10) minus
@@ -146,16 +153,24 @@ export default function Overview({ site }) {
 
       <section className="band say" aria-labelledby="say-title">
         <h2 id="say-title">What to tell the client</h2>
-        <q>
-          Corvale’s NPS for October is {fmt(h.corvale_correct)}, {signed(h.corvale_change)} on September. That is normal
-          month-to-month movement. The first draft double-counted some interviews after a supplier upload problem; we
-          caught it before anything was sent.
-        </q>
-        <p>
-          One decision is still needed. From October, NPS leaves out “don’t know”, as the spec says. That lifts every
-          figure, past months included: September was sent as {fmt(h.corvale_sep_sent)} and is {fmt(h.corvale_sep_correct)} by
-          the spec. The client should get a short note explaining why.
-        </p>
+        <p className="say-decision">One decision is still needed: which definition the client sees. Until it’s made, don’t send either.</p>
+        <div className="say-scripts">
+          <article className="say-script recommended" aria-labelledby="say-spec">
+            <h3 id="say-spec">If the spec definition is approved <span className="say-tag">Recommended</span></h3>
+            <q>
+              Corvale’s NPS for October is {fmt(mv.oct_nps)}, {signed(mv.change)} on September, which is restated
+              as {fmt(mv.sep_nps)} (September was sent as {fmt(od.sep_sent)}). {normal(mv)} {draft} Every past figure
+              rises because “don’t know” is now left out of the score, as the report spec says.
+            </q>
+          </article>
+          <article className="say-script" aria-labelledby="say-old">
+            <h3 id="say-old">If the old definition stays</h3>
+            <q>
+              Corvale’s NPS for October is {fmt(od.oct_old)}, {signed(od.change)} on the {fmt(od.sep_sent)} we sent for
+              September. {normal(od)} {draft}
+            </q>
+          </article>
+        </div>
       </section>
 
       {movement && (

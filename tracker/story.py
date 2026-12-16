@@ -41,6 +41,15 @@ def old_nps(d):
     return promoters - (100 - promoters - passives)
 
 
+def old_margin(d):
+    """95% sampling margin of old_nps: everyone in the base, each scored +100 (9-10), 0 (7-8) or -100 (anything
+    else, "don't know" included); 1.96 x the standard error of the weighted mean, as metrics.nps_stats does."""
+    w, s = d["weight"], d["nps_rec"]
+    x = s.between(9, 10).astype(float) * 100 - (~s.between(7, 10)).astype(float) * 100
+    mean = (w * x).sum() / w.sum()
+    return 1.96 * ((w ** 2 * (x - mean) ** 2).sum() ** 0.5) / w.sum()
+
+
 def bank_name(labels, code):
     return labels.get("main_bank", {}).get(float(code), str(int(code)))
 
@@ -143,6 +152,40 @@ def nps_compare(raw):
                         oct_draft=_r(old_nps(pick(raw, OCT, code))), oct_correct=_r(oct_c),
                         change=_r(oct_c - sep_c)))
     return out
+
+
+# ---- is October's move real? ------------------------------------------------------------
+def movement(raw):
+    """September to October for each report row, against the 95% sampling margin of the change.
+
+    The same method as checks.check_movement: the change's margin is sqrt(m_sep^2 + m_oct^2), each m
+    from metrics.nps_stats on the cleaned file. within_sampling is decided on the unrounded figures.
+    """
+    clean, _ = data.clean(raw)
+    out = []
+    for brand, code in config.BRANDS:
+        pick = lambda m: clean[(clean["wave_month"] == m) & ((clean["main_bank"] == code) if code else True)]
+        s, o = metrics.nps_stats(pick(SEP)), metrics.nps_stats(pick(OCT))
+        change = o["nps"] - s["nps"]
+        margin = (s["margin"] ** 2 + o["margin"] ** 2) ** 0.5
+        out.append(dict(brand=brand, sep_nps=_r(s["nps"]), oct_nps=_r(o["nps"]), change=_r(change),
+                        margin=_r(margin), within_sampling=bool(abs(change) <= margin),
+                        sep_base=s["base"], oct_base=o["base"]))
+    return out
+
+
+def old_definition(raw):
+    """Corvale's October NPS by the old method ("don't know" counted as a detractor) on the fixed file,
+    and its change on the September figure the client was sent. Rounded once, at the end."""
+    clean, _ = data.clean(raw)
+    corv = lambda m: clean[(clean["wave_month"] == m) & (clean["main_bank"] == CORVALE)]
+    oct_old = old_nps(corv(OCT))
+    sent = september_as_sent()["Corvale Bank"]
+    change = oct_old - sent
+    # September's old figure, recalculated from the file, rounds to what was sent; its margin is the September half.
+    margin = (old_margin(corv(SEP)) ** 2 + old_margin(corv(OCT)) ** 2) ** 0.5
+    return dict(brand="Corvale Bank", oct_old=_r(oct_old), sep_sent=sent, change=_r(change), margin=_r(margin),
+                within_sampling=bool(abs(change) <= margin))
 
 
 # ---- the fix, step by step --------------------------------------------------------------

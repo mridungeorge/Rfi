@@ -144,6 +144,14 @@ export default function Report({ site }) {
     return sort.dir === 'asc' ? c : -c;
   }) : [];
   const ranked = ok ? [...r.summary.filter((x) => picked.includes(x.Brand))].sort((a, b) => (isNum(b[measure]) ? b[measure] : -1e9) - (isNum(a[measure]) ? a[measure] : -1e9)).map((x) => ({ name: x.Brand, v: x[measure], tip: `${x.Brand}\n${MEASURES.find((m) => m.key === measure).label}, ${r.label}: ${show(x[measure], unit)}\nBase: ${fmt(x['Base (n)'])} people` })) : [];
+  // Sampling margins exist only for the month the movement data covers. A change is coloured only when it is
+  // larger than its margin; otherwise, and in every other month, it stays neutral.
+  const moves = month === site.movement_month ? Object.fromEntries(site.movement.map((m) => [m.brand, m])) : null;
+  const changeClass = (brand, v) => {
+    const m = moves?.[brand];
+    return !isNum(v) || !m || m.within_sampling ? 'chg-neutral' : v < 0 ? 'neg' : 'pos';
+  };
+  const bigNormal = moves ? tableRows.map((x) => moves[x.Brand]).filter((m) => m && m.within_sampling && Math.abs(m.change) > 5) : [];
   const warns = checks.filter((c) => c.status !== 'PASS');
   const passes = checks.filter((c) => c.status === 'PASS');
 
@@ -336,7 +344,7 @@ export default function Report({ site }) {
                   {tableRows.map((x) => (
                     <tr key={x.Brand} className={`${x.Brand === focus ? 'hl-focus' : ''} ${x.Brand === 'Total market' ? 'hl-grey' : ''}`}>
                       {COLS.map((c) => (
-                        <td key={c.key} data-tip={c.key === 'Brand' ? `${x.Brand}, ${r.label}\nNPS: ${show(x.NPS)}\nPromoters: ${show(x['Promoters %'], '%')}\nDetractors: ${show(x['Detractors %'], '%')}\nBase: ${fmt(x['Base (n)'])} people` : `${x.Brand}, ${r.label}\n${c.label}: ${c.key === 'Base (n)' ? fmt(x[c.key]) : c.key === 'Change vs previous month' ? (isNum(x[c.key]) ? signed(x[c.key]) : x[c.key]) : show(x[c.key])}`} className={c.key === 'Brand' ? 'left' : c.key === 'Change vs previous month' && isNum(x[c.key]) ? (x[c.key] < 0 ? 'neg' : 'pos') : ''}>
+                        <td key={c.key} data-tip={c.key === 'Brand' ? `${x.Brand}, ${r.label}\nNPS: ${show(x.NPS)}\nPromoters: ${show(x['Promoters %'], '%')}\nDetractors: ${show(x['Detractors %'], '%')}\nBase: ${fmt(x['Base (n)'])} people` : `${x.Brand}, ${r.label}\n${c.label}: ${c.key === 'Base (n)' ? fmt(x[c.key]) : c.key === 'Change vs previous month' ? (isNum(x[c.key]) ? signed(x[c.key]) : x[c.key]) : show(x[c.key])}`} className={c.key === 'Brand' ? 'left' : c.key === 'Change vs previous month' ? changeClass(x.Brand, x[c.key]) : ''}>
                           {c.key === 'Brand' ? x.Brand : c.key === 'Base (n)' ? fmt(x[c.key]) : c.key === 'Change vs previous month' ? (isNum(x[c.key]) ? signed(x[c.key]) : x[c.key]) : show(x[c.key])}
                         </td>
                       ))}
@@ -345,6 +353,16 @@ export default function Report({ site }) {
                 </tbody>
               </table>
             </div>
+            {moves ? (
+              <div className="movement-notes">
+                <p className="note"><span className="swatch-text chg-neutral">Grey</span>: within normal sampling variation. <span className="swatch-text neg">Red</span>: larger than sampling alone explains.</p>
+                {bigNormal.map((m) => (
+                  <p key={m.brand} className="note"><b>{m.brand} {signed(m.change)}</b>: within the ±{dec1(m.margin)} that sampling alone produces on bases of {fmt(m.sep_base)} and {fmt(m.oct_base)}. Not evidence of a real {m.change < 0 ? 'fall' : 'rise'}.</p>
+                ))}
+              </div>
+            ) : (
+              <p className="note">No sampling margin is worked out for this month, so no change is marked as real.</p>
+            )}
           </section>
 
           <section className="panel span-3 checks-panel" aria-labelledby="checks-h">

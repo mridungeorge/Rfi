@@ -6,7 +6,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from tracker import checks, config, metrics
+from tracker import checks, config, metrics, story
 from views import common as c
 
 BRANDS = [b for b, _ in config.BRANDS]
@@ -118,15 +118,35 @@ def side_by_side(a, b, la, lb, focus):
     return (link + dots).properties(height=260)
 
 
-def colour_table(df):
-    """Shade the change column by direction (display only) and keep one decimal place."""
+def colour_table(df, moves=None):
+    """One decimal place; a change is coloured only when it is bigger than sampling alone explains.
+
+    moves: {brand: story.movement row} for a month with sampling margins. Inside the margin, or with no margins
+    for the month, a change stays neutral grey: colour would claim a real rise or fall the data does not show.
+    """
     change = "Change vs previous month"
     fmt = {col: "{:.1f}" for col in df.columns if col not in ("Brand", "Base (n)")}
     sty = df.style.format(fmt, na_rep="n/a")
-    if change in df.columns:
-        sty = sty.map(lambda v: f"color: {c.OK}" if isinstance(v, (int, float)) and v > 0
-                      else f"color: {c.BAD}" if isinstance(v, (int, float)) and v < 0 else "", subset=[change])
+    if change in df.columns and "Brand" in df.columns:
+        def shade(row):
+            v, m = row[change], (moves or {}).get(row["Brand"])
+            if not isinstance(v, (int, float)) or m is None or m["within_sampling"]:
+                colour = c.MUTED
+            else:
+                colour = c.BAD if v < 0 else c.OK
+            return [f"color: {colour}" if col == change else "" for col in row.index]
+        sty = sty.apply(shade, axis=1)
     return sty
+
+
+def movement_for(raw, month, as_sent):
+    """Sampling margins of the September to October changes (story.movement), only for that report month."""
+    if month != story.OCT or as_sent:
+        return None
+    try:
+        return {r["brand"]: r for r in story.movement(raw)}
+    except Exception:  # an uploaded file without both months
+        return None
 
 
 def page():
@@ -160,12 +180,14 @@ def page():
         return
 
     s = result.summary
+    moves = movement_for(raw, month, as_sent)
     row = s[s["Brand"] == focus].iloc[0]
     st.subheader(f"{focus}, {label}")
     with st.container(horizontal=True, gap="small", wrap=True, key="stats_report"):
         change = _num(row["Change vs previous month"])
         st.metric("NPS", row["NPS"] if isinstance(row["NPS"], str) else f"{row['NPS']:.1f}",
                   delta=None if change is None else f"{change:+.1f}",
+                  delta_color="normal" if moves and focus in moves and not moves[focus]["within_sampling"] else "off",
                   border=True, help="Promoters % minus detractors %, among people who gave a 0 to 10 score. The small figure is the change on last month.")
         st.metric("Promoters", f"{row['Promoters %']:.1f}%" if _num(row["Promoters %"]) is not None else row["Promoters %"], border=True)
         st.metric("Detractors", f"{row['Detractors %']:.1f}%" if _num(row["Detractors %"]) is not None else row["Detractors %"],
@@ -184,8 +206,17 @@ def page():
 
     with st.container(border=True, key=c.card()):
         st.markdown("**The summary the client gets**")
-        st.dataframe(colour_table(s), hide_index=True, width="stretch")
+        st.dataframe(colour_table(s, moves), hide_index=True, width="stretch")
         st.caption("Weighted. * means a base under 30 people, not shown. n/a means no earlier month in the file.")
+        if moves:
+            st.caption("Grey: within normal sampling variation. Red: larger than sampling alone explains.")
+            for m in moves.values():
+                if m["within_sampling"] and abs(m["change"]) > 5:
+                    st.caption(f"**{m['brand']} {m['change']:+.1f}**: within the ±{m['margin']:.1f} that sampling alone "
+                               f"produces on bases of {m['sep_base']} and {m['oct_base']}. Not evidence of a real "
+                               f"{'fall' if m['change'] < 0 else 'rise'}.")
+        else:
+            st.caption("No sampling margin is worked out for this month, so no change is marked as real.")
 
     with st.container(border=True, key=c.card()):
         tab_month, tab_roll, tab_compare = st.tabs(["Month by month", "Three-month trend", "Compare two months"])

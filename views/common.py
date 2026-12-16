@@ -213,6 +213,7 @@ def investigation():
         bank_codes=pd.DataFrame(story.bank_codes(raw, labels)), september=pd.DataFrame(story.september_breakdown(raw)),
         sums=story.september_sums(raw), compare=pd.DataFrame(story.nps_compare(raw)),
         fix_steps=pd.DataFrame(story.fix_steps(raw)),
+        movement={r["brand"]: r for r in story.movement(raw)}, old_definition=story.old_definition(raw),
         code_steps=story.code_steps((config.OUTPUT_DIR / "cleaning_steps.txt").read_text()),
         flagged=flagged,
     )

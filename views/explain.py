@@ -58,13 +58,24 @@ def overview():
         st.html(f'<div class="ledger">{rows}</div>')
 
     st.subheader("What to tell the client")
-    st.html(f"""<div class="say">“Corvale’s NPS for October is {h['corvale_correct']:.1f},
-      {signed(h['corvale_change'])} on September. That is normal month-to-month movement.
-      The first draft double-counted some interviews after a supplier upload problem; we caught it before anything
-      was sent.”</div>""")
-    st.write(f"One decision is still needed. From October, NPS leaves out “don’t know”, as the spec says. "
-             f"That lifts past months too: September was sent as {h['corvale_sep_sent']:.1f} and is "
-             f"{h['corvale_sep_correct']:.1f} by the spec. The client should get a short note explaining why.")
+    mv, od = s["movement"]["Corvale Bank"], s["old_definition"]
+    # Whether a move is normal is read from the data (within_sampling), never assumed.
+    normal = lambda r: (f"That is normal month-to-month movement, well within the ±{r['margin']:.1f} that sampling alone can produce."
+                        if r["within_sampling"] else
+                        f"That is larger than sampling alone (±{r['margin']:.1f}) explains, so it needs an explanation before it goes out.")
+    draft = ("The first draft double-counted some interviews after a supplier upload problem; we caught it before "
+             "anything was sent.")
+    st.markdown("**One decision is still needed: which definition the client sees. Until it’s made, don’t send either.**")
+    left, right = st.columns(2)
+    with left, st.container(border=True, key=c.card()):
+        st.markdown("##### If the spec definition is approved (recommended)")
+        st.html(f'<div class="say">“Corvale’s NPS for October is {mv["oct_nps"]:.1f}, {signed(mv["change"])} on September, '
+                f'which is restated as {mv["sep_nps"]:.1f} (September was sent as {od["sep_sent"]:.1f}). {normal(mv)} {draft} '
+                f'Every past figure rises because “don’t know” is now left out of the score, as the report spec says.”</div>')
+    with right, st.container(border=True, key=c.card()):
+        st.markdown("##### If the old definition stays")
+        st.html(f'<div class="say">“Corvale’s NPS for October is {od["oct_old"]:.1f}, {signed(od["change"])} on the '
+                f'{od["sep_sent"]:.1f} we sent for September. {normal(od)} {draft}”</div>')
 
 
 def wrong():

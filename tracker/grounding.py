@@ -133,6 +133,31 @@ def tracker_facts(raw, labels, month=None, every_month=False):
                         ("change", "NPS change September to October 2026, corrected")]:
             if r[k] is not None:
                 out.append(fact(f"compare.{key}.{k}", f"{b}: {what}", r[k], "tracker.story.nps_compare"))
+    # Is each September-to-October move bigger than sampling alone produces? (The chat must not call a move
+    # inside its margin a real rise or fall.)
+    for r in story.movement(raw):
+        b = r["brand"]
+        key = b.lower().replace(" ", "_")
+        out.append(fact(f"movement.{key}.change", f"{b}: NPS change September to October 2026 (corrected)", r["change"], "tracker.story.movement"))
+        out.append(fact(f"movement.{key}.margin", f"{b}: 95% sampling margin of that change (plus or minus); a change inside it can be sampling alone",
+                        r["margin"], "tracker.story.movement"))
+        out.append(fact(f"movement.{key}.within_sampling", f"{b}: is the September to October change within normal sampling variation?",
+                        "yes, within sampling variation: not evidence of a real rise or fall" if r["within_sampling"]
+                        else "no, larger than sampling alone explains", "tracker.story.movement"))
+        out.append(fact(f"movement.{key}.bases", f"{b}: people asked, September and October 2026",
+                        f"{r['sep_base']} and {r['oct_base']}", "tracker.story.movement"))
+    od = story.old_definition(raw)
+    out.append(fact("old_definition.oct_old", "Corvale October 2026 NPS by the old definition (don't know counted as a detractor), on the fixed file",
+                    od["oct_old"], "tracker.story.old_definition"))
+    out.append(fact("old_definition.change", "Corvale: change from the September 2026 figure the client was sent to October 2026 by the old definition",
+                    od["change"], "tracker.story.old_definition"))
+    out.append(fact("old_definition.margin", "Corvale: 95% sampling margin (plus or minus) of that old-definition change",
+                    od["margin"], "tracker.story.old_definition"))
+    out.append(fact("old_definition.within_sampling", "Corvale: is the old-definition change within normal sampling variation?",
+                    "yes, within sampling variation: not evidence of a real rise or fall" if od["within_sampling"]
+                    else "no, larger than sampling alone explains", "tracker.story.old_definition"))
+    out.append(fact("old_definition.sep_sent", "Corvale September 2026 NPS as sent to the client (old definition)",
+                    od["sep_sent"], "tracker.story.old_definition"))
     for s in story.fix_steps(raw):
         out.append(fact(f"fix.step{s['step']}", f"Corvale October 2026 NPS after fix step {s['step']} "
                         f"({s['what']}); rows in file {s['rows']}, rows changed {s['changed']}",

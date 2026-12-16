@@ -156,7 +156,7 @@ export async function retrieve({ index, key, question, history = [], months, lat
   // Always: the definitions and the headline story. Plus every figure for a named bank and month,
   // and a named month's NPS for every bank, so comparisons are never missing a row.
   const ids = new Set(chosen.map((i) => facts[i].id));
-  facts.forEach((f) => { if (/^(definition|coverage|headline)\./.test(f.id)) ids.add(f.id); });
+  facts.forEach((f) => { if (/^(definition|coverage|headline|movement|old_definition)\./.test(f.id)) ids.add(f.id); });
   const ms = ent.months.length ? ent.months : (ent.banks.length || ent.cols.length || ent.ranking ? [latest] : []);
   for (const m of ms) {
     for (const b of Object.keys(BANKS)) {
