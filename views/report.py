@@ -168,9 +168,21 @@ def page():
     result = c.run(raw, labels, key, month, not as_sent)
     label = c.month_name(month)
 
-    with st.container(border=True, key=c.card()):
-        st.markdown("**Checks**")
-        ok = c.show_checks(result.checks, label)
+    # A failed check stops the report, so it leads the page. Otherwise one line here, as on the React report,
+    # and the full checks sit under the figures.
+    ok = not any(x.status == checks.FAIL for x in result.checks)
+    if not ok:
+        with st.container(border=True, key=c.card()):
+            st.markdown("**Checks**")
+            c.show_checks(result.checks, label)
+    else:
+        n_pass = sum(x.status == checks.PASS for x in result.checks)
+        n_warn = sum(x.status == checks.WARN for x in result.checks)
+        with st.container(horizontal=True, gap="small", wrap=True, vertical_alignment="center"):
+            st.badge(f"{n_pass} checks passed" + (f", {n_warn} to read" if n_warn else ""),
+                     color="orange" if n_warn else "green", icon=":material/fact_check:")
+            if n_warn:
+                st.caption("Read them under the figures before this goes to the client.")
 
     if not ok:
         st.info("Turn off the switch above to see the report with the two approved fixes applied." if as_sent
@@ -247,6 +259,10 @@ def page():
                     a.dataframe(colour_table(s[["Brand", "Base (n)", "NPS"]]), hide_index=True, width="stretch")
                     b.markdown(f"**{c.month_name(other)}**")
                     b.dataframe(colour_table(r2.summary[["Brand", "Base (n)", "NPS"]]), hide_index=True, width="stretch")
+
+    with st.container(border=True, key=c.card()):
+        st.markdown("**Checks**")
+        c.show_checks(result.checks, label)
 
     st.subheader("Take it away")
     with st.container(horizontal=True, gap="small", wrap=True):
