@@ -54,8 +54,9 @@ export default function TheData({ site }) {
   return (
     <>
       <PageHead title="The data">
-        The supplier’s file exactly as it arrived, one row per interview. Problem rows are shaded so you can find them.
+        The supplier’s file exactly as it arrived, one row per interview.
       </PageHead>
+      <p className="note">Problem rows are shaded so you can find them.</p>
 
       <section className="panel" aria-labelledby="rows-title">
         <h2 id="rows-title" className="visually-hidden">Rows in the supplier’s file</h2>

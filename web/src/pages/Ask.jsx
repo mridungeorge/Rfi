@@ -216,7 +216,7 @@ export default function Ask({ site }) {
   if (status === 'off' || status === 'missing') {
     return (
       <>
-        <PageHead title="Ask" />
+        <PageHead title="Ask the data" />
         <Flag tone="info" title="Chat is switched off on this site">
           {status === 'off'
             ? 'No AI key has been set for this site. Everything it could tell you is on the other tabs.'
@@ -228,7 +228,7 @@ export default function Ask({ site }) {
 
   return (
     <>
-      <PageHead title="Ask">
+      <PageHead title="Ask the data">
         Ask in plain English. Answers use only the figures this project’s code produced, show where each one came from,
         and say so when the data cannot answer.
       </PageHead>

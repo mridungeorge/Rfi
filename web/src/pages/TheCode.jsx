@@ -9,9 +9,9 @@ export default function TheCode({ site }) {
   return (
     <>
       <PageHead title="The code">
-        The actual Python behind each step, read from the project’s own files, and what it printed when it ran. The note
-        above the code says what it does, so you do not need to read the code itself.
+        The Python behind each step, and what it printed when it ran.
       </PageHead>
+      <p className="note">Read from the project’s own files. The note above each block says what it does, so you do not need to read the code itself.</p>
 
       <div className="chips" role="group" aria-label="Choose a step">
         {steps.map((s) => (

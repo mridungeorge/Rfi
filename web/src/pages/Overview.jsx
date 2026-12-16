@@ -82,7 +82,7 @@ export default function Overview({ site }) {
             <div className="tc-head"><b>NPS by bank</b><span>October</span></div>
             <ol className="rank">
               {banks.map((r, i) => (
-                <li key={r.Brand} className={r.Brand === 'Corvale Bank' ? 'me' : ''}>
+                <li key={r.Brand} className={r.Brand === 'Corvale Bank' ? 'me' : ''} data-tip={`${r.Brand}\nNPS, October 2026: ${dec1(r.NPS)}\nBase: ${fmt(r['Base (n)'])} people`}>
                   <span>{r.Brand}</span>
                   <span className="bar"><i style={{ '--v': `${Math.max(0, (r.NPS / top) * 100)}%`, '--i': i }} /></span>
                   <b>{dec1(r.NPS)}</b>
@@ -96,10 +96,10 @@ export default function Overview({ site }) {
       <nav className="numbered" aria-label="Inside the report">
         <h2>Inside the report</h2>
         <ol>
-          <li><span className="n">01</span><a href="#wrong"><b>What went wrong</b><span>{fmt(h.duplicates)} interviews sent twice, a new bank code, and “don’t know” counted against the score</span><em>Read now <Chevron /></em></a></li>
-          <li><span className="n">02</span><a href="#fix"><b>The fix, step by step</b><span>Corvale’s figure after each of the three fixes</span><em>Read now <Chevron /></em></a></li>
-          <li><span className="n">03</span><a href="#report"><b>The monthly report</b><span>Every bank, every month, with the checks that run first</span><em>Open <Chevron /></em></a></li>
-          <li><span className="n">04</span><a href="#ask"><b>Ask the data</b><span>Plain-English answers, every figure traced to its source</span><em>Ask <Chevron /></em></a></li>
+          <li><span className="n">01</span><a href="#wrong"><b>What went wrong</b><span>{fmt(h.duplicates)} interviews sent twice, a new bank code, and “don’t know” counted against the score</span><em>Read now</em></a></li>
+          <li><span className="n">02</span><a href="#fix"><b>The fix, step by step</b><span>Corvale’s figure after each of the three fixes</span><em>Read now</em></a></li>
+          <li><span className="n">03</span><a href="#report"><b>The monthly report</b><span>Every bank, every month, with the checks that run first</span><em>Open</em></a></li>
+          <li><span className="n">04</span><a href="#ask"><b>Ask the data</b><span>Plain-English answers, every figure traced to its source</span><em>Ask</em></a></li>
         </ol>
       </nav>
 

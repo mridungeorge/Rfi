@@ -8,7 +8,7 @@ import TheCode from './pages/TheCode.jsx';
 import Report from './pages/Report.jsx';
 import TheData from './pages/TheData.jsx';
 import Ask from './pages/Ask.jsx';
-import { Skeleton } from './ui.jsx';
+import { Skeleton, Tip } from './ui.jsx';
 
 const PAGES = [
   { id: 'report', label: 'Report', Page: Report },
@@ -98,6 +98,7 @@ export default function App() {
         {!site && !error && <Skeleton />}
         {site && <Page site={site} />}
       </main>
+      <Tip />
       <footer className="foot">
         <div className="shell">
           <span>Synthetic data, prepared as a take-home exercise for RFI Global. Not an RFI Global product.</span>

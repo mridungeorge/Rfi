@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { fmt } from './ui.jsx';
+import { dec1, fmt } from './ui.jsx';
 
 // Charts drawn for this data in plain SVG. The only arithmetic here is layout: turning a value
 // from site.json into a pixel position. No figure is worked out.
@@ -52,9 +52,7 @@ export function Columns({ data, value, label, tone, height = 200, ariaLabel, tic
           const v = value(d);
           return (
             <g key={i}>
-              <rect className={`bar grow-y ${tone ? tone(d) : ''}`} style={{ '--i': i }} x={x} y={y(v)} width={barW} height={Math.max(0, y(0) - y(v))} rx={2}>
-                <title>{`${label(d)}: ${fmt(v)}`}</title>
-              </rect>
+              <rect className={`bar grow-y ${tone ? tone(d) : ''}`} style={{ '--i': i }} x={x} y={y(v)} width={barW} height={Math.max(0, y(0) - y(v))} rx={2} data-tip={`${label(d)}: ${fmt(v)}`} />
               {showValues && <text className="val fade" x={x + barW / 2} y={y(v) - 6} textAnchor="middle">{fmt(v)}</text>}
               {i % every === 0 && <text className="axis" x={x + barW / 2} y={height - 6} textAnchor="middle">{label(d)}</text>}
             </g>
@@ -79,9 +77,7 @@ export function Bars({ rows, ariaLabel }) {
         {rows.map((r, i) => (
           <g key={r.label} transform={`translate(0 ${i * rowH})`}>
             <text className="axis" x={0} y={rowH / 2 + 4} style={{ fontSize: 13 }}>{r.label}</text>
-            <rect className={`bar grow-x ${r.tone || ''}`} style={{ '--i': i * 3 }} x={labelW} y={rowH / 2 - 10} width={Math.max(2, scale(r.value))} height={20} rx={2}>
-              <title>{`${r.label}: ${fmt(r.value)}`}</title>
-            </rect>
+            <rect className={`bar grow-x ${r.tone || ''}`} style={{ '--i': i * 3 }} x={labelW} y={rowH / 2 - 10} width={Math.max(2, scale(r.value))} height={20} rx={2} data-tip={`${r.label}: ${fmt(r.value)}`} />
             <text className="val fade" style={{ '--i': i * 3 + 4 }} x={labelW + scale(r.value) + 8} y={rowH / 2 + 4}>{fmt(r.value)}</text>
           </g>
         ))}
@@ -111,9 +107,7 @@ export function Stack({ rows, ariaLabel }) {
                 x += w;
                 return (
                   <g key={p.key}>
-                    <rect className={`${p.cls} grow-x`} style={{ '--i': n++ }} x={at} y={rowH / 2 - 14} width={Math.max(0, w - 1)} height={28}>
-                      <title>{`${r.label}, ${p.key}: ${fmt(p.value)}%`}</title>
-                    </rect>
+                    <rect className={`${p.cls} grow-x`} style={{ '--i': n++ }} x={at} y={rowH / 2 - 14} width={Math.max(0, w - 1)} height={28} data-tip={`${r.label}\n${p.key}: ${typeof p.value === 'number' ? p.value.toFixed(1) : p.value}%`} />
                     {w > 44 && <text className={`seg-label fade ${p.dark ? "dark" : ""}`} x={at + w / 2} y={rowH / 2 + 4} textAnchor="middle">{`${typeof p.value === 'number' ? p.value.toFixed(1) : p.value}%`}</text>}
                   </g>
                 );
@@ -150,7 +144,8 @@ export function Lines({ periods, series, lead, height = 280, ariaLabel }) {
   const ordered = [...series.filter((s) => s.name !== lead), ...series.filter((s) => s.name === lead)];
   return (
     <div className="chart" ref={ref}>
-      <svg width={width} height={height} role="img" aria-label={ariaLabel} onPointerMove={pick} onPointerDown={pick} onPointerLeave={() => setAt(null)}>
+      <svg width={width} height={height} role="img" aria-label={ariaLabel} onPointerMove={pick} onPointerDown={pick} onPointerLeave={() => setAt(null)}
+        data-tip={at === null ? undefined : [periods[at], ...[...series].filter((s) => typeof s.values[at] === 'number').sort((a, b) => (a.name === lead ? -1 : b.name === lead ? 1 : b.values[at] - a.values[at])).map((s) => `${s.name}: ${dec1(s.values[at])}`)].join('\n')}>
         <g className="grid">{grid.map((g) => <line key={g} x1={pad.l} x2={width - pad.r} y1={y(g)} y2={y(g)} className={g === 0 ? 'zero' : ''} />)}</g>
         {grid.map((g) => <text key={g} className="axis" x={pad.l - 8} y={y(g) + 4} textAnchor="end">{fmt(g)}</text>)}
         {periods.map((p, i) => ((i % every === 0 && periods.length - 1 - i >= every) || i === periods.length - 1) && (
@@ -165,7 +160,7 @@ export function Lines({ periods, series, lead, height = 280, ariaLabel }) {
         ))}
       </svg>
       <p className="readout" aria-live="polite">
-        {at === null ? 'Point at the chart to read a period.' : `${periods[at]}: ${series.map((s) => `${s.name} ${fmt(s.values[at])}`).join(', ')}`}
+        {at === null ? 'Point at the chart to read a period.' : `${periods[at]}: ${series.map((s) => `${s.name} ${dec1(s.values[at])}`).join(', ')}`}
       </p>
     </div>
   );

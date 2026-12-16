@@ -9,9 +9,9 @@ export default function TheFix({ site }) {
   return (
     <>
       <PageHead title="The fix">
-        Three changes, one at a time, so you can see what each does to Corvale’s October score. The code fixes only two
-        things by itself: exact copies and approved code changes. Anything else stops the build for a person to decide.
+        Three changes, one at a time, and what each does to Corvale’s October score.
       </PageHead>
+      <p className="note">The code fixes only two things by itself: exact copies and approved code changes. Anything else stops the build for a person to decide.</p>
 
       <section className="panel" aria-labelledby="steps-title">
         <h2 id="steps-title">Corvale’s October NPS after each step</h2>

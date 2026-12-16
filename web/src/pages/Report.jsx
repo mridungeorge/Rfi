@@ -62,7 +62,7 @@ function Ranked({ rows, unit, focus }) {
         const w = isNum(r.v) ? (Math.abs(r.v) / span) * 100 : 0;
         const left = isNum(r.v) && r.v < 0 ? zero - w : zero;
         return (
-          <li key={r.name} className={r.name === focus ? 'me' : ''}>
+          <li key={r.name} className={r.name === focus ? 'me' : ''} data-tip={r.tip}>
             <span className="rk-name">{r.name}</span>
             <span className="rk-track">
               {lo < 0 && <span className="rk-zero" style={{ left: `${zero}%` }} />}
@@ -90,6 +90,8 @@ export default function Report({ site }) {
   const [basis, setBasis] = useState(init.basis === 'pooled' ? 'pooled' : 'single');
   const [sort, setSort] = useState({ key: init.sort || 'NPS', dir: init.dir === 'asc' ? 'asc' : 'desc' });
   const [asSent, setAsSent] = useState(false);
+  // On a phone the filters fold behind one button so the figures come first; on wider screens they stay open.
+  const [filtersOpen, setFiltersOpen] = useState(() => window.matchMedia('(min-width: 48rem)').matches);
 
   useEffect(() => {
     writeParams({ month: month === site.latest_month ? '' : month, banks: picked.length === brands.length ? '' : picked.join('|'), focus: focus === FOCUS ? '' : focus, measure: measure === 'NPS' ? '' : measure, basis: basis === 'single' ? '' : basis, sort: sort.key === 'NPS' ? '' : sort.key, dir: sort.dir === 'desc' ? '' : sort.dir });
@@ -97,6 +99,7 @@ export default function Report({ site }) {
 
   const r = site.report[month];
   const unit = MEASURES.find((m) => m.key === measure).unit;
+  const measureLabel = MEASURES.find((m) => m.key === measure).label;
   const showingAsSent = asSent && month === site.latest_month;
   const checks = showingAsSent ? site.as_sent_checks : r.checks;
   const ok = !showingAsSent && r.ok;
@@ -130,7 +133,7 @@ export default function Report({ site }) {
     const c = isNum(av) && isNum(bv) ? av - bv : String(av).localeCompare(String(bv));
     return sort.dir === 'asc' ? c : -c;
   }) : [];
-  const ranked = ok ? [...r.summary.filter((x) => picked.includes(x.Brand))].sort((a, b) => (isNum(b[measure]) ? b[measure] : -1e9) - (isNum(a[measure]) ? a[measure] : -1e9)).map((x) => ({ name: x.Brand, v: x[measure] })) : [];
+  const ranked = ok ? [...r.summary.filter((x) => picked.includes(x.Brand))].sort((a, b) => (isNum(b[measure]) ? b[measure] : -1e9) - (isNum(a[measure]) ? a[measure] : -1e9)).map((x) => ({ name: x.Brand, v: x[measure], tip: `${x.Brand}\n${MEASURES.find((m) => m.key === measure).label}, ${r.label}: ${show(x[measure], unit)}\nBase: ${fmt(x['Base (n)'])} people` })) : [];
   const warns = checks.filter((c) => c.status !== 'PASS');
   const passes = checks.filter((c) => c.status === 'PASS');
 
@@ -143,7 +146,6 @@ export default function Report({ site }) {
   };
   const sortBy = (key) => setSort((s) => ({ key, dir: s.key === key && s.dir === 'desc' ? 'asc' : 'desc' }));
   const reset = () => { setMonth(site.latest_month); setPicked(brands); setFocus(FOCUS); setMeasure('NPS'); setBasis('single'); setSort({ key: 'NPS', dir: 'desc' }); setAsSent(false); };
-  const measureLabel = MEASURES.find((m) => m.key === measure).label;
 
   return (
     <div className="report">
@@ -154,38 +156,47 @@ export default function Report({ site }) {
         </div>
         <div className="report-head-meta">
           <span className={`pill ${warns.some((c) => c.status === 'FAIL') ? 'bad' : 'ok'}`}>{passes.length} checks passed{warns.length ? `, ${warns.length} to read` : ''}</span>
-          <button type="button" className="btn pill-white" onClick={download} disabled={!ok}>Download table</button>
         </div>
       </header>
 
       <section className="filters" aria-label="Report filters">
-        <label className="filter">
-          <span className="filter-label">Month</span>
-          <select value={month} onChange={(e) => setMonth(e.target.value)}>
-            {[...months].reverse().map((m) => <option key={m} value={m}>{site.report[m].label}</option>)}
-          </select>
-        </label>
-        <label className="filter">
-          <span className="filter-label">Focus bank</span>
-          <select value={focus} onChange={(e) => { setFocus(e.target.value); if (!picked.includes(e.target.value)) setPicked(brands.filter((x) => picked.includes(x) || x === e.target.value)); }}>
-            {brands.map((b) => <option key={b}>{b}</option>)}
-          </select>
-        </label>
-        <Segmented label="Measure" value={measure} onChange={setMeasure} options={MEASURES.map((m) => ({ value: m.key, label: m.label }))} />
-        <Segmented label="Trend basis" value={useBasis} onChange={setBasis} options={[{ value: 'single', label: 'Single month' }, { value: 'pooled', label: 'Three months', disabled: !pooledOk }]} />
-        <div className="filter filter-banks">
-          <span className="filter-label" id="banks-label">Banks shown</span>
-          <div className="chips" role="group" aria-labelledby="banks-label">
-            {brands.map((b) => (
-              <button key={b} type="button" className="chip" aria-pressed={picked.includes(b)} onClick={() => toggle(b)}>{b}</button>
-            ))}
+        <button type="button" className="filters-toggle" aria-expanded={filtersOpen} aria-controls="filters-body" onClick={() => setFiltersOpen((o) => !o)}>
+          <span>Filters</span>
+          <span className="filters-summary">{r.label}, {measureLabel}, {picked.length === brands.length ? 'all banks' : `${picked.length} of ${brands.length} banks`}</span>
+        </button>
+        <div className="filters-body" id="filters-body" hidden={!filtersOpen}>
+          <div className="filter-row">
+            <label className="filter">
+              <span className="filter-label">Month</span>
+              <select value={month} onChange={(e) => setMonth(e.target.value)}>
+                {[...months].reverse().map((m) => <option key={m} value={m}>{site.report[m].label}</option>)}
+              </select>
+            </label>
+            <label className="filter">
+              <span className="filter-label">Focus bank</span>
+              <select value={focus} onChange={(e) => { setFocus(e.target.value); if (!picked.includes(e.target.value)) setPicked(brands.filter((x) => picked.includes(x) || x === e.target.value)); }}>
+                {brands.map((b) => <option key={b}>{b}</option>)}
+              </select>
+            </label>
+            <Segmented label="Measure" value={measure} onChange={setMeasure} options={MEASURES.map((m) => ({ value: m.key, label: m.label }))} />
+            <Segmented label="Trend basis" value={useBasis} onChange={setBasis} options={[{ value: 'single', label: 'Single month' }, { value: 'pooled', label: 'Three months', disabled: !pooledOk }]} />
           </div>
-        </div>
-        <div className="filter-end">
-          {month === site.latest_month && (
-            <label className="switch"><input type="checkbox" checked={asSent} onChange={(e) => setAsSent(e.target.checked)} />File as the supplier sent it</label>
-          )}
-          <button type="button" className="btn ghost" onClick={reset}>Reset filters</button>
+          <div className="filter-row">
+            <div className="filter filter-banks">
+              <span className="filter-label" id="banks-label">Banks shown</span>
+              <div className="chips" role="group" aria-labelledby="banks-label">
+                {brands.map((b) => (
+                  <button key={b} type="button" className="chip" aria-pressed={picked.includes(b)} onClick={() => toggle(b)}>{b}</button>
+                ))}
+              </div>
+            </div>
+            <div className="filter-end">
+              {month === site.latest_month && (
+                <label className="switch"><input type="checkbox" checked={asSent} onChange={(e) => setAsSent(e.target.checked)} />File as sent</label>
+              )}
+              <button type="button" className="btn ghost" onClick={reset}>Reset filters</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -197,12 +208,12 @@ export default function Report({ site }) {
 
       {ok && fr && (
         <dl className="kpis swap-in" key={`k-${month}-${focus}`} aria-label={`${focus}, ${r.label}`}>
-          <div className="kpi lead"><dt>{focus} NPS</dt><dd>{show(fr.NPS)}</dd><small>{isNum(fr['Change vs previous month']) ? `${signed(fr['Change vs previous month'])} on ${prev?.label ?? 'last month'}` : 'No earlier month'}</small></div>
-          <div className="kpi"><dt>Promoters</dt><dd>{show(fr['Promoters %'], '%')}</dd><small>{pr ? `${prev.label}: ${show(pr['Promoters %'], '%')}` : 'Scored 9 or 10'}</small></div>
-          <div className="kpi"><dt>Passives</dt><dd>{show(fr['Passives %'], '%')}</dd><small>{pr ? `${prev.label}: ${show(pr['Passives %'], '%')}` : 'Scored 7 or 8'}</small></div>
-          <div className="kpi"><dt>Detractors</dt><dd>{show(fr['Detractors %'], '%')}</dd><small>{pr ? `${prev.label}: ${show(pr['Detractors %'], '%')}` : 'Scored 0 to 6'}</small></div>
-          <div className="kpi"><dt>Satisfied</dt><dd>{show(fr['Satisfied %'], '%')}</dd><small>{pr ? `${prev.label}: ${show(pr['Satisfied %'], '%')}` : 'Scored 4 or 5 out of 5'}</small></div>
-          <div className="kpi"><dt>Base</dt><dd>{fmt(fr['Base (n)'])}</dd><small>{pr ? `${prev.label}: ${fmt(pr['Base (n)'])}` : 'People who gave a score'}</small></div>
+          <div className="kpi lead" tabIndex={0} data-tip={`NPS, ${focus}\n${r.label}: ${show(fr['NPS'])}${pr ? `\n${prev.label}: ${show(pr['NPS'])}` : ''}\nPromoters % minus detractors %`}><dt>{focus} NPS</dt><dd>{show(fr.NPS)}</dd><small>{isNum(fr['Change vs previous month']) ? `${signed(fr['Change vs previous month'])} on ${prev?.label ?? 'last month'}` : 'No earlier month'}</small></div>
+          <div className="kpi" tabIndex={0} data-tip={`Promoters, ${focus}\n${r.label}: ${show(fr['Promoters %'], '%')}${pr ? `\n${prev.label}: ${show(pr['Promoters %'], '%')}` : ''}\nScored 9 or 10`}><dt>Promoters</dt><dd>{show(fr['Promoters %'], '%')}</dd><small>{pr ? `${prev.label}: ${show(pr['Promoters %'], '%')}` : 'Scored 9 or 10'}</small></div>
+          <div className="kpi" tabIndex={0} data-tip={`Passives, ${focus}\n${r.label}: ${show(fr['Passives %'], '%')}${pr ? `\n${prev.label}: ${show(pr['Passives %'], '%')}` : ''}\nScored 7 or 8`}><dt>Passives</dt><dd>{show(fr['Passives %'], '%')}</dd><small>{pr ? `${prev.label}: ${show(pr['Passives %'], '%')}` : 'Scored 7 or 8'}</small></div>
+          <div className="kpi" tabIndex={0} data-tip={`Detractors, ${focus}\n${r.label}: ${show(fr['Detractors %'], '%')}${pr ? `\n${prev.label}: ${show(pr['Detractors %'], '%')}` : ''}\nScored 0 to 6`}><dt>Detractors</dt><dd>{show(fr['Detractors %'], '%')}</dd><small>{pr ? `${prev.label}: ${show(pr['Detractors %'], '%')}` : 'Scored 0 to 6'}</small></div>
+          <div className="kpi" tabIndex={0} data-tip={`Satisfied, ${focus}\n${r.label}: ${show(fr['Satisfied %'], '%')}${pr ? `\n${prev.label}: ${show(pr['Satisfied %'], '%')}` : ''}\nScored 4 or 5 out of 5`}><dt>Satisfied</dt><dd>{show(fr['Satisfied %'], '%')}</dd><small>{pr ? `${prev.label}: ${show(pr['Satisfied %'], '%')}` : 'Scored 4 or 5 out of 5'}</small></div>
+          <div className="kpi" tabIndex={0} data-tip={`Base, ${focus}\n${r.label}: ${fmt(fr['Base (n)'])} people${pr ? `\n${prev.label}: ${fmt(pr['Base (n)'])} people` : ''}\nPeople who gave a 0 to 10 score`}><dt>Base</dt><dd>{fmt(fr['Base (n)'])}</dd><small>{pr ? `${prev.label}: ${fmt(pr['Base (n)'])}` : 'People who gave a score'}</small></div>
         </dl>
       )}
 
@@ -232,7 +243,7 @@ export default function Report({ site }) {
             </div>
             <ol className="bases">
               {r.summary.filter((x) => picked.includes(x.Brand) && x.Brand !== 'Total market').map((x) => (
-                <li key={x.Brand} className={x.Brand === focus ? 'me' : ''}><span>{x.Brand}</span><b>{fmt(x['Base (n)'])}</b></li>
+                <li key={x.Brand} className={x.Brand === focus ? 'me' : ''} data-tip={`${x.Brand}\n${fmt(x['Base (n)'])} people gave a 0 to 10 score in ${r.label}${isNum(x['Base (n)']) && x['Base (n)'] < 50 ? '\nA small base: expect bigger swings' : ''}`}><span>{x.Brand}</span><b>{fmt(x['Base (n)'])}</b></li>
               ))}
             </ol>
           </section>
@@ -277,7 +288,7 @@ export default function Report({ site }) {
                   {tableRows.map((x) => (
                     <tr key={x.Brand} className={`${x.Brand === focus ? 'hl-focus' : ''} ${x.Brand === 'Total market' ? 'hl-grey' : ''}`}>
                       {COLS.map((c) => (
-                        <td key={c.key} className={c.key === 'Brand' ? 'left' : c.key === 'Change vs previous month' && isNum(x[c.key]) ? (x[c.key] < 0 ? 'neg' : 'pos') : ''}>
+                        <td key={c.key} data-tip={c.key === 'Brand' ? `${x.Brand}, ${r.label}\nNPS: ${show(x.NPS)}\nPromoters: ${show(x['Promoters %'], '%')}\nDetractors: ${show(x['Detractors %'], '%')}\nBase: ${fmt(x['Base (n)'])} people` : `${x.Brand}, ${r.label}\n${c.label}: ${c.key === 'Base (n)' ? fmt(x[c.key]) : c.key === 'Change vs previous month' ? (isNum(x[c.key]) ? signed(x[c.key]) : x[c.key]) : show(x[c.key])}`} className={c.key === 'Brand' ? 'left' : c.key === 'Change vs previous month' && isNum(x[c.key]) ? (x[c.key] < 0 ? 'neg' : 'pos') : ''}>
                           {c.key === 'Brand' ? x.Brand : c.key === 'Base (n)' ? fmt(x[c.key]) : c.key === 'Change vs previous month' ? (isNum(x[c.key]) ? signed(x[c.key]) : x[c.key]) : show(x[c.key])}
                         </td>
                       ))}

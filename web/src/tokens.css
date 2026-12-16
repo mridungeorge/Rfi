@@ -26,5 +26,5 @@
   --font-outlier: "JetBrains Mono", ui-monospace, monospace;
   --radius-card: 16px; --radius-pill: 999px; --radius-inner: 10px; --rule-hair: 1px;
   --shadow-card: 0 1px 2px rgb(0 13 50 / 6%), 0 16px 40px rgb(0 13 50 / 10%);
-  --tracking-display: -0.025em; --display-weight: 700;
+  --tracking-display: -0.025em; --display-weight: 600;
 }
