@@ -52,7 +52,7 @@ def tracker_chart(spec, raw, labels, key):
         brand = spec.get("brand") if spec.get("brand") in BRANDS else "Corvale Bank"
         h = report.history(raw, labels, key, True)
         d = h[h["Brand"] == brand]
-        chart = alt.Chart(d).mark_line(point=True, color=c.ACCENT, interpolate="monotone").encode(
+        chart = alt.Chart(d).mark_line(point=True, color=c.ACCENT, interpolate="linear").encode(
             x=alt.X("label:N", sort=list(d["label"]), title=None, axis=alt.Axis(labelAngle=-40)),
             y=alt.Y("NPS:Q", title="NPS"), tooltip=["label", alt.Tooltip("NPS:Q", format=".1f"), "Base (n)"]).properties(height=260)
         return chart, d[["label", "NPS", "Base (n)"]].rename(columns={"label": "Month"}), \

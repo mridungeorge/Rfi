@@ -115,6 +115,15 @@ HEADLINE = {
 }
 
 
+def within_words(r):
+    """How to say whether a move is within sampling, decided here from share_of_margin, not by the model."""
+    if not r["within_sampling"]:
+        return "no, larger than sampling alone explains"
+    if r["share_of_margin"] < 0.5:
+        return "yes, well within normal sampling variation: not evidence of a real rise or fall"
+    return "yes, within normal sampling variation, though not by much: not evidence of a real rise or fall"
+
+
 def tracker_facts(raw, labels, month=None, every_month=False):
     """Every figure the chat may quote about the tracker, each with the function that produced it.
 
@@ -142,8 +151,9 @@ def tracker_facts(raw, labels, month=None, every_month=False):
         out.append(fact(f"movement.{key}.margin", f"{b}: 95% sampling margin of that change (plus or minus); a change inside it can be sampling alone",
                         r["margin"], "tracker.story.movement"))
         out.append(fact(f"movement.{key}.within_sampling", f"{b}: is the September to October change within normal sampling variation?",
-                        "yes, within sampling variation: not evidence of a real rise or fall" if r["within_sampling"]
-                        else "no, larger than sampling alone explains", "tracker.story.movement"))
+                        within_words(r), "tracker.story.movement"))
+        out.append(fact(f"movement.{key}.share_of_margin", f"{b}: size of the change as a share of its margin "
+                        "(under 0.5 is well within; 0.5 to 1 is within, though not by much)", r["share_of_margin"], "tracker.story.movement"))
         out.append(fact(f"movement.{key}.bases", f"{b}: people asked, September and October 2026",
                         f"{r['sep_base']} and {r['oct_base']}", "tracker.story.movement"))
     od = story.old_definition(raw)
@@ -154,8 +164,9 @@ def tracker_facts(raw, labels, month=None, every_month=False):
     out.append(fact("old_definition.margin", "Corvale: 95% sampling margin (plus or minus) of that old-definition change",
                     od["margin"], "tracker.story.old_definition"))
     out.append(fact("old_definition.within_sampling", "Corvale: is the old-definition change within normal sampling variation?",
-                    "yes, within sampling variation: not evidence of a real rise or fall" if od["within_sampling"]
-                    else "no, larger than sampling alone explains", "tracker.story.old_definition"))
+                    within_words(od), "tracker.story.old_definition"))
+    out.append(fact("old_definition.share_of_margin", "Corvale: size of the old-definition change as a share of its margin "
+                    "(under 0.5 is well within; 0.5 to 1 is within, though not by much)", od["share_of_margin"], "tracker.story.old_definition"))
     out.append(fact("old_definition.sep_sent", "Corvale September 2026 NPS as sent to the client (old definition)",
                     od["sep_sent"], "tracker.story.old_definition"))
     for s in story.fix_steps(raw):

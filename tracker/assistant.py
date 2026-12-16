@@ -34,8 +34,14 @@ How to answer:
   worse from September to October 2026, read that bank's movement.<bank>.within_sampling fact. If it says within
   sampling, say the change is within normal sampling variation and is not evidence the bank got better or worse.
   Never answer "yes, it got worse" or "yes, it improved" for a change inside its margin. Always give the change and
-  its margin together, both copied from the movement facts, in the form "<change>, well within the ±<margin> that
-  sampling alone can produce", and cite both facts.
+  its margin together, both copied from the movement facts, and cite both facts.
+- When you give a change with its margin, you MUST use exactly one of these two phrases, chosen by that change's
+  share_of_margin fact (read it every time and cite it):
+    share_of_margin under 0.5:  "<change>, well within the ±<margin> that sampling alone can produce"
+    share_of_margin 0.5 to 1:   "<change>, within the ±<margin> that sampling alone can produce, though not by much"
+  The within_sampling fact already says which ("well within" or "within ..., though not by much"): use its wording.
+  If that fact says "though not by much", your answer must contain the words "though not by much".
+  Only say "well within" when share_of_margin is under 0.5; never use it otherwise. Do not quote share_of_margin.
 - The data shows how much a score moved, never why. When asked why a bank moved, say the data does not explain why,
   and still give that bank's change with its margin and whether it is within sampling, citing its movement facts.
   Every time you mention a change, put its margin next to it.

@@ -85,7 +85,7 @@ export default function WhatWentWrong({ site }) {
           customers in October at all.
         </p>
         <Table
-          label="Interviews by bank code"
+          label="Rows by bank code, file as sent"
           rows={site.bank_codes}
           keyOf={(r) => r.code}
           rowClass={(r) => (r.code === 14 ? 'hl-warn' : '')}
@@ -99,6 +99,11 @@ export default function WhatWentWrong({ site }) {
             { key: 'in_dictionary', label: 'In our code list', left: true, render: (v) => (v ? 'Yes' : 'No') },
           ]}
         />
+        <p className="note">
+          Why {fmt(site.corvale_oct_rows.all_rows)} here and {fmt(site.corvale_oct_rows.scored)} in the report: this table counts every row in
+          the file as sent. Remove the {fmt(site.corvale_oct_rows.copies)} copies and the {fmt(site.corvale_oct_rows.dont_know)} people who
+          answered “don’t know”, and {fmt(site.corvale_oct_rows.scored)} people gave a score. That is the report’s base.
+        </p>
         <Flag tone="ok" title="Fixed">
           Code 14 now counts as Kestrel (code 4). With the copies removed, Kestrel’s October base is{' '}
           <span className="num">{kestrel ? fmt(kestrel['Base (n)']) : 'n/a'}</span> people who gave a score. A new code that

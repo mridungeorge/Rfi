@@ -58,6 +58,7 @@ def main():
         september_sums=story.september_sums(raw),
         nps_compare=story.nps_compare(raw),
         movement=story.movement(raw),
+        corvale_oct_rows=story.corvale_oct_rows(raw),
         movement_month=str(story.OCT),   # the report month the movement margins belong to
         old_definition=story.old_definition(raw),
         fix_steps=story.fix_steps(raw),

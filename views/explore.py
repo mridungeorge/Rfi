@@ -163,7 +163,7 @@ def report(df, meta, issues):
                     t = profile.group_table(df, m, period, w, meta).sort_values("group")
                     y = "nps" if m in scales else "mean"
                     import altair as alt
-                    st.altair_chart(alt.Chart(t).mark_line(point=True, color=c.ACCENT, interpolate="monotone").encode(
+                    st.altair_chart(alt.Chart(t).mark_line(point=True, color=c.ACCENT, interpolate="linear").encode(
                         x=alt.X("group:N", title=period, sort=list(t["group"]), axis=alt.Axis(labelAngle=-40)),
                         y=alt.Y(f"{y}:Q", title=y.upper() if y == "nps" else "Average"),
                         tooltip=list(t.columns)).properties(height=280), width="stretch")

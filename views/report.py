@@ -72,7 +72,7 @@ def month_lines(hist, focus, month):
     base = alt.Chart(hist).encode(x=x)
     scale = alt.Scale(domain=BRANDS, range=[c.ACCENT, c.COOL, "#5f7a4f", "#7d5f8f", "#a0694a", c.INK2])
     colour = alt.Color("Brand:N", sort=BRANDS, title=None, legend=alt.Legend(orient="top", columns=3), scale=scale)
-    lines = base.mark_line(interpolate="monotone").encode(
+    lines = base.mark_line(interpolate="linear").encode(
         y=alt.Y("NPS:Q", title="NPS"), color=colour,
         opacity=alt.condition(pick, alt.value(1), alt.value(0.12)),
         strokeWidth=alt.condition(alt.datum.Brand == focus, alt.value(3), alt.value(1.5)),
@@ -94,7 +94,7 @@ def rolling(trend, focus):
     d["NPS"] = pd.to_numeric(d["NPS"], errors="coerce")
     d["focus"] = d["Brand"] == focus
     periods = list(trend.columns[1:])
-    return alt.Chart(d).mark_line(point=True, interpolate="monotone").encode(
+    return alt.Chart(d).mark_line(point=True, interpolate="linear").encode(
         x=alt.X("period:N", sort=periods, title=None, axis=alt.Axis(labelAngle=-40)),
         y=alt.Y("NPS:Q", title="NPS, three months pooled"),
         detail="Brand:N",

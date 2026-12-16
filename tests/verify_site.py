@@ -240,11 +240,13 @@ for row in SITE["movement"]:
     s, o = stats(sd), stats(od)
     chg, mar = o["nps"] - s["nps"], (nps_margin(sd) ** 2 + nps_margin(od) ** 2) ** 0.5
     for k, v in dict(sep_nps=r1(s["nps"]), oct_nps=r1(o["nps"]), change=r1(chg), margin=r1(mar),
-                     within_sampling=abs(chg) <= mar, sep_base=s["base"], oct_base=o["base"]).items():
+                     within_sampling=abs(chg) <= mar, sep_base=s["base"], oct_base=o["base"],
+                     share_of_margin=round(abs(chg) / mar, 2)).items():
         same(f"movement {row['brand']} {k}", row[k], v)
     for k, v in dict(change=r1(chg), margin=r1(mar), bases=f"{s['base']} and {o['base']}",
-                     within_sampling="yes, within sampling variation: not evidence of a real rise or fall" if abs(chg) <= mar
-                     else "no, larger than sampling alone explains").items():
+                     within_sampling="no, larger than sampling alone explains" if abs(chg) > mar else
+                     "yes, well within normal sampling variation: not evidence of a real rise or fall" if round(abs(chg) / mar, 2) < 0.5 else
+                     "yes, within normal sampling variation, though not by much: not evidence of a real rise or fall").items():
         lookup_extra = SITE["assistant"]["facts"]
         f = next(x for x in lookup_extra if x["id"] == f"movement.{row['brand'].lower().replace(' ', '_')}.{k}")
         same(f"chat fact {f['id']}", f["value"], v)
@@ -268,6 +270,19 @@ for k, v in dict(oct_old=r1(old_oct), sep_sent=sent13, change=r1(old_oct - sent1
     f = next(x for x in SITE["assistant"]["facts"] if x["id"] == f"old_definition.{k}")
     same(f"chat fact {f['id']}", f["value"], v)
 same("old_definition within_sampling", od["within_sampling"], abs(old_oct - sent13) <= omar)
+same("old_definition share_of_margin", od["share_of_margin"], round(abs(old_oct - sent13) / omar, 2))
+
+# ---- Corvale's October rows, from the bank-code table to the report base ----------------------
+cv = (raw["wave_month"] == 202610) & (raw["main_bank"] == 1)
+kept = raw[cv & ~raw.duplicated()]
+expect = dict(all_rows=int(cv.sum()), copies=int((cv & raw.duplicated()).sum()), after_copies=len(kept),
+              dont_know=int((kept["nps_rec"] == 99).sum()), scored=int(kept["nps_rec"].between(0, 10).sum()))
+for k, v in expect.items():
+    same(f"corvale_oct_rows {k}", SITE["corvale_oct_rows"][k], v)
+same("corvale_oct_rows all_rows = bank-code table", SITE["corvale_oct_rows"]["all_rows"],
+     next(b["oct"] for b in SITE["bank_codes"] if b["code"] == 1))
+same("corvale_oct_rows scored = report base", SITE["corvale_oct_rows"]["scored"],
+     next(r["Base (n)"] for r in SITE["report"]["202610"]["summary"] if r["Brand"] == "Corvale Bank"))
 
 # ---- the chat's fact list: each fact must equal the figure shown elsewhere -----------------------
 slug = lambda b: b.lower().replace(" ", "_")

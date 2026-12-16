@@ -60,7 +60,8 @@ def overview():
     st.subheader("What to tell the client")
     mv, od = s["movement"]["Corvale Bank"], s["old_definition"]
     # Whether a move is normal is read from the data (within_sampling), never assumed.
-    normal = lambda r: (f"That is normal month-to-month movement, well within the ±{r['margin']:.1f} that sampling alone can produce."
+    normal = lambda r: (f"That is normal month-to-month movement, {'well within' if r['share_of_margin'] < 0.5 else 'within'} "
+                        f"the ±{r['margin']:.1f} that sampling alone can produce{'' if r['share_of_margin'] < 0.5 else ', though not by much'}."
                         if r["within_sampling"] else
                         f"That is larger than sampling alone (±{r['margin']:.1f}) explains, so it needs an explanation before it goes out.")
     draft = ("The first draft double-counted some interviews after a supplier upload problem; we caught it before "
@@ -97,6 +98,10 @@ def wrong():
         st.write("Kestrel Mutual (code 4) became Kestrel Bank and arrived as code 14, which is not in the data "
                  "dictionary. The old process found no Kestrel customers in October.")
         st.dataframe(highlight(s["bank_codes"], lambda r: r["code"] == 14, c.ACCENT_SOFT), hide_index=True, width="stretch")
+        cr = s["corvale_oct_rows"]
+        st.caption(f"Why {cr['all_rows']} here and {cr['scored']} in the report: this table counts every row in the file as "
+                   f"sent. Remove the {cr['copies']} copies and the {cr['dont_know']} people who answered “don’t know”, and "
+                   f"{cr['scored']} people gave a score. That is the report’s base.")
 
     with st.container(border=True, key=c.card()):
         st.subheader("3. “Don’t know” was counted as unhappy")

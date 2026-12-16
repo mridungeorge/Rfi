@@ -13,7 +13,7 @@ def trend(corv):
     y = alt.Y("NPS:Q", title=None, axis=alt.Axis(tickCount=4))
     tip = [alt.Tooltip("label:N", title="Month"), alt.Tooltip("NPS:Q", format=".1f")]
     base = alt.Chart(corv).encode(x=x, y=y, tooltip=tip)
-    line = base.mark_line(color=c.ACCENT, strokeWidth=2.5)
+    line = base.mark_line(color=c.ACCENT, strokeWidth=2.5, interpolate="linear")
     last = alt.Chart(corv.tail(1)).encode(x=x, y=y)
     dot = last.mark_circle(size=90, color=c.ACCENT, opacity=1)
     text = last.mark_text(align="right", dx=-8, dy=20, fontSize=14, fontWeight=600, color=c.ACCENT_TEXT).encode(text=alt.Text("NPS:Q", format=".1f"))

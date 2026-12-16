@@ -90,6 +90,21 @@ def bank_codes(raw, labels):
     return rows
 
 
+def corvale_oct_rows(raw):
+    """From Corvale's October rows in the file as sent (the bank-code table) to the report's base, step by step."""
+    corv = (raw["wave_month"] == OCT) & (raw["main_bank"] == CORVALE)
+    all_rows = int(corv.sum())
+    copies = int((corv & raw.duplicated()).sum())
+    kept = raw[corv & ~raw.duplicated()]
+    dont_know = int((kept["nps_rec"] == 99).sum())
+    out = dict(all_rows=all_rows, copies=copies, after_copies=all_rows - copies, dont_know=dont_know,
+               scored=all_rows - copies - dont_know)
+    clean, _ = data.clean(raw)
+    base = metrics.summary(clean, OCT).set_index("Brand").loc["Corvale Bank", "Base (n)"]
+    assert out["scored"] == base, f"Corvale October rows do not reconcile: {out} against a report base of {base}"
+    return out
+
+
 # ---- problem 3: don't know --------------------------------------------------------------
 def september_breakdown(raw):
     s = raw[(raw["wave_month"] == SEP) & (raw["main_bank"] == CORVALE)]
@@ -170,7 +185,7 @@ def movement(raw):
         margin = (s["margin"] ** 2 + o["margin"] ** 2) ** 0.5
         out.append(dict(brand=brand, sep_nps=_r(s["nps"]), oct_nps=_r(o["nps"]), change=_r(change),
                         margin=_r(margin), within_sampling=bool(abs(change) <= margin),
-                        sep_base=s["base"], oct_base=o["base"]))
+                        share_of_margin=round(abs(change) / margin, 2), sep_base=s["base"], oct_base=o["base"]))
     return out
 
 
@@ -185,7 +200,7 @@ def old_definition(raw):
     # September's old figure, recalculated from the file, rounds to what was sent; its margin is the September half.
     margin = (old_margin(corv(SEP)) ** 2 + old_margin(corv(OCT)) ** 2) ** 0.5
     return dict(brand="Corvale Bank", oct_old=_r(oct_old), sep_sent=sent, change=_r(change), margin=_r(margin),
-                within_sampling=bool(abs(change) <= margin))
+                within_sampling=bool(abs(change) <= margin), share_of_margin=round(abs(change) / margin, 2))
 
 
 # ---- the fix, step by step --------------------------------------------------------------

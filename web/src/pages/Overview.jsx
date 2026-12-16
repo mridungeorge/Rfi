@@ -39,7 +39,7 @@ export default function Overview({ site }) {
   const od = site.old_definition;
   // Whether a move is normal is read from the data (within_sampling), never assumed.
   const normal = (r) => (r.within_sampling
-    ? <>That is normal month-to-month movement, well within the ±{dec1(r.margin)} that sampling alone can produce.</>
+    ? <>That is normal month-to-month movement, {r.share_of_margin < 0.5 ? 'well within' : 'within'} the ±{dec1(r.margin)} that sampling alone can produce{r.share_of_margin < 0.5 ? '' : ', though not by much'}.</>
     : <>That is larger than sampling alone (±{dec1(r.margin)}) explains, so it needs an explanation before it goes out.</>);
   const draft = <>The first draft double-counted some interviews after a supplier upload problem; we caught it before anything was sent.</>;
   // What each step was about, in plain words; the counts come from site.json.
