@@ -1,31 +1,31 @@
-# Grey page, white surfaces, one orange accent, system fonts.
+# RFI blue, matching the React site (web/src/tokens.css): pale blue page, white surfaces, navy ink, one electric blue; Raleway.
 [theme]
 base = "light"
-primaryColor = "#c44f00"            # orange deep enough for text and outlines; fills use #ff6900
-backgroundColor = "#f0f0f0"
-secondaryBackgroundColor = "#f7f7f6"
-textColor = "#282828"
-linkColor = "#c44f00"
-borderColor = "#e2e2e2"
+primaryColor = "#0035d4"            # RFI blue, the shade safe for text and outlines; fills use #003ffb
+backgroundColor = "#f7f9ff"
+secondaryBackgroundColor = "#eef2fc"
+textColor = "#000d32"
+linkColor = "#0035d4"
+borderColor = "#e1e6f3"
 showWidgetBorder = true
 baseRadius = "10px"
-redColor = "#c8372d"
-greenColor = "#4d8c35"
-orangeColor = "#c44f00"
-blueColor = "#3f6fa8"
-redBackgroundColor = "#fde7e3"
-greenBackgroundColor = "#e6f2df"
-orangeBackgroundColor = "#ffefe3"
-blueBackgroundColor = "#e6eef8"
-codeBackgroundColor = "#f7f7f6"
-font = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable', 'Segoe UI', Helvetica, Arial, sans-serif"
-headingFont = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Helvetica, Arial, sans-serif"
-headingFontWeights = [600, 500, 500, 500, 500, 500]
+redColor = "#c8293f"
+greenColor = "#0f7044"
+orangeColor = "#8a5a00"
+blueColor = "#0035d4"
+redBackgroundColor = "#fdecee"
+greenBackgroundColor = "#e7f5ee"
+orangeBackgroundColor = "#fff4dc"
+blueBackgroundColor = "#e6ecff"
+codeBackgroundColor = "#eef2fc"
+font = "Raleway:https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;800&display=swap"
+headingFont = "Raleway:https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;800&display=swap"
+headingFontWeights = [800, 600, 600, 600, 600, 600]
 codeFont = "ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace"
 metricValueFontWeight = 600
 
 [theme.sidebar]
-backgroundColor = "#f7f7f6"
+backgroundColor = "#ffffff"
 
 [server]
 headless = true

@@ -94,10 +94,14 @@ def call(key, msgs, models=None, timeout=30):
     raise RuntimeError(last)
 
 
-def ask(key, question, history, facts, charts, notes, dataset, models=None):
-    """One grounded answer: parsed, checked, and stamped with the model and the time taken."""
+def ask(key, question, history, facts, charts, notes, dataset, models=None, prompt_facts=None):
+    """One grounded answer: parsed, checked, and stamped with the model and the time taken.
+
+    prompt_facts: the facts found for this question (tracker.retrieval.select); the answer is still checked
+    against every fact, so a number is traced wherever it came from.
+    """
     t = time.time()
-    msgs = messages(question, history, facts, charts, notes, dataset)
+    msgs = messages(question, history, prompt_facts if prompt_facts is not None else facts, charts, notes, dataset)
     text, model = call(key, msgs, models)
     reply = grounding.parse_reply(text, {c["id"] for c in charts})
     if not reply.get("parsed"):  # cut off or not JSON: ask once more for a shorter, valid reply

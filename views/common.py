@@ -13,22 +13,23 @@ import streamlit as st
 
 from tracker import checks, config, data, metrics, pipeline, story, workbook
 
-# Neutral grey page, white surfaces, hairline borders; orange marks only the figure that matters.
-INK, INK2, MUTED, RULE, MARK, MARK2 = "#262626", "#4a4a4a", "#666666", "#e4e4e4", "#dcd8d4", "#b9b3ad"
-ACCENT, ACCENT_TEXT, COOL, OK, BAD = "#ff6900", "#c44f00", "#3f6fa8", "#4d8c35", "#c8372d"
-OK_SOFT, BAD_SOFT, ACCENT_SOFT, PAPER3 = "#e6f2df", "#fde7e3", "#ffe6d4", "#eeebe7"  # table row highlights
-NEUTRAL = "#e4e1de"  # the middle group in a stacked bar
-SUNK = "#f7f7f6"
-SANS = '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Segoe UI", Helvetica, Arial, sans-serif'
+# RFI blue, the same tokens as the React site (web/src/tokens.css): pale blue page, white surfaces, navy ink,
+# electric blue marks only the figure that matters.
+INK, INK2, MUTED, RULE, MARK, MARK2 = "#000d32", "#2b3558", "#5b6484", "#e1e6f3", "#c9d1e8", "#8f9ac0"
+ACCENT, ACCENT_TEXT, COOL, OK, BAD = "#003ffb", "#0035d4", "#0f766e", "#0f7044", "#c8293f"
+OK_SOFT, BAD_SOFT, ACCENT_SOFT, PAPER3 = "#e7f5ee", "#fdecee", "#e6ecff", "#eef2fc"  # table row highlights
+NEUTRAL = "#c9d1e8"  # the middle group in a stacked bar
+SUNK = "#eef2fc"
+SANS = 'Raleway, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'
 MONO = SANS  # figures are set in the text face with tabular digits
 
 CSS = f"""
 <style>
-/* hallmark · audit and fix (with unslop) · app screens · modern-minimal · theme: the project's own (grey page, white surfaces, one orange) · signature: the struck first-draft figure beside the corrected one */
+/* hallmark · audit and fix (with unslop) · app screens · modern-minimal · theme: RFI blue by request, matching the React site (pale blue page, white surfaces, navy ink, one electric blue) · signature: the struck first-draft figure beside the corrected one */
 /* critique: the first pass dressed a work tool as a landing page (glow buttons, peach washes, sparkle icons, a drawn chat box, three equal feature cards, hover lifts); this pass keeps the chrome quiet and lets the NPS line and the correction carry the page */
 :root {{
-  --page: #f0f0f0; --surface: #ffffff; --sunk: {SUNK}; --ink: {INK}; --ink-2: {INK2}; --muted: {MUTED};
-  --line: rgb(38 38 38 / 9%); --accent: {ACCENT}; --accent-ink: {ACCENT_TEXT}; --bad: {BAD};
+  --page: #f7f9ff; --surface: #ffffff; --sunk: {SUNK}; --ink: {INK}; --ink-2: {INK2}; --muted: {MUTED};
+  --line: rgb(0 13 50 / 9%); --accent: {ACCENT}; --accent-ink: {ACCENT_TEXT}; --bad: {BAD};
   --font: {SANS};
   --r-card: 16px; --r-inner: 12px; --r-control: 10px;
   --shadow: 0 1px 2px rgb(0 0 0 / 4%);
@@ -39,9 +40,9 @@ html, body, [data-testid="stApp"] {{ font-family: var(--font); -webkit-font-smoo
 [data-testid="stApp"] {{ background: var(--page); }}
 [data-testid="stMainBlockContainer"] {{ max-width: 1200px; padding-top: 64px; padding-bottom: 80px; }}
 
-h1 {{ font-weight: 600 !important; letter-spacing: -0.02em !important; font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem) !important;
+h1 {{ font-weight: 800 !important; letter-spacing: -0.02em !important; font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem) !important;
       line-height: 1.1 !important; color: var(--ink); overflow-wrap: break-word; min-width: 0; }}
-h2, h3 {{ font-weight: 500 !important; color: var(--ink); }}
+h2, h3 {{ font-weight: 600 !important; color: var(--ink); }}
 [data-testid="stCaptionContainer"] {{ color: var(--muted); }}
 
 [data-testid="stHeader"] {{ background: var(--page); border-bottom: 1px solid var(--line); }}

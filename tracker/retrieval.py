@@ -62,3 +62,147 @@ def fact_vectors(facts):
         return None
     vectors = embed([fact_text(f) for f in facts], key)
     return {"model": EMBED_MODEL, "dims": DIMS, "ids": [f["id"] for f in facts], "b64": quantise(vectors)}
+
+
+# ---- finding the facts one question needs (the same method as web/api/retrieve.js) -----------------
+import math
+import re
+import time
+
+RERANK_MODEL = "nvidia/nemotron-3.5-rerank-1b"
+RERANK_URL = f"https://ai.api.nvidia.com/v1/retrieval/{RERANK_MODEL}/reranking"
+EMBED_S, RERANK_S, POOL, KEEP = 2.5, 1.5, 48, 28
+MONTH_NAMES = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+               "november", "december"]
+BANK_WORDS = {"corvale_bank": ["corvale"], "northgate_bank": ["northgate"], "harbourline": ["harbourline", "harbour"],
+              "kestrel_mutual": ["kestrel"], "copperfield_bank": ["copperfield"],
+              "total_market": ["total market", "market", "overall", "all banks"]}
+COLUMN_WORDS = {"Satisfied %": ["satisf"], "Promoters %": ["promoter"], "Detractors %": ["detractor"],
+                "Passives %": ["passive"], "Base (n)": ["base", "sample", "how many people", "respondents"],
+                "Change vs previous month": ["change", "moved", "rise", "fall", "drop"]}
+STOP = set("the and what was were did does how why which for with this that its are is of in to an on at by it do me "
+           "tell about show".split())
+RANKING = re.compile(r"\b(best|worst|highest|lowest|most|least|top|bottom|rank|ranked|ranking|leader|lead|compare|versus|vs)\b")
+
+
+def _tokens(s):
+    return [t for t in re.sub(r"[^a-z0-9%]+", " ", str(s).lower()).split() if len(t) > 1 and t not in STOP]
+
+
+def entities(q, months, latest):
+    """The months, banks and measures a question names. 'Last month' gives both readings."""
+    s = q.lower()
+    found = []
+    for m in months:
+        name, y = MONTH_NAMES[m % 100 - 1], m // 100
+        if re.search(rf"\b({name}|{name[:3]})\w*[\s,'-]*({y}|'?{str(y)[2:]})\b", s):
+            found.append(m)
+    if not found:
+        for i, name in enumerate(MONTH_NAMES):
+            if re.search(rf"\b({name}|{name[:3]})\b", s):
+                m = next((x for x in reversed(months) if x % 100 == i + 1), None)
+                if m:
+                    found.append(m)
+    if re.search(r"\blast month\b|\bprevious month\b", s) and latest in months:
+        found += [latest] + ([months[months.index(latest) - 1]] if months.index(latest) else [])
+    if re.search(r"\bthis month\b|\blatest\b|\bnow\b|\bcurrent\b", s):
+        found.append(latest)
+    banks = [k for k, words in BANK_WORDS.items() if any(w in s for w in words)]
+    cols = [c for c, words in COLUMN_WORDS.items() if any(w in s for w in words)]
+    return {"months": list(dict.fromkeys(found)), "banks": banks, "cols": cols, "ranking": bool(RANKING.search(s))}
+
+
+def _bm25(docs, q):
+    qt, n = set(_tokens(q)), len(docs)
+    df = {}
+    for d in docs:
+        for t in set(d):
+            df[t] = df.get(t, 0) + 1
+    avg = sum(map(len, docs)) / max(n, 1)
+    out = []
+    for d in docs:
+        s = 0.0
+        for t in qt:
+            tf = sum(1 for x in d if x == t or (len(t) > 4 and x.startswith(t[:-1])))
+            if tf:
+                idf = math.log(1 + (n - df.get(t, 0) + 0.5) / (df.get(t, 0) + 0.5))
+                s += idf * (tf * 2.2) / (tf + 1.2 * (0.25 + 0.75 * len(d) / avg))
+        out.append(s)
+    return out
+
+
+def load_vectors(path=None):
+    """The vectors export_site.py wrote for the bundled file's facts, or None."""
+    path = path or config.ROOT / "web" / "public" / "data" / "fact_vectors.json"
+    if not path.exists():
+        return None
+    v = json.loads(path.read_text())
+    raw = base64.b64decode(v["b64"])
+    d = v["dims"]
+    rows = {fid: [b - 256 if b > 127 else b for b in raw[i * d:(i + 1) * d]] for i, fid in enumerate(v["ids"])}
+    return {"model": v["model"], "dims": d, "rows": rows}
+
+
+def _post(url, body, key, timeout):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={
+        "Authorization": f"Bearer {key}", "Content-Type": "application/json", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.load(r)
+
+
+def select(question, history, facts, months, latest, vectors=None, key=None):
+    """The facts to send for this question: hybrid search, reranked, plus everything the question names."""
+    t0 = time.time()
+    query = " \n ".join(list(history)[-1:] + [question])
+    ent = entities(query, months, latest)
+    by_id = {f["id"]: f for f in facts}
+    texts = [fact_text(f) for f in facts]
+    kw = _bm25([_tokens(f"{re.sub(r'[._]', ' ', f['id'])} {t}") for f, t in zip(facts, texts)], query)
+    sem = None
+    if vectors and key:
+        try:
+            q = _post(EMBED_URL, {"model": vectors["model"], "input": [query], "input_type": "query",
+                                  "encoding_format": "float", "dimensions": vectors["dims"]}, key, EMBED_S)["data"][0]["embedding"]
+            n = math.sqrt(sum(x * x for x in q)) or 1.0
+            sem = [sum(a * b for a, b in zip(vectors["rows"][f["id"]], q)) / n / 127 if f["id"] in vectors["rows"] else -1
+                   for f in facts]
+        except Exception:
+            sem = None  # slow or down: keyword search alone
+
+    def ranks(scores):
+        order = sorted((i for i, s in enumerate(scores) if s > 0), key=lambda i: -scores[i])
+        return {i: k for k, i in enumerate(order)}
+    kr, sr = ranks(kw), ranks(sem) if sem else {}
+    fused = [(1 / (60 + kr[i]) if i in kr else 0) + (1 / (60 + sr[i]) if i in sr else 0) for i in range(len(facts))]
+    for i, f in enumerate(facts):
+        m = re.match(r"^m(\d{6})\.([a-z_]+)\.(.+)$", f["id"])
+        if m:
+            fused[i] += (0.01 if int(m[1]) in ent["months"] else 0) + (0.01 if m[2] in ent["banks"] else 0) \
+                + (0.005 if m[3] in ent["cols"] else 0)
+    pool = sorted((i for i, s in enumerate(fused) if s > 0), key=lambda i: -fused[i])[:POOL]
+    chosen, reranked = pool[:KEEP], False
+    if key and len(pool) > KEEP:
+        try:
+            out = _post(RERANK_URL, {"model": RERANK_MODEL, "query": {"text": query},
+                                     "passages": [{"text": texts[i]} for i in pool], "truncate": "END"}, key, RERANK_S)
+            chosen, reranked = [pool[r["index"]] for r in out["rankings"][:KEEP]], True
+        except Exception:
+            pass  # keep the fused order
+
+    ids = {facts[i]["id"] for i in chosen}
+    ids |= {f["id"] for f in facts if re.match(r"^(definition|coverage|headline)\.", f["id"])}
+    named = ent["months"] or ([latest] if ent["banks"] or ent["cols"] or ent["ranking"] else [])
+    for m in named:
+        for b in BANK_WORDS:
+            if f"m{m}.{b}.NPS" in by_id:
+                ids.add(f"m{m}.{b}.NPS")
+            if b in ent["banks"]:
+                ids |= {f["id"] for f in facts if f["id"].startswith(f"m{m}.{b}.")}
+            ids |= {f"m{m}.{b}.{c}" for c in ent["cols"] if f"m{m}.{b}.{c}" in by_id}
+        ids |= {f["id"] for f in facts if f["id"].startswith(f"m{m}.check.") or f["id"] == f"m{m}.status"}
+        if ent["ranking"]:
+            ids |= {f"m{m}.ranking.{c}" for c in (ent["cols"] or ["NPS"]) if f"m{m}.ranking.{c}" in by_id}
+    if ent["banks"] and not ent["months"]:
+        ids |= {f"m{m}.{b}.NPS" for b in ent["banks"] for m in months if f"m{m}.{b}.NPS" in by_id}
+    return {"facts": [f for f in facts if f["id"] in ids], "entities": ent, "semantic": sem is not None,
+            "reranked": reranked, "seconds": round(time.time() - t0, 2)}

@@ -8,7 +8,7 @@ import time
 import pandas as pd
 import streamlit as st
 
-from tracker import assistant, grounding, profile
+from tracker import assistant, grounding, profile, retrieval
 from views import chartkit, explore, memory
 from views import common as c
 
@@ -23,9 +23,16 @@ STARTERS = {
 
 @st.cache_data(show_spinner="Gathering the figures the assistant may use")
 def tracker_facts(_raw, _labels, key):
+    # Every month in full, with rankings; the search below sends only what each question needs.
     if key == "bundled":
-        return grounding.tracker_facts(_raw, _labels)
-    return grounding.month_facts(_raw, _labels)  # an uploaded supplier file: its own reports only
+        return grounding.tracker_facts(_raw, _labels, every_month=True)
+    return grounding.month_facts(_raw, _labels, every_month=True)  # an uploaded supplier file: its own reports only
+
+
+@st.cache_resource
+def fact_vectors():
+    """Vectors exported with the site; they describe the bundled file's facts only."""
+    return retrieval.load_vectors()
 
 
 def _key():
@@ -193,7 +200,15 @@ def page():
     with st.chat_message("assistant", avatar=":material/insights:"):
         with st.status("Reading the figures and checking every number", expanded=False):
             try:
-                reply = assistant.ask(key, question, history, facts, charts, notes, label, _models())
+                sent = facts
+                if ctx[0] == "tracker":  # search the tracker's facts; an uploaded file's few facts all go
+                    raw, labels, src = ctx[1]
+                    months = sorted(int(m) for m in raw["wave_month"].dropna().unique())
+                    earlier = [m["content"] for m in history if m["role"] == "user"]
+                    found = retrieval.select(question, earlier, facts, months, months[-1],
+                                             fact_vectors() if src == "bundled" else None, key)
+                    sent = found["facts"]
+                reply = assistant.ask(key, question, history, facts, charts, notes, label, _models(), prompt_facts=sent)
             except Exception as e:
                 reply = None
                 err = str(e)
