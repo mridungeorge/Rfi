@@ -109,7 +109,7 @@ def side_by_side(a, b, la, lb, focus):
     d = pd.concat([a[["Brand", "NPS"]].assign(month=la), b[["Brand", "NPS"]].assign(month=lb)])
     d["NPS"] = pd.to_numeric(d["NPS"], errors="coerce")
     y = alt.Y("Brand:N", sort=BRANDS, title=None, axis=alt.Axis(labelLimit=160))
-    link = alt.Chart(d).mark_line(color=c.MARK, strokeWidth=3).encode(y=y, x="NPS:Q", detail="Brand:N")
+    link = alt.Chart(d).mark_line(color=c.MARK, strokeWidth=3, interpolate="linear").encode(y=y, x="NPS:Q", detail="Brand:N")
     dots = alt.Chart(d).mark_circle(size=140, opacity=1).encode(
         y=y, x=alt.X("NPS:Q", title="NPS"),
         color=alt.Color("month:N", sort=[lb, la], title=None, legend=alt.Legend(orient="top"),
