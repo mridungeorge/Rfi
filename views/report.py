@@ -36,14 +36,14 @@ def nps_by_bank(summary, focus):
     d = summary.assign(NPS=pd.to_numeric(summary["NPS"], errors="coerce"), focus=summary["Brand"] == focus)
     base = alt.Chart(d).encode(
         y=alt.Y("Brand:N", sort=BRANDS, title=None, axis=alt.Axis(labelLimit=160)),
-        x=alt.X("NPS:Q", title="NPS", scale=alt.Scale(zero=True)),
+        x=alt.X("NPS:Q", title=None, scale=alt.Scale(zero=True)),
         tooltip=[alt.Tooltip("Brand:N"), alt.Tooltip("NPS:Q", format=".1f"), alt.Tooltip("Base (n):Q", title="Base")],
     )
-    bars = base.mark_bar(height=22, cornerRadiusEnd=3).encode(
+    bars = base.mark_bar(height=20, cornerRadiusEnd=3).encode(
         color=alt.condition("datum.focus", alt.value(c.ACCENT), alt.value(c.MARK)))
     labels = base.mark_text(align="left", dx=6, font=c.SANS, fontSize=13, fontWeight=600).encode(
         text=alt.Text("NPS:Q", format=".1f"), color=alt.condition("datum.focus", alt.value(c.INK), alt.value(c.MUTED)))
-    return (bars + labels).properties(height=260)
+    return (bars + labels).properties(height=alt.Step(36))
 
 
 def make_up(summary, focus):
@@ -55,12 +55,12 @@ def make_up(summary, focus):
     return alt.Chart(d).mark_bar(height=20).encode(
         y=alt.Y("Brand:N", sort=BRANDS, title=None, axis=alt.Axis(labelLimit=160)),
         x=alt.X("pct:Q", stack="normalize", title=None, axis=alt.Axis(format="%")),
-        color=alt.Color("group:N", sort=PARTS, title=None, legend=alt.Legend(orient="top", labelExpr="replace(datum.label, ' %', '')"),
+        color=alt.Color("group:N", sort=PARTS, title=None, legend=alt.Legend(orient="bottom", labelExpr="replace(datum.label, ' %', '')"),
                         scale=alt.Scale(domain=PARTS, range=[c.OK, c.NEUTRAL, c.BAD])),
         opacity=alt.condition("datum.focus", alt.value(1), alt.value(0.55)),
         order="order:Q",
         tooltip=["Brand:N", "group:N", alt.Tooltip("pct:Q", format=".1f", title="%")],
-    ).properties(height=260)
+    ).properties(height=alt.Step(36))
 
 
 def month_lines(hist, focus, month):
@@ -149,7 +149,7 @@ def page():
     label = c.month_name(month)
 
     with st.container(border=True, key=c.card()):
-        st.subheader("Checks")
+        st.markdown("**Checks**")
         ok = c.show_checks(result.checks, label)
 
     if not ok:
@@ -162,23 +162,23 @@ def page():
     s = result.summary
     row = s[s["Brand"] == focus].iloc[0]
     st.subheader(f"{focus}, {label}")
-    with st.container(horizontal=True, gap="small", wrap=True):
+    with st.container(horizontal=True, gap="small", wrap=True, key="stats_report"):
         change = _num(row["Change vs previous month"])
         st.metric("NPS", row["NPS"] if isinstance(row["NPS"], str) else f"{row['NPS']:.1f}",
                   delta=None if change is None else f"{change:+.1f}",
-                  border=True, width=180, help="Promoters % minus detractors %, among people who gave a 0 to 10 score. The small figure is the change on last month.")
-        st.metric("Promoters", f"{row['Promoters %']:.1f}%" if _num(row["Promoters %"]) is not None else row["Promoters %"], border=True, width=180)
+                  border=True, help="Promoters % minus detractors %, among people who gave a 0 to 10 score. The small figure is the change on last month.")
+        st.metric("Promoters", f"{row['Promoters %']:.1f}%" if _num(row["Promoters %"]) is not None else row["Promoters %"], border=True)
         st.metric("Detractors", f"{row['Detractors %']:.1f}%" if _num(row["Detractors %"]) is not None else row["Detractors %"],
-                  border=True, width=180)
+                  border=True)
         st.metric("Satisfied", f"{row['Satisfied %']:.1f}%" if _num(row["Satisfied %"]) is not None else row["Satisfied %"],
-                  border=True, width=180, help="Scored 4 or 5 out of 5.")
-        st.metric("Base", f"{int(row['Base (n)']):,}", border=True, width=180, help="People who gave a 0 to 10 score.")
+                  border=True, help="Scored 4 or 5 out of 5.")
+        st.metric("Base", f"{int(row['Base (n)']):,}", border=True, help="People who gave a 0 to 10 score.")
 
-    left, right = st.columns(2, gap="large")
-    with left.container(border=True, key=c.card()):
+    left, right = st.columns(2, gap="small")
+    with left.container(border=True, key=c.card(), height="stretch"):
         st.markdown("**NPS by bank**")
         st.altair_chart(nps_by_bank(s, focus), width="stretch")
-    with right.container(border=True, key=c.card()):
+    with right.container(border=True, key=c.card(), height="stretch"):
         st.markdown("**What each score is made of**")
         st.altair_chart(make_up(s, focus), width="stretch")
 

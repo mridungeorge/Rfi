@@ -16,7 +16,7 @@ def trend(corv):
     line = base.mark_line(color=c.ACCENT, strokeWidth=2.5)
     last = alt.Chart(corv.tail(1)).encode(x=x, y=y)
     dot = last.mark_circle(size=90, color=c.ACCENT, opacity=1)
-    text = last.mark_text(align="right", dx=-10, dy=-14, fontSize=14, fontWeight=600, color=c.ACCENT_TEXT).encode(text=alt.Text("NPS:Q", format=".1f"))
+    text = last.mark_text(align="right", dx=-8, dy=20, fontSize=14, fontWeight=600, color=c.ACCENT_TEXT).encode(text=alt.Text("NPS:Q", format=".1f"))
     return (line + dot + text).properties(height=280)
 
 
@@ -34,17 +34,17 @@ def page():
             st.switch_page(pages["report"])
         st.page_link(pages["ask"], label="Ask the data", icon=":material/chat:")
 
-    left, right = st.columns([3, 2], gap="medium")
-    with left.container(border=True, key=c.card()):
+    left, right = st.columns([3, 2], gap="small")
+    with left.container(border=True, key=c.card(), height="stretch"):
         st.markdown("**Corvale Bank NPS by month**")
         st.altair_chart(trend(corv), width="stretch")
-    with right.container(border=True, key=c.card()):
+    with right.container(border=True, key=c.card(), height="stretch"):
         st.html(f"""<div class="fix-label">October 2026, corrected</div>
           <div class="fix-draft">First draft <s>{h['corvale_draft']:.1f}</s></div>
           <div class="fix-big">{h['corvale_correct']:.1f}</div>
-          <dl class="facts">
-            <div><dt>Duplicate interviews removed</dt><dd>{h['duplicates']}</dd></div>
-            <div><dt>Kestrel rows recovered</dt><dd>{h['kestrel_new_code']}</dd></div>
-            <div><dt>Change on September</dt><dd>{explain.signed(h['corvale_change'])}</dd></div>
-          </dl>""")
+          <div class="facts">
+            <div><span>Duplicate interviews removed</span><b>{h['duplicates']}</b></div>
+            <div><span>Kestrel rows recovered</span><b>{h['kestrel_new_code']}</b></div>
+            <div><span>Change on September</span><b>{explain.signed(h['corvale_change'])}</b></div>
+          </div>""")
         st.page_link(pages["overview"], label="What went wrong", icon=":material/arrow_forward:")

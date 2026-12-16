@@ -52,7 +52,12 @@ h2, h3 {{ font-weight: 500 !important; color: var(--ink); }}
   background: var(--surface); border: 1px solid var(--line) !important; border-radius: var(--r-card); box-shadow: var(--shadow);
 }}
 [class*="st-key-card_"] {{ padding: 20px 24px; }}
-[data-testid="stMetric"] {{ border-radius: var(--r-inner); padding: 16px 20px; }}
+[data-testid="stMetric"] {{ border-radius: var(--r-inner); padding: 16px 20px; min-height: 112px; box-sizing: border-box; }}
+/* stat rows: equal tiles that share the row and wrap two to a line on a phone */
+[class*="st-key-stats_"] > div {{ flex: 1 1 150px !important; min-width: 150px; max-width: none !important; width: auto !important; }}
+.st-key-stats_report [data-testid="stMetric"] {{ min-height: 152px; }}  /* room for the change figure, so all five match */
+/* a figure inside a card is set flat: no box inside a box */
+[class*="st-key-card_"] [data-testid="stMetric"] {{ background: none; border: 0 !important; box-shadow: none; padding: 0; min-height: 0; }}
 [data-testid="stMetricLabel"] {{ color: var(--muted); }}
 [data-testid="stMetricValue"] {{ font-size: 1.875rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }}
 [data-testid="stChatMessage"] {{ padding: 16px 20px; }}
@@ -67,7 +72,10 @@ h2, h3 {{ font-weight: 500 !important; color: var(--ink); }}
 .stButton button:active, .stDownloadButton button:active {{ transform: scale(0.98); }}
 [data-testid="stBaseButton-secondary"] {{ background: var(--surface); border: 1px solid var(--line); }}
 [data-testid="stBaseButton-secondary"]:hover {{ background: var(--sunk); border-color: var(--line); color: var(--ink); }}
-[data-testid="stPageLink"] a:hover {{ background: var(--surface); }}
+[data-testid="stPageLink"] a {{ padding-left: 0; padding-right: 0; }}
+[data-testid="stPageLink"] a:hover {{ background: none; color: var(--accent-ink); }}
+/* centre the sample button on the upload box beside it */
+.st-key-sample {{ margin-bottom: 14px; }}
 :focus-visible {{ outline: 2px solid var(--accent-ink); outline-offset: 2px; transition: none; }}
 
 /* one entrance: the page fades up once */
@@ -77,15 +85,15 @@ h2, h3 {{ font-weight: 500 !important; color: var(--ink); }}
 @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; transition: none !important; }} }}
 
 /* home */
-.lead {{ color: var(--muted); font-size: 1.125rem; line-height: 1.5; max-width: 56ch; margin: 0; }}
+.lead {{ color: var(--ink); font-size: 1rem; line-height: 1.6; max-width: 72ch; margin: 0; text-wrap: pretty; }}
 .fix-label {{ color: var(--muted); font-size: 0.875rem; }}
 .fix-draft {{ color: var(--muted); font-size: 1rem; margin-top: 12px; }}
 .fix-draft s {{ text-decoration-color: var(--bad); text-decoration-thickness: 2px; font-variant-numeric: tabular-nums; margin-left: 4px; }}
 .fix-big {{ font-size: 4rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: var(--accent-ink); font-variant-numeric: tabular-nums; margin: 4px 0 20px; }}
-.facts, .facts div, .facts dt {{ margin: 0; padding-left: 0; }}
+.facts {{ margin: 0; }}
 .facts div {{ display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 0.9375rem; }}
-.facts dt {{ color: var(--ink-2); }}
-.facts dd {{ margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); }}
+.facts span {{ color: var(--ink-2); }}
+.facts b {{ font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); }}
 
 /* overview: the reading */
 .reading {{ display: grid; gap: 8px; }}
@@ -93,7 +101,12 @@ h2, h3 {{ font-weight: 500 !important; color: var(--ink); }}
 .reading-struck s {{ text-decoration-color: var(--bad); text-decoration-thickness: 2px; margin-left: 8px; font-variant-numeric: tabular-nums; }}
 .reading-big {{ font-size: clamp(4rem, 12vw, 7rem); font-weight: 600; letter-spacing: -0.04em; line-height: 0.95; color: var(--accent-ink); font-variant-numeric: tabular-nums; }}
 .reading-label {{ color: var(--muted); font-size: 0.9375rem; }}
-.trail-num {{ font-size: 1.75rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }}
+.ledger {{ margin: 0; }}
+.ledger div {{ display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }}
+.ledger div:first-child {{ border-top: 0; padding-top: 0; }}
+.ledger div:last-child {{ padding-bottom: 0; }}
+.ledger span {{ font-weight: 500; color: var(--ink); }}
+.trail-num {{ font-size: 1.5rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }}
 .trail-num.bad {{ color: var(--bad); }} .trail-num.ok {{ color: {OK}; }}
 .say {{ background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 24px 28px; font-size: 1.125rem; line-height: 1.55; }}
 </style>

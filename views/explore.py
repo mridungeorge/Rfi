@@ -37,7 +37,7 @@ def page():
     with st.container(horizontal=True, vertical_alignment="bottom", gap="small", wrap=True):
         up = st.file_uploader("SPSS (.sav), CSV or Excel file", type=["sav", "csv", "xlsx"], width=480,
                               help="Up to 50 MB. The file stays in this session only and is never stored.")
-        sample = st.button("Try it with the tracker’s own file", icon=":material/science:")
+        sample = st.button("Try it with the tracker’s own file", icon=":material/science:", key="sample")
     if up is not None:
         content, name = up.getvalue(), up.name
     elif sample or (current() and current()["name"] == config.DATA_FILE.name):
@@ -55,11 +55,11 @@ def page():
     f = current()
 
     high = sum(i["severity"] == "high" for i in issues)
-    with st.container(horizontal=True, gap="small", wrap=True):
-        st.metric("Rows", f"{len(df):,}", border=True, width=200)
-        st.metric("Columns", f"{len(df.columns):,}", border=True, width=200)
-        st.metric("Problems found", f"{len(issues):,}", border=True, width=200)
-        st.metric("Need attention", f"{high:,}", border=True, width=200)
+    with st.container(horizontal=True, gap="small", wrap=True, key="stats_file"):
+        st.metric("Rows", f"{len(df):,}", border=True)
+        st.metric("Columns", f"{len(df.columns):,}", border=True)
+        st.metric("Problems found", f"{len(issues):,}", border=True)
+        st.metric("Need attention", f"{high:,}", border=True)
 
     st.subheader("What we found")
     if not issues:
@@ -80,10 +80,10 @@ def page():
 
     clean, log = _cleaned(f)
     st.subheader("What the fixes changed")
-    with st.container(horizontal=True, gap="small", wrap=True):
-        st.metric("Rows before", f"{len(df):,}", border=True, width=200)
-        st.metric("Rows after", f"{len(clean):,}", border=True, width=200)
-        st.metric("Values changed", f"{sum(e['rows_changed'] for e in log):,}", border=True, width=200)
+    with st.container(horizontal=True, gap="small", wrap=True, key="stats_clean"):
+        st.metric("Rows before", f"{len(df):,}", border=True)
+        st.metric("Rows after", f"{len(clean):,}", border=True)
+        st.metric("Values changed", f"{sum(e['rows_changed'] for e in log):,}", border=True)
     if log:
         st.dataframe(pd.DataFrame(log).rename(columns={"fix": "Fix", "what": "What changed", "rows_changed": "Rows changed"}),
                      hide_index=True, width="stretch")
@@ -132,10 +132,10 @@ def report(df, meta, issues):
                 group = b.selectbox("Split by", [g for g in cats if g != col] or [None])
                 n = profile.nps(df[col], df[w] if w else None)
                 with st.container(horizontal=True, gap="small", wrap=True):
-                    st.metric("NPS", n["nps"], border=True, width=200, help="% scoring 9 or 10 minus % scoring 0 to 6.")
-                    st.metric("Promoters", f"{n['promoters']}%", border=True, width=200)
-                    st.metric("Detractors", f"{n['detractors']}%", border=True, width=200)
-                    st.metric("Base", f"{n['base']:,}", border=True, width=200, help="People who gave a 0 to 10 score.")
+                    st.metric("NPS", n["nps"], border=True, help="% scoring 9 or 10 minus % scoring 0 to 6.")
+                    st.metric("Promoters", f"{n['promoters']}%", border=True)
+                    st.metric("Detractors", f"{n['detractors']}%", border=True)
+                    st.metric("Base", f"{n['base']:,}", border=True, help="People who gave a 0 to 10 score.")
                 if group:
                     out = chartkit.file_chart({"id": "nps_by_group", "column": col, "group": group}, df, meta, issues)
                     if out:

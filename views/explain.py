@@ -34,7 +34,7 @@ def overview():
              "pulled Corvale down. Fixed, October is close to September.")
 
     with st.container(border=True, key=c.card()):
-        left, right = st.columns([3, 2], gap="large")
+        left, right = st.columns([3, 2], gap="medium")
         with left:
             st.html(f"""<div class="reading">
               <div class="reading-struck">First draft <s>{h['corvale_draft']:.1f}</s></div>
@@ -50,13 +50,12 @@ def overview():
     st.subheader("How 4.8 became 18.8")
     steps = s["fix_steps"]
     last = steps["step"].max()
-    for r in steps.itertuples():
-        a, b = st.columns([5, 1], vertical_alignment="center")
-        a.markdown(f"**{'The file as the supplier sent it' if r.step == 0 else r.what}**")
-        tone = "bad" if r.step == 0 else "ok" if r.step == last else ""
-        b.html(f'<div class="trail-num {tone}">{r.corvale_nps:.1f}</div>')
-        if r.step != last:
-            st.divider()
+    rows = "".join(
+        f'<div><span>{"The file as the supplier sent it" if r.step == 0 else r.what}</span>'
+        f'<b class="trail-num {"bad" if r.step == 0 else "ok" if r.step == last else ""}">{r.corvale_nps:.1f}</b></div>'
+        for r in steps.itertuples())
+    with st.container(border=True, key=c.card()):
+        st.html(f'<div class="ledger">{rows}</div>')
 
     st.subheader("What to tell the client")
     st.html(f"""<div class="say">“Corvale’s NPS for October is {h['corvale_correct']:.1f},
