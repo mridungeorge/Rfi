@@ -253,6 +253,23 @@ for row in SITE["movement"]:
 
 ws_sent = openpyxl.load_workbook(ROOT / "inputs/Corvale NPS Tracker - Sep 2026 (sent to client).xlsx", data_only=True)["Summary"]
 sent13 = next(ws_sent.cell(r, 6).value for r in range(5, 11) if ws_sent.cell(r, 1).value == "Corvale Bank")
+# ---- every month against the month before (the report's change colouring) -----------------------
+all_months = sorted(int(m) for m in clean["wave_month"].unique())
+for m in all_months:
+    prev = m - 1 if m % 100 > 1 else m - 89
+    if prev not in all_months:
+        assert str(m) not in SITE["movement_by_month"], f"margins for {m} with no month before it"
+        continue
+    shown = {r["brand"]: r for r in SITE["movement_by_month"][str(m)]}
+    for brand, code in BRANDS:
+        pd_, md = bank(month(clean, prev), code), bank(month(clean, m), code)
+        s, o = stats(pd_), stats(md)
+        chg, mar = o["nps"] - s["nps"], (nps_margin(pd_) ** 2 + nps_margin(md) ** 2) ** 0.5
+        for k, v in dict(prev_nps=r1(s["nps"]), nps=r1(o["nps"]), change=r1(chg), margin=r1(mar),
+                         within_sampling=abs(chg) <= mar, prev_base=s["base"], base=o["base"]).items():
+            same(f"movement {m} {brand} {k}", shown[brand][k], v)
+
+
 def old_margin(d):
     """Old method: everyone counts; 9-10 is +100, 7-8 is 0, anything else (don't know too) is -100."""
     w, s = d["weight"], d["nps_rec"]

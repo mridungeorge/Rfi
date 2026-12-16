@@ -1,5 +1,6 @@
-"""Read the SPSS file and clean it. No figures are calculated here."""
+"""Read the supplier file (SPSS, or the same columns as CSV or Excel) and clean it. No figures are calculated here."""
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import pandas as pd
 import pyreadstat
@@ -20,9 +21,32 @@ def load_raw(path=config.DATA_FILE):
     user_missing=True keeps "Don't know" as the number 99 rather than letting the reader
     silently blank it. We want to see every code the supplier sent and deal with it on purpose.
     """
-    df, meta = pyreadstat.read_sav(str(path), user_missing=True)
+    if Path(path).suffix.lower() not in (".csv", ".xlsx", ".xls"):
+        df, meta = pyreadstat.read_sav(str(path), user_missing=True)
+        df["int_date"] = pd.to_datetime(df["int_date"], errors="coerce")
+        return df, meta.variable_value_labels
+    # The same columns as a CSV or Excel export. Its value labels come from the data dictionary, and a column
+    # exported as text ("Corvale Bank", "Don't know") is turned back into the dictionary's codes. Text the
+    # dictionary does not know becomes blank, so the checks stop the report and say which field.
+    df = pd.read_csv(path) if Path(path).suffix.lower() == ".csv" else pd.read_excel(path)
+    labels = dictionary_labels()
+    for var, codes in labels.items():
+        if var in df.columns and not pd.api.types.is_numeric_dtype(df[var]):
+            by_text = {str(lab).strip().lower(): code for code, lab in codes.items()}
+            text = df[var].astype(str).str.strip().str.lower()
+            df[var] = pd.to_numeric(df[var], errors="coerce").fillna(text.map(by_text))
+    for col in df.columns:
+        if col != "int_date" and not pd.api.types.is_numeric_dtype(df[col]):
+            df[col] = pd.to_numeric(df[col], errors="coerce")
     df["int_date"] = pd.to_datetime(df["int_date"], errors="coerce")
-    return df, meta.variable_value_labels
+    return df, labels
+
+
+def dictionary_labels(path=config.DICTIONARY):
+    """Value labels from the data dictionary, in the shape pyreadstat gives: {variable: {code: label}}."""
+    d = pd.read_csv(path)
+    d = d[d["code"].notna() & d["code_label"].notna()]
+    return {var: {float(r.code): r.code_label for r in g.itertuples()} for var, g in d.groupby("variable")}
 
 
 def load_dictionary(path=config.DICTIONARY):

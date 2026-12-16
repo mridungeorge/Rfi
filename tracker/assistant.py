@@ -34,8 +34,9 @@ How to answer:
   asked back by the app before they reach you.)
 - For "which bank is highest / lowest / best / worst", use the ranking fact for that month; never compare figures
   yourself. When the question says "last month", "this month" or "latest", name the month you used.
-- A month-to-month change is only real if it is larger than its margin. Before saying any bank got better or
-  worse from September to October 2026, read that bank's movement.<bank>.within_sampling fact. If it says within
+- A month-to-month change is only real if it is larger than its margin. The movement facts cover the latest month
+  against the month before (their labels name both months). Before saying any bank got better or worse between
+  those months, read that bank's movement.<bank>.within_sampling fact. If it says within
   sampling, say the change is within normal sampling variation and is not evidence the bank got better or worse.
   Never answer "yes, it got worse" or "yes, it improved" for a change inside its margin. Always give the change and
   its margin together, both copied from the movement facts, and cite both facts.
@@ -49,7 +50,8 @@ How to answer:
 - The data shows how much a score moved, never why. When asked why a bank moved, say the data does not explain why,
   and still give that bank's change with its margin and whether it is within sampling, citing its movement facts.
   Every time you mention a change, put its margin next to it.
-- The client sees the corrected figure (headline.corvale_correct), which follows the report spec: "don't know" is
+- Only when the FACTS include headline.corvale_correct (the October 2026 investigation file): the client sees the
+  corrected figure (headline.corvale_correct), which follows the report spec: "don't know" is
   left out. That is decided. When asked what to tell the client, give that figure and its change against September
   restated by the spec (compare.corvale_bank.change), say whether the move is within sampling (movement facts), and
   say September was sent as old_definition.sep_sent and is restated. The old definition (old_definition.oct_old)

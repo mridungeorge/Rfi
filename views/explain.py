@@ -27,6 +27,7 @@ def bars(df, x, y, red, title=None):
 
 
 def overview():
+    c.story_note()
     s = c.investigation()
     h = s["headline"]
     st.title(f"Corvale's NPS didn't fall to {h['corvale_draft']:.1f}")
@@ -78,6 +79,7 @@ def overview():
 
 
 def wrong():
+    c.story_note()
     s = c.investigation()
     h = s["headline"]
     st.title("What went wrong")
@@ -120,6 +122,7 @@ def wrong():
 
 
 def fix():
+    c.story_note()
     s = c.investigation()
     st.title("The fix")
     st.write("Three changes, in order. The tracker now makes two of these by itself: exact copies and approved "
@@ -141,6 +144,7 @@ def fix():
 
 
 def code():
+    c.story_note()
     s = c.investigation()
     st.title("The code")
     st.write("The actual Python behind each step, read from the project’s own files, and what it printed when it ran.")
@@ -157,6 +161,7 @@ def code():
 
 
 def data():
+    c.story_note()
     s = c.investigation()
     st.title("The data")
     st.write("The supplier’s file as it arrived. Red: second copy of an earlier row. Amber: Kestrel under code 14. "

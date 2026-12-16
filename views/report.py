@@ -139,14 +139,16 @@ def colour_table(df, moves=None):
     return sty
 
 
-def movement_for(raw, month, as_sent):
-    """Sampling margins of the September to October changes (story.movement), only for that report month."""
-    if month != story.OCT or as_sent:
+@st.cache_data(show_spinner=False)
+def movement_for(_raw, key, month, as_sent):
+    """Sampling margins of each change on the month before (story.movement_between), for any file and month.
+
+    None when the file has no month before this one, or for the file as sent (its figures are not built).
+    """
+    prev = story.previous_month(month, [int(m) for m in _raw["wave_month"].dropna().unique()])
+    if prev is None or as_sent:
         return None
-    try:
-        return {r["brand"]: r for r in story.movement(raw)}
-    except Exception:  # an uploaded file without both months
-        return None
+    return {r["brand"]: r for r in story.movement_between(_raw, prev, month)}
 
 
 def page():
@@ -192,7 +194,7 @@ def page():
         return
 
     s = result.summary
-    moves = movement_for(raw, month, as_sent)
+    moves = movement_for(raw, key, month, as_sent)
     row = s[s["Brand"] == focus].iloc[0]
     st.subheader(f"{focus}, {label}")
     with st.container(horizontal=True, gap="small", wrap=True, key="stats_report"):
@@ -225,10 +227,10 @@ def page():
             for m in moves.values():
                 if m["within_sampling"] and abs(m["change"]) > 5:
                     st.caption(f"**{m['brand']} {m['change']:+.1f}**: within the ±{m['margin']:.1f} that sampling alone "
-                               f"produces on bases of {m['sep_base']} and {m['oct_base']}. Not evidence of a real "
+                               f"produces on bases of {m['prev_base']} and {m['base']}. Not evidence of a real "
                                f"{'fall' if m['change'] < 0 else 'rise'}.")
         else:
-            st.caption("No sampling margin is worked out for this month, so no change is marked as real.")
+            st.caption("The file has no month before this one, so there is no change to judge.")
 
     with st.container(border=True, key=c.card()):
         tab_month, tab_roll, tab_compare = st.tabs(["Month by month", "Three-month trend", "Compare two months"])

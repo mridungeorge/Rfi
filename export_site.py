@@ -60,6 +60,9 @@ def main():
         movement=story.movement(raw),
         corvale_oct_rows=story.corvale_oct_rows(raw),
         movement_month=str(story.OCT),   # the report month the movement margins belong to
+        # Every month against the month before, with sampling margins, for the report's change colouring.
+        movement_by_month={str(m): story.movement_between(raw, story.previous_month(m, months), m)
+                           for m in months if story.previous_month(m, months)},
         old_definition=story.old_definition(raw),
         fix_steps=story.fix_steps(raw),
         code_steps=story.code_steps((config.OUTPUT_DIR / "cleaning_steps.txt").read_text()),

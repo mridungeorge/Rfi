@@ -143,10 +143,10 @@ def setup():
 
 # ---- the supplier file ----------------------------------------------------------------------
 @st.cache_data(show_spinner="Reading the supplier's file")
-def _read(content):
+def _read(content, suffix=".sav"):
     if content is None:
         return data.load_raw(config.DATA_FILE)
-    with tempfile.NamedTemporaryFile(suffix=".sav", delete=False) as f:
+    with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as f:
         f.write(content)
         path = f.name
     try:
@@ -155,20 +155,29 @@ def _read(content):
         Path(path).unlink(missing_ok=True)
 
 
+def _keep_upload():
+    """Remember the uploaded file in the session, so it stays in use on every page until the user removes it."""
+    f = st.session_state.get("supplier_file")
+    st.session_state["upload"] = (f.name, f.getvalue()) if f is not None else None
+
+
 def source():
     """The supplier file in use: the bundled October 2026 file, or one uploaded in the sidebar."""
     with st.sidebar:
         st.subheader("Supplier file")
-        up = st.file_uploader("Run a newer file through the same checks", type=["sav"],
-                              help="An SPSS file in the supplier's usual layout. It stays in this session only.")
-    if up is not None:
-        content = up.getvalue()
+        st.file_uploader("Run a newer file through the same checks", type=["sav", "csv", "xlsx"], key="supplier_file",
+                         on_change=_keep_upload,
+                         help="The supplier's file: SPSS, or the same columns as CSV or Excel. Every page except "
+                              "the October investigation then uses it. It stays in this session only.")
+    kept = st.session_state.get("upload")
+    if kept:
+        name, content = kept
         try:
-            raw, labels = _read(content)
+            raw, labels = _read(content, Path(name).suffix.lower())
             key = hashlib.sha256(content).hexdigest()[:12]
-            st.sidebar.success(f"Using **{up.name}**: {len(raw):,} rows.")
-            return raw, labels, up.name, key
-        except Exception as e:  # a broken or non-SPSS file: say so and fall back
+            st.sidebar.success(f"Using **{name}**: {len(raw):,} rows.")
+            return raw, labels, name, key
+        except Exception as e:  # a broken or unreadable file: say so and fall back
             st.sidebar.error(f"That file could not be read ({e.__class__.__name__}). Showing the bundled file instead.")
     raw, labels = _read(None)
     st.sidebar.caption(f"Using the bundled file, {config.DATA_FILE.name}: {len(raw):,} rows.")
@@ -201,6 +210,14 @@ def workbook_name(month):
 
 
 # ---- the investigation (always the October 2026 file) ----------------------------------------
+def story_note():
+    """On the investigation pages: say they explain the bundled October 2026 file when another file is loaded."""
+    _, _, name, key = st.session_state["src"]
+    if key != "bundled":
+        st.info(f"These pages explain the October 2026 file ({config.DATA_FILE.name}). Home, the monthly report and "
+                f"Ask the data are using {name}.", icon=":material/info:")
+
+
 @st.cache_data(show_spinner="Loading the investigation")
 def investigation():
     raw, labels = _read(None)

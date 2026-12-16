@@ -170,23 +170,39 @@ def nps_compare(raw):
 
 
 # ---- is October's move real? ------------------------------------------------------------
-def movement(raw):
-    """September to October for each report row, against the 95% sampling margin of the change.
+def movement_between(raw, prev, month):
+    """Each report row's change from one month to another, against the 95% sampling margin of the change.
 
-    The same method as checks.check_movement: the change's margin is sqrt(m_sep^2 + m_oct^2), each m
+    The same method as checks.check_movement: the change's margin is sqrt(m_prev^2 + m_month^2), each m
     from metrics.nps_stats on the cleaned file. within_sampling is decided on the unrounded figures.
+    A row with nobody scoring in either month is left out: there is no change to judge.
     """
     clean, _ = data.clean(raw)
     out = []
     for brand, code in config.BRANDS:
         pick = lambda m: clean[(clean["wave_month"] == m) & ((clean["main_bank"] == code) if code else True)]
-        s, o = metrics.nps_stats(pick(SEP)), metrics.nps_stats(pick(OCT))
+        s, o = metrics.nps_stats(pick(prev)), metrics.nps_stats(pick(month))
+        if s["nps"] is None or o["nps"] is None:
+            continue
         change = o["nps"] - s["nps"]
         margin = (s["margin"] ** 2 + o["margin"] ** 2) ** 0.5
-        out.append(dict(brand=brand, sep_nps=_r(s["nps"]), oct_nps=_r(o["nps"]), change=_r(change),
-                        margin=_r(margin), within_sampling=bool(abs(change) <= margin),
-                        share_of_margin=round(abs(change) / margin, 2), sep_base=s["base"], oct_base=o["base"]))
+        out.append(dict(brand=brand, prev_month=int(prev), month=int(month), prev_nps=_r(s["nps"]), nps=_r(o["nps"]),
+                        change=_r(change), margin=_r(margin), within_sampling=bool(abs(change) <= margin),
+                        share_of_margin=round(abs(change) / margin, 2), prev_base=int(s["base"]), base=int(o["base"])))
     return out
+
+
+def previous_month(month, months):
+    """The calendar month before `month`, if the file has it (the report's "Change vs previous month")."""
+    prev = int(month) - 1 if month % 100 > 1 else int(month) - 89
+    return prev if prev in months else None
+
+
+def movement(raw):
+    """September to October 2026 (the investigation), in the names the story pages and the site use."""
+    return [dict(brand=r["brand"], sep_nps=r["prev_nps"], oct_nps=r["nps"], change=r["change"], margin=r["margin"],
+                 within_sampling=r["within_sampling"], share_of_margin=r["share_of_margin"],
+                 sep_base=r["prev_base"], oct_base=r["base"]) for r in movement_between(raw, SEP, OCT)]
 
 
 def old_definition(raw):

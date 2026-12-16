@@ -127,6 +127,24 @@ def within_words(r):
     return "yes, within normal sampling variation, though not by much: not evidence of a real rise or fall"
 
 
+def movement_facts(rows):
+    """Facts for story.movement_between rows: each change with its sampling margin, named by its months."""
+    out = []
+    for r in rows:
+        b, key = r["brand"], r["brand"].lower().replace(" ", "_")
+        a, z = metrics.month_label(r["prev_month"]), metrics.month_label(r["month"])
+        src = "tracker.story.movement_between"
+        out.append(fact(f"movement.{key}.change", f"{b}: NPS change {a} to {z}", r["change"], src))
+        out.append(fact(f"movement.{key}.margin", f"{b}: 95% sampling margin of that change (plus or minus); a change inside it can be sampling alone",
+                        r["margin"], src))
+        out.append(fact(f"movement.{key}.within_sampling", f"{b}: is the {a} to {z} change within normal sampling variation?",
+                        within_words(r), src))
+        out.append(fact(f"movement.{key}.share_of_margin", f"{b}: size of the change as a share of its margin "
+                        "(under 0.5 is well within; 0.5 to 1 is within, though not by much)", r["share_of_margin"], src))
+        out.append(fact(f"movement.{key}.bases", f"{b}: people asked, {a} and {z}", f"{r['prev_base']} and {r['base']}", src))
+    return out
+
+
 def tracker_facts(raw, labels, month=None, every_month=False):
     """Every figure the chat may quote about the tracker, each with the function that produced it.
 
@@ -147,18 +165,7 @@ def tracker_facts(raw, labels, month=None, every_month=False):
                 out.append(fact(f"compare.{key}.{k}", f"{b}: {what}", r[k], "tracker.story.nps_compare"))
     # Is each September-to-October move bigger than sampling alone produces? (The chat must not call a move
     # inside its margin a real rise or fall.)
-    for r in story.movement(raw):
-        b = r["brand"]
-        key = b.lower().replace(" ", "_")
-        out.append(fact(f"movement.{key}.change", f"{b}: NPS change September to October 2026 (corrected)", r["change"], "tracker.story.movement"))
-        out.append(fact(f"movement.{key}.margin", f"{b}: 95% sampling margin of that change (plus or minus); a change inside it can be sampling alone",
-                        r["margin"], "tracker.story.movement"))
-        out.append(fact(f"movement.{key}.within_sampling", f"{b}: is the September to October change within normal sampling variation?",
-                        within_words(r), "tracker.story.movement"))
-        out.append(fact(f"movement.{key}.share_of_margin", f"{b}: size of the change as a share of its margin "
-                        "(under 0.5 is well within; 0.5 to 1 is within, though not by much)", r["share_of_margin"], "tracker.story.movement"))
-        out.append(fact(f"movement.{key}.bases", f"{b}: people asked, September and October 2026",
-                        f"{r['sep_base']} and {r['oct_base']}", "tracker.story.movement"))
+    # The September to October movement facts come with month_facts below (the latest month against the one before).
     od = story.old_definition(raw)
     out.append(fact("old_definition.oct_old", "Corvale October 2026 NPS by the old definition (don't know counted as a detractor), on the fixed file",
                     od["oct_old"], "tracker.story.old_definition"))
@@ -228,6 +235,9 @@ def month_facts(raw, labels, month=None, fixes=True, every_month=False):
                 if c.status != "PASS":
                     out.append(fact(f"m{m}.check.{c.name}", f"{name} check '{c.name}' ({c.status})", c.message,
                                     "tracker.checks"))
+    prev = story.previous_month(month, months)
+    if fixes and prev:  # is the latest move bigger than sampling alone produces?
+        out += movement_facts(story.movement_between(raw, prev, month))
     return out
 
 
