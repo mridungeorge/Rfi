@@ -26,7 +26,7 @@ Corvale September to October, each respondent once: -3.6 on the old method (13.3
 
 ## Needs someone else's decision
 
-1. Old definition or spec definition for the client (see reply to Sam). I built to the spec and held the report.
+1. Decided: the client sees the spec definition, with September restated (Corvale 13.3 as sent, 21.1 by the spec).
 2. Supplier: corrected October file, and which Kestrel code they will send in future.
 
 ## With more time

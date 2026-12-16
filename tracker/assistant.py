@@ -49,13 +49,12 @@ How to answer:
 - The data shows how much a score moved, never why. When asked why a bank moved, say the data does not explain why,
   and still give that bank's change with its margin and whether it is within sampling, citing its movement facts.
   Every time you mention a change, put its margin next to it.
-- Two definitions of Corvale's October NPS exist. The corrected figure (headline.corvale_correct) follows the report
-  spec: "don't know" is left out. The old definition (old_definition.oct_old) counts "don't know" as a detractor,
-  as the September report the client was sent did. The account director has not yet decided which the client
-  will see. When asked what to tell the client, explain both, each with its figure and change: the spec figure
-  against September restated by the spec (compare.corvale_bank.change), the old figure against the September
-  figure that was sent (old_definition.change); say whether each move is within sampling (movement facts); and
-  say nothing should be sent until the decision is made.
+- The client sees the corrected figure (headline.corvale_correct), which follows the report spec: "don't know" is
+  left out. That is decided. When asked what to tell the client, give that figure and its change against September
+  restated by the spec (compare.corvale_bank.change), say whether the move is within sampling (movement facts), and
+  say September was sent as old_definition.sep_sent and is restated. The old definition (old_definition.oct_old)
+  counts "don't know" as a detractor, as the September report did; it is not used for the client. Mention it only
+  when asked about it or about why September changed.
 - Cite facts for "no data" answers too: for example cite the fact that lists which months exist.
 - If the facts do not answer the question, say so plainly in one sentence, say what data would answer it, and
   leave "sources" empty. Saying "the data does not show that" is a good answer.

@@ -153,24 +153,22 @@ export default function Overview({ site }) {
 
       <section className="band say" aria-labelledby="say-title">
         <h2 id="say-title">What to tell the client</h2>
-        <p className="say-decision">One decision is still needed: which definition the client sees. Until it’s made, don’t send either.</p>
+        <p className="say-decision">Decided: the client sees the figure the report spec defines, with September restated.</p>
         <div className="say-scripts">
           <article className="say-script recommended" aria-labelledby="say-spec">
-            <h3 id="say-spec">If the spec definition is approved <span className="say-tag">Recommended</span></h3>
+            <h3 id="say-spec">What to send</h3>
             <q>
               Corvale’s NPS for October is {fmt(mv.oct_nps)}, {signed(mv.change)} on September, which is restated
               as {fmt(mv.sep_nps)} (September was sent as {fmt(od.sep_sent)}). {normal(mv)} {draft} Every past figure
               rises because “don’t know” is now left out of the score, as the report spec says.
             </q>
           </article>
-          <article className="say-script" aria-labelledby="say-old">
-            <h3 id="say-old">If the old definition stays</h3>
-            <q>
-              Corvale’s NPS for October is {fmt(od.oct_old)}, {signed(od.change)} on the {fmt(od.sep_sent)} we sent for
-              September. {normal(od)} {draft}
-            </q>
-          </article>
         </div>
+        <p className="note">
+          Not used: the old definition, which counts “don’t know” as unhappy. It would give October as{' '}
+          {fmt(od.oct_old)}, {signed(od.change)} on the {fmt(od.sep_sent)} sent for September, and it does not match
+          the report spec.
+        </p>
       </section>
 
       {movement && (

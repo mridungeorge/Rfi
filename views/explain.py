@@ -66,17 +66,15 @@ def overview():
                         f"That is larger than sampling alone (±{r['margin']:.1f}) explains, so it needs an explanation before it goes out.")
     draft = ("The first draft double-counted some interviews after a supplier upload problem; we caught it before "
              "anything was sent.")
-    st.markdown("**One decision is still needed: which definition the client sees. Until it’s made, don’t send either.**")
-    left, right = st.columns(2)
-    with left, st.container(border=True, key=c.card()):
-        st.markdown("##### If the spec definition is approved (recommended)")
+    st.markdown("**Decided: the client sees the figure the report spec defines, with September restated.**")
+    with st.container(border=True, key=c.card()):
+        st.markdown("##### What to send")
         st.html(f'<div class="say">“Corvale’s NPS for October is {mv["oct_nps"]:.1f}, {signed(mv["change"])} on September, '
                 f'which is restated as {mv["sep_nps"]:.1f} (September was sent as {od["sep_sent"]:.1f}). {normal(mv)} {draft} '
                 f'Every past figure rises because “don’t know” is now left out of the score, as the report spec says.”</div>')
-    with right, st.container(border=True, key=c.card()):
-        st.markdown("##### If the old definition stays")
-        st.html(f'<div class="say">“Corvale’s NPS for October is {od["oct_old"]:.1f}, {signed(od["change"])} on the '
-                f'{od["sep_sent"]:.1f} we sent for September. {normal(od)} {draft}”</div>')
+    st.caption(f"Not used: the old definition, which counts “don’t know” as unhappy. It would give October as "
+               f"{od['oct_old']:.1f}, {signed(od['change'])} on the {od['sep_sent']:.1f} sent for September, and it does "
+               "not match the report spec.")
 
 
 def wrong():
